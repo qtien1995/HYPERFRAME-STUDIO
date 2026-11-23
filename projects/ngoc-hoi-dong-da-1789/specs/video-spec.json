@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "0.1",
+  "project": {
+    "id": "ngoc-hoi-dong-da-1789",
+    "title": "Ngọc Hồi – Đống Đa 1789: Giải Phẫu Hậu Cần 3 Người 1 Võng & Chiến Thuật Thần Tốc Của Quang Trung",
+    "version": 1
+  },
+  "format": {
+    "aspectRatio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fpsPreference": 30,
+    "targetDurationMs": 128721
+  },
+  "content": {
+    "coreMessage": "Chiến thắng Ngọc Hồi – Đống Đa 1789 là kết quả của tư duy hệ thống gồm hậu cần 3 người 1 võng, cắt mù tình báo Gián Khẩu, khiên rơm ướt phá pháo và 5 mũi gọng kìm đồng bộ.",
+    "audience": "Khán giả yêu lịch sử Việt Nam, chiến thuật & tư duy hệ thống trên TikTok/Reels/Shorts",
+    "tone": "Phân tích sắc sảo, giàu nhịp điệu, chuẩn sử học",
+    "language": "vi"
+  },
+  "script": {
+    "narration": "Đúng 5 ngày đêm Tết Kỷ Dậu 1789, Quang Trung đập tan đội quân nhà Thanh mà sử cũ chép tới 29 vạn người. Nếu bạn tưởng chiến thắng đó chỉ nhờ tinh thần quả cảm, bạn đã bỏ lỡ cỗ máy hậu cần đáng gờm nhất sử Việt. Ít ai để ý: phép màu 5 ngày thực ra bắt đầu từ một quyết định rút lui gần hai tháng trước đó. Khi quân Thanh tràn xuống Thăng Long, Ngô Thì Nhậm đề xuất rút toàn bộ quân chủ lực về chốt Tam Điệp và Biện Sơn, giữ nguyên sinh lực và buộc địch kéo giãn đường tiếp tế. Lật sang bài toán khó nhất: từ Phú Xuân ra Nghệ An dài khoảng 350 cây số, quân bộ bình thường đi nửa tháng mới tới nơi và kiệt sức. Quang Trung giải quyết bằng cơ chế ba người một võng: hai người khiêng chạy, một người nằm võng ăn ngủ rồi đổi ca liên tục ngày đêm, vượt trọn chặng đường chỉ trong 5 ngày mà vẫn sung sức trước giờ đánh. Tôn Sĩ Nghị dựa vào tốc độ hành quân kiểu cũ nên tin chắc quân Tây Sơn chưa thể ra Bắc trước mùa xuân, ung dung định mồng 6 tháng Giêng mới xuất quân. Quang Trung cho lính ăn Tết trước từ đêm 30, vượt sông Gián Khẩu bắt sống toàn bộ đồn tiền tiêu, cắt đứt sạch đường dây tình báo về Thăng Long. Đến đêm mồng 3 Tết, đại quân áp sát vây kín đồn Hà Hồi. Thay vì đánh tốn quân, Quang Trung cho bắc loa gọi hàng từ bốn phía khiến cả đồn đầu hàng nguyên vẹn không tốn một mũi tên, thu trọn kho lương thảo và khí giới địch ngay trước cửa ngõ kinh thành. Chốt thép khó nhất là đồn Ngọc Hồi với đại bác và ống phun lửa dày đặc. Quang Trung cho ghép ba tấm ván gỗ phủ rơm dấp ướt nước làm lá chắn di động. Nước trong rơm dập tắt lửa và cản đạn nhỏ, giúp đội cảm tử áp sát chân lũy rồi vứt ván rút đoản đao cận chiến, khiến pháo binh địch tê liệt hoàn toàn. Cùng rạng sáng mồng 5 đó, Quang Trung không đánh một mũi đơn lẻ mà tung ra 5 đạo quân đồng bộ như chiếc lưới. Trong khi ông nghiền nát Ngọc Hồi ở cửa Nam, Đô đốc Long tung hỏa công đốt cháy đồn Đống Đa mở toang cửa Tây, còn ba đạo quân khác phục sẵn ở Đầm Mực, Hải Dương và Lạng Giang khóa chặt mọi đường rút. Thế trận sụp đổ dây chuyền chỉ trong một buổi sáng. Tôn Sĩ Nghị vội vã tháo chạy qua cầu phao sông Nhị Hà đến mức cầu đứt giữa dòng. Đúng trưa mồng 5 Tết, Quang Trung mặc chiến bào sạm đen khói súng tiến vào Thăng Long, sớm hơn hẳn hai ngày so với lời hẹn mồng 7 lúc xuất quân. Lịch sử thường nhớ đến khí thế hào hùng, nhưng đằng sau chiến thắng Ngọc Hồi Đống Đa là một bộ máy hậu cần, tình báo và tốc độ vận hành chính xác tới từng giờ. Khi tốc độ được tổ chức thành hệ thống, đội quân ít hơn vẫn có thể đập tan đối thủ đông gấp nhiều lần.",
+    "scenes": [
+      {
+        "id": "s1",
+        "purpose": "Cảnh 1 - Hook: 5 ngày đêm 1789 & Cỗ máy hậu cần",
+        "narration": "Đúng 5 ngày đêm Tết Kỷ Dậu 1789, Quang Trung đập tan đội quân nhà Thanh mà sử cũ chép tới 29 vạn người. Nếu bạn tưởng chiến thắng đó chỉ nhờ tinh thần quả cảm, bạn đã bỏ lỡ cỗ máy hậu cần đáng gờm nhất sử Việt.",
+        "startMs": 0,
+        "durationMs": 12160,
+        "visualIntent": {
+          "description": "Cảnh 1 - Hook: 5 ngày đêm 1789 & Cỗ máy hậu cần",
+          "layout": "hook-dark-gunpowder-collage",
+          "focalPoint": "center-mechanism"
+        },
+        "motionIntent": [
+          {
+            "type": "zoom",
+            "subject": "s1-svg"
+          }
+        ],
+        "assets": [
+          {
+            "id": "font-regular",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Regular.ttf"
+          },
+          {
+            "id": "font-bold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Bold.ttf"
+          },
+          {
+            "id": "font-extrabold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-ExtraBold.ttf"
+          },
+          {
+            "id": "font-black",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Black.ttf"
+          }
+        ]
+      },
+      {
+        "id": "s2",
+        "purpose": "Cảnh 2 - Bước lùi chiến lược Tam Điệp – Biện Sơn",
+        "narration": "Ít ai để ý: phép màu 5 ngày thực ra bắt đầu từ một quyết định rút lui gần hai tháng trước đó. Khi quân Thanh tràn xuống Thăng Long, Ngô Thì Nhậm đề xuất rút toàn bộ quân chủ lực về chốt Tam Điệp và Biện Sơn, giữ nguyên sinh lực và buộc địch kéo giãn đường tiếp tế.",
+        "startMs": 12160,
+        "durationMs": 13420,
+        "visualIntent": {
+          "description": "Cảnh 2 - Bước lùi chiến lược Tam Điệp – Biện Sơn",
+          "layout": "tayson-editorial-collage-diagram",
+          "focalPoint": "center-mechanism"
+        },
+        "motionIntent": [
+          {
+            "type": "opposed-slide-in",
+            "subject": "s2-svg"
+          }
+        ],
+        "assets": [
+          {
+            "id": "font-regular",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Regular.ttf"
+          },
+          {
+            "id": "font-bold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Bold.ttf"
+          },
+          {
+            "id": "font-extrabold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-ExtraBold.ttf"
+          },
+          {
+            "id": "font-black",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Black.ttf"
+          }
+        ]
+      },
+      {
+        "id": "s3",
+        "purpose": "Cảnh 3 - Băng chuyền sinh học 3 người 1 võng",
+        "narration": "Lật sang bài toán khó nhất: từ Phú Xuân ra Nghệ An dài khoảng 350 cây số, quân bộ bình thường đi nửa tháng mới tới nơi và kiệt sức. Quang Trung giải quyết bằng cơ chế ba người một võng: hai người khiêng chạy, một người nằm võng ăn ngủ rồi đổi ca liên tục ngày đêm, vượt trọn chặng đường chỉ trong 5 ngày mà vẫn sung sức trước giờ đánh.",
+        "startMs": 25580,
+        "durationMs": 16710,
+        "visualIntent": {
+          "description": "Cảnh 3 - Băng chuyền sinh học 3 người 1 võng",
+          "layout": "tayson-editorial-collage-diagram",
+          "focalPoint": "center-mechanism"
+        },
+        "motionIntent": [
+          {
+            "type": "flow",
+            "subject": "s3-svg"
+          }
+        ],
+        "assets": [
+          {
+            "id": "font-regular",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Regular.ttf"
+          },
+          {
+            "id": "font-bold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Bold.ttf"
+          },
+          {
+            "id": "font-extrabold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-ExtraBold.ttf"
+          },
+          {
+            "id": "font-black",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Black.ttf"
+          }
+        ]
+      },
+      {
+        "id": "s4",
+        "purpose": "Cảnh 4 - Đêm 30 Tết & Cắt mù tình báo Gián Khẩu",
+        "narration": "Tôn Sĩ Nghị dựa vào tốc độ hành quân kiểu cũ nên tin chắc quân Tây Sơn chưa thể ra Bắc trước mùa xuân, ung dung định mồng 6 tháng Giêng mới xuất quân. Quang Trung cho lính ăn Tết trước từ đêm 30, vượt sông Gián Khẩu bắt sống toàn bộ đồn tiền tiêu, cắt đứt sạch đường dây tình báo về Thăng Long.",
+        "startMs": 42290,
+        "durationMs": 15070,
+        "visualIntent": {
+          "description": "Cảnh 4 - Đêm 30 Tết & Cắt mù tình báo Gián Khẩu",
+          "layout": "tayson-editorial-collage-diagram",
+          "focalPoint": "center-mechanism"
+        },
+        "motionIntent": [
+          {
+            "type": "transform",
+            "subject": "s4-svg"
+          }
+        ],
+        "assets": [
+          {
+            "id": "font-regular",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Regular.ttf"
+          },
+          {
+            "id": "font-bold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Bold.ttf"
+          },
+          {
+            "id": "font-extrabold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-ExtraBold.ttf"
+          },
+          {
+            "id": "font-black",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Black.ttf"
+          }
+        ]
+      },
+      {
+        "id": "s5",
+        "purpose": "Cảnh 5 - Đêm mồng 3 Hà Hồi: Hậu cần 0 mũi tên",
+        "narration": "Đến đêm mồng 3 Tết, đại quân áp sát vây kín đồn Hà Hồi. Thay vì đánh tốn quân, Quang Trung cho bắc loa gọi hàng từ bốn phía khiến cả đồn đầu hàng nguyên vẹn không tốn một mũi tên, thu trọn kho lương thảo và khí giới địch ngay trước cửa ngõ kinh thành.",
+        "startMs": 57360,
+        "durationMs": 12580,
+        "visualIntent": {
+          "description": "Cảnh 5 - Đêm mồng 3 Hà Hồi: Hậu cần 0 mũi tên",
+          "layout": "tayson-editorial-collage-diagram",
+          "focalPoint": "center-mechanism"
+        },
+        "motionIntent": [
+          {
+            "type": "progressive-build",
+            "subject": "s5-svg"
+          }
+        ],
+        "assets": [
+          {
+            "id": "font-regular",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Regular.ttf"
+          },
+          {
+            "id": "font-bold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Bold.ttf"
+          },
+          {
+            "id": "font-extrabold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-ExtraBold.ttf"
+          },
+          {
+            "id": "font-black",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Black.ttf"
+          }
+        ]
+      },
+      {
+        "id": "s6",
+        "purpose": "Cảnh 6 - Rạng sáng mồng 5 Ngọc Hồi: Khiên Mộc Bản Rơm Ướt",
+        "narration": "Chốt thép khó nhất là đồn Ngọc Hồi với đại bác và ống phun lửa dày đặc. Quang Trung cho ghép ba tấm ván gỗ phủ rơm dấp ướt nước làm lá chắn di động. Nước trong rơm dập tắt lửa và cản đạn nhỏ, giúp đội cảm tử áp sát chân lũy rồi vứt ván rút đoản đao cận chiến, khiến pháo binh địch tê liệt hoàn toàn.",
+        "startMs": 69940,
+        "durationMs": 15540,
+        "visualIntent": {
+          "description": "Cảnh 6 - Rạng sáng mồng 5 Ngọc Hồi: Khiên Mộc Bản Rơm Ướt",
+          "layout": "tayson-editorial-collage-diagram",
+          "focalPoint": "center-mechanism"
+        },
+        "motionIntent": [
+          {
+            "type": "timeline-merge",
+            "subject": "s6-svg"
+          }
+        ],
+        "assets": [
+          {
+            "id": "font-regular",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Regular.ttf"
+          },
+          {
+            "id": "font-bold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Bold.ttf"
+          },
+          {
+            "id": "font-extrabold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-ExtraBold.ttf"
+          },
+          {
+            "id": "font-black",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Black.ttf"
+          }
+        ]
+      },
+      {
+        "id": "s7",
+        "purpose": "Cảnh 7 - Bàn cờ 5 Gọng Kìm & Đòn lửa Đống Đa",
+        "narration": "Cùng rạng sáng mồng 5 đó, Quang Trung không đánh một mũi đơn lẻ mà tung ra 5 đạo quân đồng bộ như chiếc lưới. Trong khi ông nghiền nát Ngọc Hồi ở cửa Nam, Đô đốc Long tung hỏa công đốt cháy đồn Đống Đa mở toang cửa Tây, còn ba đạo quân khác phục sẵn ở Đầm Mực, Hải Dương và Lạng Giang khóa chặt mọi đường rút.",
+        "startMs": 85480,
+        "durationMs": 15350,
+        "visualIntent": {
+          "description": "Cảnh 7 - Bàn cờ 5 Gọng Kìm & Đòn lửa Đống Đa",
+          "layout": "tayson-editorial-collage-diagram",
+          "focalPoint": "center-mechanism"
+        },
+        "motionIntent": [
+          {
+            "type": "reveal-sequence",
+            "subject": "s7-svg"
+          }
+        ],
+        "assets": [
+          {
+            "id": "font-regular",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Regular.ttf"
+          },
+          {
+            "id": "font-bold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Bold.ttf"
+          },
+          {
+            "id": "font-extrabold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-ExtraBold.ttf"
+          },
+          {
+            "id": "font-black",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Black.ttf"
+          }
+        ]
+      },
+      {
+        "id": "s8",
+        "purpose": "Cảnh 8 - Trưa mồng 5 Tết: Cầu phao đứt & Vượt hẹn 2 ngày",
+        "narration": "Thế trận sụp đổ dây chuyền chỉ trong một buổi sáng. Tôn Sĩ Nghị vội vã tháo chạy qua cầu phao sông Nhị Hà đến mức cầu đứt giữa dòng. Đúng trưa mồng 5 Tết, Quang Trung mặc chiến bào sạm đen khói súng tiến vào Thăng Long, sớm hơn hẳn hai ngày so với lời hẹn mồng 7 lúc xuất quân.",
+        "startMs": 100830,
+        "durationMs": 13880,
+        "visualIntent": {
+          "description": "Cảnh 8 - Trưa mồng 5 Tết: Cầu phao đứt & Vượt hẹn 2 ngày",
+          "layout": "tayson-editorial-collage-diagram",
+          "focalPoint": "center-mechanism"
+        },
+        "motionIntent": [
+          {
+            "type": "check-pop",
+            "subject": "s8-svg"
+          }
+        ],
+        "assets": [
+          {
+            "id": "font-regular",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Regular.ttf"
+          },
+          {
+            "id": "font-bold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Bold.ttf"
+          },
+          {
+            "id": "font-extrabold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-ExtraBold.ttf"
+          },
+          {
+            "id": "font-black",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Black.ttf"
+          }
+        ]
+      },
+      {
+        "id": "s9",
+        "purpose": "Cảnh 9 - Đúc kết: Chiến thắng của tư duy hệ thống",
+        "narration": "Lịch sử thường nhớ đến khí thế hào hùng, nhưng đằng sau chiến thắng Ngọc Hồi Đống Đa là một bộ máy hậu cần, tình báo và tốc độ vận hành chính xác tới từng giờ. Khi tốc độ được tổ chức thành hệ thống, đội quân ít hơn vẫn có thể đập tan đối thủ đông gấp nhiều lần.",
+        "startMs": 114710,
+        "durationMs": 14011,
+        "visualIntent": {
+          "description": "Cảnh 9 - Đúc kết: Chiến thắng của tư duy hệ thống",
+          "layout": "tayson-editorial-collage-diagram",
+          "focalPoint": "center-mechanism"
+        },
+        "motionIntent": [
+          {
+            "type": "pan",
+            "subject": "s9-svg"
+          }
+        ],
+        "assets": [
+          {
+            "id": "font-regular",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Regular.ttf"
+          },
+          {
+            "id": "font-bold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Bold.ttf"
+          },
+          {
+            "id": "font-extrabold",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-ExtraBold.ttf"
+          },
+          {
+            "id": "font-black",
+            "type": "font",
+            "path": "assets/fonts/BeVietnamPro-Black.ttf"
+          }
+        ]
+      }
+    ]
+  },
+  "engineRouting": {
+    "suggestedEngine": "HYPERFRAMES",
+    "reason": "Pure Bespoke V4 Compiler (Tây Sơn Editorial Collage + GSAP T(wordIndex))"
+  }
+}

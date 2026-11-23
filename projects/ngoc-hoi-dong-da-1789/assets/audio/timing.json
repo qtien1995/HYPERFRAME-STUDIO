@@ -1,0 +1,2832 @@
+{
+  "durationSec": 127.320979,
+  "durationMs": 127321,
+  "durationFrames": 3820,
+  "fps": 30,
+  "provider": "cit-voice-studio",
+  "voice": "Hải Đăng",
+  "speed": 1.05,
+  "measuredBy": "ffprobe",
+  "words": [
+    {
+      "word": "Đúng",
+      "startMs": 0,
+      "durationMs": 334
+    },
+    {
+      "word": "5",
+      "startMs": 334,
+      "durationMs": 83
+    },
+    {
+      "word": "ngày",
+      "startMs": 417,
+      "durationMs": 334
+    },
+    {
+      "word": "đêm",
+      "startMs": 751,
+      "durationMs": 250
+    },
+    {
+      "word": "Tết",
+      "startMs": 1001,
+      "durationMs": 250
+    },
+    {
+      "word": "Kỷ",
+      "startMs": 1251,
+      "durationMs": 167
+    },
+    {
+      "word": "Dậu",
+      "startMs": 1418,
+      "durationMs": 250
+    },
+    {
+      "word": "1789,",
+      "startMs": 1668,
+      "durationMs": 417
+    },
+    {
+      "word": "Quang",
+      "startMs": 2087,
+      "durationMs": 415
+    },
+    {
+      "word": "Trung",
+      "startMs": 2502,
+      "durationMs": 415
+    },
+    {
+      "word": "đập",
+      "startMs": 2917,
+      "durationMs": 249
+    },
+    {
+      "word": "tan",
+      "startMs": 3166,
+      "durationMs": 249
+    },
+    {
+      "word": "đội",
+      "startMs": 3415,
+      "durationMs": 249
+    },
+    {
+      "word": "quân",
+      "startMs": 3664,
+      "durationMs": 332
+    },
+    {
+      "word": "nhà",
+      "startMs": 3996,
+      "durationMs": 249
+    },
+    {
+      "word": "Thanh",
+      "startMs": 4245,
+      "durationMs": 415
+    },
+    {
+      "word": "mà",
+      "startMs": 4660,
+      "durationMs": 166
+    },
+    {
+      "word": "sử",
+      "startMs": 4826,
+      "durationMs": 166
+    },
+    {
+      "word": "cũ",
+      "startMs": 4992,
+      "durationMs": 166
+    },
+    {
+      "word": "chép",
+      "startMs": 5158,
+      "durationMs": 332
+    },
+    {
+      "word": "tới",
+      "startMs": 5490,
+      "durationMs": 249
+    },
+    {
+      "word": "29",
+      "startMs": 5739,
+      "durationMs": 166
+    },
+    {
+      "word": "vạn",
+      "startMs": 5905,
+      "durationMs": 249
+    },
+    {
+      "word": "người.",
+      "startMs": 6154,
+      "durationMs": 498
+    },
+    {
+      "word": "Nếu",
+      "startMs": 6960,
+      "durationMs": 171
+    },
+    {
+      "word": "bạn",
+      "startMs": 7131,
+      "durationMs": 171
+    },
+    {
+      "word": "tưởng",
+      "startMs": 7302,
+      "durationMs": 286
+    },
+    {
+      "word": "chiến",
+      "startMs": 7588,
+      "durationMs": 286
+    },
+    {
+      "word": "thắng",
+      "startMs": 7874,
+      "durationMs": 286
+    },
+    {
+      "word": "đó",
+      "startMs": 8160,
+      "durationMs": 114
+    },
+    {
+      "word": "chỉ",
+      "startMs": 8274,
+      "durationMs": 171
+    },
+    {
+      "word": "nhờ",
+      "startMs": 8445,
+      "durationMs": 171
+    },
+    {
+      "word": "tinh",
+      "startMs": 8616,
+      "durationMs": 229
+    },
+    {
+      "word": "thần",
+      "startMs": 8845,
+      "durationMs": 229
+    },
+    {
+      "word": "quả",
+      "startMs": 9074,
+      "durationMs": 171
+    },
+    {
+      "word": "cảm,",
+      "startMs": 9245,
+      "durationMs": 229
+    },
+    {
+      "word": "bạn",
+      "startMs": 9474,
+      "durationMs": 180
+    },
+    {
+      "word": "đã",
+      "startMs": 9654,
+      "durationMs": 120
+    },
+    {
+      "word": "bỏ",
+      "startMs": 9774,
+      "durationMs": 120
+    },
+    {
+      "word": "lỡ",
+      "startMs": 9894,
+      "durationMs": 120
+    },
+    {
+      "word": "cỗ",
+      "startMs": 10014,
+      "durationMs": 120
+    },
+    {
+      "word": "máy",
+      "startMs": 10134,
+      "durationMs": 180
+    },
+    {
+      "word": "hậu",
+      "startMs": 10314,
+      "durationMs": 180
+    },
+    {
+      "word": "cần",
+      "startMs": 10494,
+      "durationMs": 180
+    },
+    {
+      "word": "đáng",
+      "startMs": 10674,
+      "durationMs": 241
+    },
+    {
+      "word": "gờm",
+      "startMs": 10915,
+      "durationMs": 180
+    },
+    {
+      "word": "nhất",
+      "startMs": 11095,
+      "durationMs": 241
+    },
+    {
+      "word": "sử",
+      "startMs": 11336,
+      "durationMs": 120
+    },
+    {
+      "word": "Việt.",
+      "startMs": 11456,
+      "durationMs": 301
+    },
+    {
+      "word": "Ít",
+      "startMs": 12410,
+      "durationMs": 132
+    },
+    {
+      "word": "ai",
+      "startMs": 12542,
+      "durationMs": 132
+    },
+    {
+      "word": "để",
+      "startMs": 12674,
+      "durationMs": 132
+    },
+    {
+      "word": "ý:",
+      "startMs": 12806,
+      "durationMs": 132
+    },
+    {
+      "word": "phép",
+      "startMs": 12937,
+      "durationMs": 246
+    },
+    {
+      "word": "màu",
+      "startMs": 13183,
+      "durationMs": 185
+    },
+    {
+      "word": "5",
+      "startMs": 13368,
+      "durationMs": 62
+    },
+    {
+      "word": "ngày",
+      "startMs": 13430,
+      "durationMs": 246
+    },
+    {
+      "word": "thực",
+      "startMs": 13676,
+      "durationMs": 246
+    },
+    {
+      "word": "ra",
+      "startMs": 13922,
+      "durationMs": 123
+    },
+    {
+      "word": "bắt",
+      "startMs": 14045,
+      "durationMs": 185
+    },
+    {
+      "word": "đầu",
+      "startMs": 14230,
+      "durationMs": 185
+    },
+    {
+      "word": "từ",
+      "startMs": 14415,
+      "durationMs": 123
+    },
+    {
+      "word": "một",
+      "startMs": 14538,
+      "durationMs": 185
+    },
+    {
+      "word": "quyết",
+      "startMs": 14723,
+      "durationMs": 308
+    },
+    {
+      "word": "định",
+      "startMs": 15031,
+      "durationMs": 246
+    },
+    {
+      "word": "rút",
+      "startMs": 15277,
+      "durationMs": 185
+    },
+    {
+      "word": "lui",
+      "startMs": 15462,
+      "durationMs": 185
+    },
+    {
+      "word": "gần",
+      "startMs": 15647,
+      "durationMs": 185
+    },
+    {
+      "word": "hai",
+      "startMs": 15832,
+      "durationMs": 185
+    },
+    {
+      "word": "tháng",
+      "startMs": 16017,
+      "durationMs": 308
+    },
+    {
+      "word": "trước",
+      "startMs": 16325,
+      "durationMs": 308
+    },
+    {
+      "word": "đó.",
+      "startMs": 16633,
+      "durationMs": 185
+    },
+    {
+      "word": "Khi",
+      "startMs": 17250,
+      "durationMs": 169
+    },
+    {
+      "word": "quân",
+      "startMs": 17419,
+      "durationMs": 225
+    },
+    {
+      "word": "Thanh",
+      "startMs": 17644,
+      "durationMs": 282
+    },
+    {
+      "word": "tràn",
+      "startMs": 17926,
+      "durationMs": 225
+    },
+    {
+      "word": "xuống",
+      "startMs": 18151,
+      "durationMs": 282
+    },
+    {
+      "word": "Thăng",
+      "startMs": 18433,
+      "durationMs": 282
+    },
+    {
+      "word": "Long,",
+      "startMs": 18715,
+      "durationMs": 282
+    },
+    {
+      "word": "Ngô",
+      "startMs": 18996,
+      "durationMs": 183
+    },
+    {
+      "word": "Thì",
+      "startMs": 19179,
+      "durationMs": 183
+    },
+    {
+      "word": "Nhậm",
+      "startMs": 19362,
+      "durationMs": 244
+    },
+    {
+      "word": "đề",
+      "startMs": 19606,
+      "durationMs": 122
+    },
+    {
+      "word": "xuất",
+      "startMs": 19728,
+      "durationMs": 244
+    },
+    {
+      "word": "rút",
+      "startMs": 19972,
+      "durationMs": 183
+    },
+    {
+      "word": "toàn",
+      "startMs": 20155,
+      "durationMs": 244
+    },
+    {
+      "word": "bộ",
+      "startMs": 20399,
+      "durationMs": 122
+    },
+    {
+      "word": "quân",
+      "startMs": 20521,
+      "durationMs": 244
+    },
+    {
+      "word": "chủ",
+      "startMs": 20765,
+      "durationMs": 183
+    },
+    {
+      "word": "lực",
+      "startMs": 20948,
+      "durationMs": 183
+    },
+    {
+      "word": "về",
+      "startMs": 21131,
+      "durationMs": 122
+    },
+    {
+      "word": "chốt",
+      "startMs": 21253,
+      "durationMs": 244
+    },
+    {
+      "word": "Tam",
+      "startMs": 21497,
+      "durationMs": 183
+    },
+    {
+      "word": "Điệp",
+      "startMs": 21680,
+      "durationMs": 244
+    },
+    {
+      "word": "và",
+      "startMs": 21924,
+      "durationMs": 122
+    },
+    {
+      "word": "Biện",
+      "startMs": 22046,
+      "durationMs": 244
+    },
+    {
+      "word": "Sơn,",
+      "startMs": 22290,
+      "durationMs": 244
+    },
+    {
+      "word": "giữ",
+      "startMs": 22536,
+      "durationMs": 176
+    },
+    {
+      "word": "nguyên",
+      "startMs": 22712,
+      "durationMs": 352
+    },
+    {
+      "word": "sinh",
+      "startMs": 23064,
+      "durationMs": 235
+    },
+    {
+      "word": "lực",
+      "startMs": 23299,
+      "durationMs": 176
+    },
+    {
+      "word": "và",
+      "startMs": 23475,
+      "durationMs": 117
+    },
+    {
+      "word": "buộc",
+      "startMs": 23592,
+      "durationMs": 235
+    },
+    {
+      "word": "địch",
+      "startMs": 23827,
+      "durationMs": 235
+    },
+    {
+      "word": "kéo",
+      "startMs": 24062,
+      "durationMs": 176
+    },
+    {
+      "word": "giãn",
+      "startMs": 24238,
+      "durationMs": 235
+    },
+    {
+      "word": "đường",
+      "startMs": 24473,
+      "durationMs": 294
+    },
+    {
+      "word": "tiếp",
+      "startMs": 24767,
+      "durationMs": 235
+    },
+    {
+      "word": "tế.",
+      "startMs": 25002,
+      "durationMs": 176
+    },
+    {
+      "word": "Lật",
+      "startMs": 25830,
+      "durationMs": 195
+    },
+    {
+      "word": "sang",
+      "startMs": 26025,
+      "durationMs": 260
+    },
+    {
+      "word": "bài",
+      "startMs": 26285,
+      "durationMs": 195
+    },
+    {
+      "word": "toán",
+      "startMs": 26480,
+      "durationMs": 260
+    },
+    {
+      "word": "khó",
+      "startMs": 26740,
+      "durationMs": 195
+    },
+    {
+      "word": "nhất:",
+      "startMs": 26935,
+      "durationMs": 325
+    },
+    {
+      "word": "từ",
+      "startMs": 27260,
+      "durationMs": 130
+    },
+    {
+      "word": "Phú",
+      "startMs": 27390,
+      "durationMs": 195
+    },
+    {
+      "word": "Xuân",
+      "startMs": 27585,
+      "durationMs": 260
+    },
+    {
+      "word": "ra",
+      "startMs": 27845,
+      "durationMs": 130
+    },
+    {
+      "word": "Nghệ",
+      "startMs": 27975,
+      "durationMs": 260
+    },
+    {
+      "word": "An",
+      "startMs": 28235,
+      "durationMs": 130
+    },
+    {
+      "word": "dài",
+      "startMs": 28365,
+      "durationMs": 195
+    },
+    {
+      "word": "khoảng",
+      "startMs": 28560,
+      "durationMs": 390
+    },
+    {
+      "word": "350",
+      "startMs": 28950,
+      "durationMs": 195
+    },
+    {
+      "word": "cây",
+      "startMs": 29145,
+      "durationMs": 195
+    },
+    {
+      "word": "số,",
+      "startMs": 29340,
+      "durationMs": 195
+    },
+    {
+      "word": "quân",
+      "startMs": 29539,
+      "durationMs": 257
+    },
+    {
+      "word": "bộ",
+      "startMs": 29796,
+      "durationMs": 129
+    },
+    {
+      "word": "bình",
+      "startMs": 29925,
+      "durationMs": 257
+    },
+    {
+      "word": "thường",
+      "startMs": 30182,
+      "durationMs": 386
+    },
+    {
+      "word": "đi",
+      "startMs": 30568,
+      "durationMs": 129
+    },
+    {
+      "word": "nửa",
+      "startMs": 30697,
+      "durationMs": 193
+    },
+    {
+      "word": "tháng",
+      "startMs": 30890,
+      "durationMs": 322
+    },
+    {
+      "word": "mới",
+      "startMs": 31212,
+      "durationMs": 193
+    },
+    {
+      "word": "tới",
+      "startMs": 31405,
+      "durationMs": 193
+    },
+    {
+      "word": "nơi",
+      "startMs": 31598,
+      "durationMs": 193
+    },
+    {
+      "word": "và",
+      "startMs": 31791,
+      "durationMs": 129
+    },
+    {
+      "word": "kiệt",
+      "startMs": 31920,
+      "durationMs": 257
+    },
+    {
+      "word": "sức.",
+      "startMs": 32177,
+      "durationMs": 257
+    },
+    {
+      "word": "Quang",
+      "startMs": 32870,
+      "durationMs": 275
+    },
+    {
+      "word": "Trung",
+      "startMs": 33145,
+      "durationMs": 275
+    },
+    {
+      "word": "giải",
+      "startMs": 33420,
+      "durationMs": 220
+    },
+    {
+      "word": "quyết",
+      "startMs": 33640,
+      "durationMs": 275
+    },
+    {
+      "word": "bằng",
+      "startMs": 33915,
+      "durationMs": 220
+    },
+    {
+      "word": "cơ",
+      "startMs": 34135,
+      "durationMs": 110
+    },
+    {
+      "word": "chế",
+      "startMs": 34245,
+      "durationMs": 165
+    },
+    {
+      "word": "ba",
+      "startMs": 34410,
+      "durationMs": 110
+    },
+    {
+      "word": "người",
+      "startMs": 34520,
+      "durationMs": 275
+    },
+    {
+      "word": "một",
+      "startMs": 34795,
+      "durationMs": 165
+    },
+    {
+      "word": "võng:",
+      "startMs": 34960,
+      "durationMs": 275
+    },
+    {
+      "word": "hai",
+      "startMs": 35235,
+      "durationMs": 165
+    },
+    {
+      "word": "người",
+      "startMs": 35400,
+      "durationMs": 275
+    },
+    {
+      "word": "khiêng",
+      "startMs": 35675,
+      "durationMs": 330
+    },
+    {
+      "word": "chạy,",
+      "startMs": 36005,
+      "durationMs": 275
+    },
+    {
+      "word": "một",
+      "startMs": 36281,
+      "durationMs": 172
+    },
+    {
+      "word": "người",
+      "startMs": 36453,
+      "durationMs": 287
+    },
+    {
+      "word": "nằm",
+      "startMs": 36740,
+      "durationMs": 172
+    },
+    {
+      "word": "võng",
+      "startMs": 36912,
+      "durationMs": 230
+    },
+    {
+      "word": "ăn",
+      "startMs": 37142,
+      "durationMs": 115
+    },
+    {
+      "word": "ngủ",
+      "startMs": 37257,
+      "durationMs": 172
+    },
+    {
+      "word": "rồi",
+      "startMs": 37429,
+      "durationMs": 172
+    },
+    {
+      "word": "đổi",
+      "startMs": 37601,
+      "durationMs": 172
+    },
+    {
+      "word": "ca",
+      "startMs": 37773,
+      "durationMs": 115
+    },
+    {
+      "word": "liên",
+      "startMs": 37888,
+      "durationMs": 230
+    },
+    {
+      "word": "tục",
+      "startMs": 38118,
+      "durationMs": 172
+    },
+    {
+      "word": "ngày",
+      "startMs": 38290,
+      "durationMs": 230
+    },
+    {
+      "word": "đêm,",
+      "startMs": 38520,
+      "durationMs": 230
+    },
+    {
+      "word": "vượt",
+      "startMs": 38750,
+      "durationMs": 224
+    },
+    {
+      "word": "trọn",
+      "startMs": 38974,
+      "durationMs": 224
+    },
+    {
+      "word": "chặng",
+      "startMs": 39198,
+      "durationMs": 281
+    },
+    {
+      "word": "đường",
+      "startMs": 39479,
+      "durationMs": 281
+    },
+    {
+      "word": "chỉ",
+      "startMs": 39760,
+      "durationMs": 168
+    },
+    {
+      "word": "trong",
+      "startMs": 39928,
+      "durationMs": 281
+    },
+    {
+      "word": "5",
+      "startMs": 40209,
+      "durationMs": 60
+    },
+    {
+      "word": "ngày",
+      "startMs": 40269,
+      "durationMs": 224
+    },
+    {
+      "word": "mà",
+      "startMs": 40493,
+      "durationMs": 112
+    },
+    {
+      "word": "vẫn",
+      "startMs": 40605,
+      "durationMs": 168
+    },
+    {
+      "word": "sung",
+      "startMs": 40773,
+      "durationMs": 224
+    },
+    {
+      "word": "sức",
+      "startMs": 40997,
+      "durationMs": 168
+    },
+    {
+      "word": "trước",
+      "startMs": 41165,
+      "durationMs": 281
+    },
+    {
+      "word": "giờ",
+      "startMs": 41446,
+      "durationMs": 168
+    },
+    {
+      "word": "đánh.",
+      "startMs": 41614,
+      "durationMs": 281
+    },
+    {
+      "word": "Tôn",
+      "startMs": 42540,
+      "durationMs": 187
+    },
+    {
+      "word": "Sĩ",
+      "startMs": 42727,
+      "durationMs": 125
+    },
+    {
+      "word": "Nghị",
+      "startMs": 42852,
+      "durationMs": 250
+    },
+    {
+      "word": "dựa",
+      "startMs": 43102,
+      "durationMs": 187
+    },
+    {
+      "word": "vào",
+      "startMs": 43289,
+      "durationMs": 187
+    },
+    {
+      "word": "tốc",
+      "startMs": 43476,
+      "durationMs": 187
+    },
+    {
+      "word": "độ",
+      "startMs": 43663,
+      "durationMs": 125
+    },
+    {
+      "word": "hành",
+      "startMs": 43788,
+      "durationMs": 250
+    },
+    {
+      "word": "quân",
+      "startMs": 44038,
+      "durationMs": 250
+    },
+    {
+      "word": "kiểu",
+      "startMs": 44288,
+      "durationMs": 250
+    },
+    {
+      "word": "cũ",
+      "startMs": 44538,
+      "durationMs": 125
+    },
+    {
+      "word": "nên",
+      "startMs": 44663,
+      "durationMs": 187
+    },
+    {
+      "word": "tin",
+      "startMs": 44850,
+      "durationMs": 187
+    },
+    {
+      "word": "chắc",
+      "startMs": 45037,
+      "durationMs": 250
+    },
+    {
+      "word": "quân",
+      "startMs": 45287,
+      "durationMs": 250
+    },
+    {
+      "word": "Tây",
+      "startMs": 45537,
+      "durationMs": 187
+    },
+    {
+      "word": "Sơn",
+      "startMs": 45724,
+      "durationMs": 187
+    },
+    {
+      "word": "chưa",
+      "startMs": 45911,
+      "durationMs": 250
+    },
+    {
+      "word": "thể",
+      "startMs": 46161,
+      "durationMs": 187
+    },
+    {
+      "word": "ra",
+      "startMs": 46348,
+      "durationMs": 125
+    },
+    {
+      "word": "Bắc",
+      "startMs": 46471,
+      "durationMs": 178
+    },
+    {
+      "word": "trước",
+      "startMs": 46649,
+      "durationMs": 297
+    },
+    {
+      "word": "mùa",
+      "startMs": 46946,
+      "durationMs": 178
+    },
+    {
+      "word": "xuân,",
+      "startMs": 47124,
+      "durationMs": 297
+    },
+    {
+      "word": "ung",
+      "startMs": 47421,
+      "durationMs": 178
+    },
+    {
+      "word": "dung",
+      "startMs": 47599,
+      "durationMs": 238
+    },
+    {
+      "word": "định",
+      "startMs": 47837,
+      "durationMs": 238
+    },
+    {
+      "word": "mồng",
+      "startMs": 48075,
+      "durationMs": 238
+    },
+    {
+      "word": "6",
+      "startMs": 48313,
+      "durationMs": 60
+    },
+    {
+      "word": "tháng",
+      "startMs": 48373,
+      "durationMs": 297
+    },
+    {
+      "word": "Giêng",
+      "startMs": 48670,
+      "durationMs": 297
+    },
+    {
+      "word": "mới",
+      "startMs": 48967,
+      "durationMs": 178
+    },
+    {
+      "word": "xuất",
+      "startMs": 49145,
+      "durationMs": 238
+    },
+    {
+      "word": "quân.",
+      "startMs": 49383,
+      "durationMs": 297
+    },
+    {
+      "word": "Quang",
+      "startMs": 50130,
+      "durationMs": 305
+    },
+    {
+      "word": "Trung",
+      "startMs": 50435,
+      "durationMs": 305
+    },
+    {
+      "word": "cho",
+      "startMs": 50740,
+      "durationMs": 183
+    },
+    {
+      "word": "lính",
+      "startMs": 50923,
+      "durationMs": 244
+    },
+    {
+      "word": "ăn",
+      "startMs": 51167,
+      "durationMs": 122
+    },
+    {
+      "word": "Tết",
+      "startMs": 51289,
+      "durationMs": 183
+    },
+    {
+      "word": "trước",
+      "startMs": 51472,
+      "durationMs": 305
+    },
+    {
+      "word": "từ",
+      "startMs": 51777,
+      "durationMs": 122
+    },
+    {
+      "word": "đêm",
+      "startMs": 51899,
+      "durationMs": 183
+    },
+    {
+      "word": "30,",
+      "startMs": 52082,
+      "durationMs": 183
+    },
+    {
+      "word": "vượt",
+      "startMs": 52262,
+      "durationMs": 241
+    },
+    {
+      "word": "sông",
+      "startMs": 52503,
+      "durationMs": 241
+    },
+    {
+      "word": "Gián",
+      "startMs": 52744,
+      "durationMs": 241
+    },
+    {
+      "word": "Khẩu",
+      "startMs": 52985,
+      "durationMs": 241
+    },
+    {
+      "word": "bắt",
+      "startMs": 53226,
+      "durationMs": 181
+    },
+    {
+      "word": "sống",
+      "startMs": 53407,
+      "durationMs": 241
+    },
+    {
+      "word": "toàn",
+      "startMs": 53648,
+      "durationMs": 241
+    },
+    {
+      "word": "bộ",
+      "startMs": 53889,
+      "durationMs": 121
+    },
+    {
+      "word": "đồn",
+      "startMs": 54010,
+      "durationMs": 181
+    },
+    {
+      "word": "tiền",
+      "startMs": 54191,
+      "durationMs": 241
+    },
+    {
+      "word": "tiêu,",
+      "startMs": 54432,
+      "durationMs": 301
+    },
+    {
+      "word": "cắt",
+      "startMs": 54734,
+      "durationMs": 181
+    },
+    {
+      "word": "đứt",
+      "startMs": 54915,
+      "durationMs": 181
+    },
+    {
+      "word": "sạch",
+      "startMs": 55096,
+      "durationMs": 241
+    },
+    {
+      "word": "đường",
+      "startMs": 55337,
+      "durationMs": 301
+    },
+    {
+      "word": "dây",
+      "startMs": 55638,
+      "durationMs": 181
+    },
+    {
+      "word": "tình",
+      "startMs": 55819,
+      "durationMs": 241
+    },
+    {
+      "word": "báo",
+      "startMs": 56060,
+      "durationMs": 181
+    },
+    {
+      "word": "về",
+      "startMs": 56241,
+      "durationMs": 120
+    },
+    {
+      "word": "Thăng",
+      "startMs": 56361,
+      "durationMs": 301
+    },
+    {
+      "word": "Long.",
+      "startMs": 56662,
+      "durationMs": 301
+    },
+    {
+      "word": "Đến",
+      "startMs": 57610,
+      "durationMs": 205
+    },
+    {
+      "word": "đêm",
+      "startMs": 57815,
+      "durationMs": 205
+    },
+    {
+      "word": "mồng",
+      "startMs": 58020,
+      "durationMs": 273
+    },
+    {
+      "word": "3",
+      "startMs": 58293,
+      "durationMs": 68
+    },
+    {
+      "word": "Tết,",
+      "startMs": 58361,
+      "durationMs": 273
+    },
+    {
+      "word": "đại",
+      "startMs": 58634,
+      "durationMs": 205
+    },
+    {
+      "word": "quân",
+      "startMs": 58839,
+      "durationMs": 273
+    },
+    {
+      "word": "áp",
+      "startMs": 59112,
+      "durationMs": 137
+    },
+    {
+      "word": "sát",
+      "startMs": 59249,
+      "durationMs": 205
+    },
+    {
+      "word": "vây",
+      "startMs": 59454,
+      "durationMs": 205
+    },
+    {
+      "word": "kín",
+      "startMs": 59659,
+      "durationMs": 205
+    },
+    {
+      "word": "đồn",
+      "startMs": 59864,
+      "durationMs": 205
+    },
+    {
+      "word": "Hà",
+      "startMs": 60069,
+      "durationMs": 137
+    },
+    {
+      "word": "Hồi.",
+      "startMs": 60206,
+      "durationMs": 273
+    },
+    {
+      "word": "Thay",
+      "startMs": 60920,
+      "durationMs": 227
+    },
+    {
+      "word": "vì",
+      "startMs": 61147,
+      "durationMs": 114
+    },
+    {
+      "word": "đánh",
+      "startMs": 61261,
+      "durationMs": 227
+    },
+    {
+      "word": "tốn",
+      "startMs": 61488,
+      "durationMs": 171
+    },
+    {
+      "word": "quân,",
+      "startMs": 61659,
+      "durationMs": 284
+    },
+    {
+      "word": "Quang",
+      "startMs": 61943,
+      "durationMs": 284
+    },
+    {
+      "word": "Trung",
+      "startMs": 62227,
+      "durationMs": 284
+    },
+    {
+      "word": "cho",
+      "startMs": 62511,
+      "durationMs": 171
+    },
+    {
+      "word": "bắc",
+      "startMs": 62682,
+      "durationMs": 171
+    },
+    {
+      "word": "loa",
+      "startMs": 62853,
+      "durationMs": 171
+    },
+    {
+      "word": "gọi",
+      "startMs": 63024,
+      "durationMs": 171
+    },
+    {
+      "word": "hàng",
+      "startMs": 63195,
+      "durationMs": 227
+    },
+    {
+      "word": "từ",
+      "startMs": 63422,
+      "durationMs": 114
+    },
+    {
+      "word": "bốn",
+      "startMs": 63536,
+      "durationMs": 171
+    },
+    {
+      "word": "phía",
+      "startMs": 63707,
+      "durationMs": 227
+    },
+    {
+      "word": "khiến",
+      "startMs": 63934,
+      "durationMs": 284
+    },
+    {
+      "word": "cả",
+      "startMs": 64218,
+      "durationMs": 114
+    },
+    {
+      "word": "đồn",
+      "startMs": 64332,
+      "durationMs": 171
+    },
+    {
+      "word": "đầu",
+      "startMs": 64503,
+      "durationMs": 171
+    },
+    {
+      "word": "hàng",
+      "startMs": 64673,
+      "durationMs": 219
+    },
+    {
+      "word": "nguyên",
+      "startMs": 64892,
+      "durationMs": 329
+    },
+    {
+      "word": "vẹn",
+      "startMs": 65221,
+      "durationMs": 164
+    },
+    {
+      "word": "không",
+      "startMs": 65385,
+      "durationMs": 274
+    },
+    {
+      "word": "tốn",
+      "startMs": 65659,
+      "durationMs": 164
+    },
+    {
+      "word": "một",
+      "startMs": 65823,
+      "durationMs": 164
+    },
+    {
+      "word": "mũi",
+      "startMs": 65987,
+      "durationMs": 164
+    },
+    {
+      "word": "tên,",
+      "startMs": 66151,
+      "durationMs": 219
+    },
+    {
+      "word": "thu",
+      "startMs": 66371,
+      "durationMs": 167
+    },
+    {
+      "word": "trọn",
+      "startMs": 66538,
+      "durationMs": 223
+    },
+    {
+      "word": "kho",
+      "startMs": 66761,
+      "durationMs": 167
+    },
+    {
+      "word": "lương",
+      "startMs": 66928,
+      "durationMs": 278
+    },
+    {
+      "word": "thảo",
+      "startMs": 67206,
+      "durationMs": 223
+    },
+    {
+      "word": "và",
+      "startMs": 67429,
+      "durationMs": 111
+    },
+    {
+      "word": "khí",
+      "startMs": 67540,
+      "durationMs": 167
+    },
+    {
+      "word": "giới",
+      "startMs": 67707,
+      "durationMs": 223
+    },
+    {
+      "word": "địch",
+      "startMs": 67930,
+      "durationMs": 223
+    },
+    {
+      "word": "ngay",
+      "startMs": 68153,
+      "durationMs": 223
+    },
+    {
+      "word": "trước",
+      "startMs": 68376,
+      "durationMs": 278
+    },
+    {
+      "word": "cửa",
+      "startMs": 68654,
+      "durationMs": 167
+    },
+    {
+      "word": "ngõ",
+      "startMs": 68821,
+      "durationMs": 167
+    },
+    {
+      "word": "kinh",
+      "startMs": 68988,
+      "durationMs": 223
+    },
+    {
+      "word": "thành.",
+      "startMs": 69211,
+      "durationMs": 334
+    },
+    {
+      "word": "Chốt",
+      "startMs": 70190,
+      "durationMs": 218
+    },
+    {
+      "word": "thép",
+      "startMs": 70408,
+      "durationMs": 218
+    },
+    {
+      "word": "khó",
+      "startMs": 70626,
+      "durationMs": 164
+    },
+    {
+      "word": "nhất",
+      "startMs": 70790,
+      "durationMs": 218
+    },
+    {
+      "word": "là",
+      "startMs": 71008,
+      "durationMs": 109
+    },
+    {
+      "word": "đồn",
+      "startMs": 71117,
+      "durationMs": 164
+    },
+    {
+      "word": "Ngọc",
+      "startMs": 71281,
+      "durationMs": 218
+    },
+    {
+      "word": "Hồi",
+      "startMs": 71499,
+      "durationMs": 164
+    },
+    {
+      "word": "với",
+      "startMs": 71663,
+      "durationMs": 164
+    },
+    {
+      "word": "đại",
+      "startMs": 71827,
+      "durationMs": 164
+    },
+    {
+      "word": "bác",
+      "startMs": 71991,
+      "durationMs": 164
+    },
+    {
+      "word": "và",
+      "startMs": 72155,
+      "durationMs": 109
+    },
+    {
+      "word": "ống",
+      "startMs": 72264,
+      "durationMs": 164
+    },
+    {
+      "word": "phun",
+      "startMs": 72428,
+      "durationMs": 218
+    },
+    {
+      "word": "lửa",
+      "startMs": 72646,
+      "durationMs": 164
+    },
+    {
+      "word": "dày",
+      "startMs": 72810,
+      "durationMs": 164
+    },
+    {
+      "word": "đặc.",
+      "startMs": 72974,
+      "durationMs": 218
+    },
+    {
+      "word": "Quang",
+      "startMs": 73600,
+      "durationMs": 320
+    },
+    {
+      "word": "Trung",
+      "startMs": 73920,
+      "durationMs": 320
+    },
+    {
+      "word": "cho",
+      "startMs": 74240,
+      "durationMs": 192
+    },
+    {
+      "word": "ghép",
+      "startMs": 74432,
+      "durationMs": 256
+    },
+    {
+      "word": "ba",
+      "startMs": 74688,
+      "durationMs": 128
+    },
+    {
+      "word": "tấm",
+      "startMs": 74816,
+      "durationMs": 192
+    },
+    {
+      "word": "ván",
+      "startMs": 75008,
+      "durationMs": 192
+    },
+    {
+      "word": "gỗ",
+      "startMs": 75200,
+      "durationMs": 128
+    },
+    {
+      "word": "phủ",
+      "startMs": 75328,
+      "durationMs": 192
+    },
+    {
+      "word": "rơm",
+      "startMs": 75520,
+      "durationMs": 192
+    },
+    {
+      "word": "dấp",
+      "startMs": 75712,
+      "durationMs": 192
+    },
+    {
+      "word": "ướt",
+      "startMs": 75904,
+      "durationMs": 192
+    },
+    {
+      "word": "nước",
+      "startMs": 76096,
+      "durationMs": 256
+    },
+    {
+      "word": "làm",
+      "startMs": 76352,
+      "durationMs": 192
+    },
+    {
+      "word": "lá",
+      "startMs": 76544,
+      "durationMs": 128
+    },
+    {
+      "word": "chắn",
+      "startMs": 76672,
+      "durationMs": 256
+    },
+    {
+      "word": "di",
+      "startMs": 76928,
+      "durationMs": 128
+    },
+    {
+      "word": "động.",
+      "startMs": 77056,
+      "durationMs": 320
+    },
+    {
+      "word": "Nước",
+      "startMs": 77840,
+      "durationMs": 250
+    },
+    {
+      "word": "trong",
+      "startMs": 78090,
+      "durationMs": 312
+    },
+    {
+      "word": "rơm",
+      "startMs": 78402,
+      "durationMs": 187
+    },
+    {
+      "word": "dập",
+      "startMs": 78589,
+      "durationMs": 187
+    },
+    {
+      "word": "tắt",
+      "startMs": 78776,
+      "durationMs": 187
+    },
+    {
+      "word": "lửa",
+      "startMs": 78963,
+      "durationMs": 187
+    },
+    {
+      "word": "và",
+      "startMs": 79150,
+      "durationMs": 125
+    },
+    {
+      "word": "cản",
+      "startMs": 79275,
+      "durationMs": 187
+    },
+    {
+      "word": "đạn",
+      "startMs": 79462,
+      "durationMs": 187
+    },
+    {
+      "word": "nhỏ,",
+      "startMs": 79649,
+      "durationMs": 250
+    },
+    {
+      "word": "giúp",
+      "startMs": 79899,
+      "durationMs": 253
+    },
+    {
+      "word": "đội",
+      "startMs": 80152,
+      "durationMs": 190
+    },
+    {
+      "word": "cảm",
+      "startMs": 80342,
+      "durationMs": 190
+    },
+    {
+      "word": "tử",
+      "startMs": 80532,
+      "durationMs": 126
+    },
+    {
+      "word": "áp",
+      "startMs": 80658,
+      "durationMs": 126
+    },
+    {
+      "word": "sát",
+      "startMs": 80784,
+      "durationMs": 190
+    },
+    {
+      "word": "chân",
+      "startMs": 80974,
+      "durationMs": 253
+    },
+    {
+      "word": "lũy",
+      "startMs": 81227,
+      "durationMs": 190
+    },
+    {
+      "word": "rồi",
+      "startMs": 81417,
+      "durationMs": 190
+    },
+    {
+      "word": "vứt",
+      "startMs": 81607,
+      "durationMs": 190
+    },
+    {
+      "word": "ván",
+      "startMs": 81797,
+      "durationMs": 190
+    },
+    {
+      "word": "rút",
+      "startMs": 81987,
+      "durationMs": 190
+    },
+    {
+      "word": "đoản",
+      "startMs": 82177,
+      "durationMs": 253
+    },
+    {
+      "word": "đao",
+      "startMs": 82430,
+      "durationMs": 190
+    },
+    {
+      "word": "cận",
+      "startMs": 82620,
+      "durationMs": 190
+    },
+    {
+      "word": "chiến,",
+      "startMs": 82810,
+      "durationMs": 379
+    },
+    {
+      "word": "khiến",
+      "startMs": 83184,
+      "durationMs": 299
+    },
+    {
+      "word": "pháo",
+      "startMs": 83483,
+      "durationMs": 239
+    },
+    {
+      "word": "binh",
+      "startMs": 83722,
+      "durationMs": 239
+    },
+    {
+      "word": "địch",
+      "startMs": 83961,
+      "durationMs": 239
+    },
+    {
+      "word": "tê",
+      "startMs": 84200,
+      "durationMs": 120
+    },
+    {
+      "word": "liệt",
+      "startMs": 84320,
+      "durationMs": 239
+    },
+    {
+      "word": "hoàn",
+      "startMs": 84559,
+      "durationMs": 239
+    },
+    {
+      "word": "toàn.",
+      "startMs": 84798,
+      "durationMs": 299
+    },
+    {
+      "word": "Cùng",
+      "startMs": 85730,
+      "durationMs": 233
+    },
+    {
+      "word": "rạng",
+      "startMs": 85963,
+      "durationMs": 233
+    },
+    {
+      "word": "sáng",
+      "startMs": 86196,
+      "durationMs": 233
+    },
+    {
+      "word": "mồng",
+      "startMs": 86429,
+      "durationMs": 233
+    },
+    {
+      "word": "5",
+      "startMs": 86662,
+      "durationMs": 60
+    },
+    {
+      "word": "đó,",
+      "startMs": 86722,
+      "durationMs": 175
+    },
+    {
+      "word": "Quang",
+      "startMs": 86896,
+      "durationMs": 298
+    },
+    {
+      "word": "Trung",
+      "startMs": 87194,
+      "durationMs": 298
+    },
+    {
+      "word": "không",
+      "startMs": 87492,
+      "durationMs": 298
+    },
+    {
+      "word": "đánh",
+      "startMs": 87790,
+      "durationMs": 238
+    },
+    {
+      "word": "một",
+      "startMs": 88028,
+      "durationMs": 179
+    },
+    {
+      "word": "mũi",
+      "startMs": 88207,
+      "durationMs": 179
+    },
+    {
+      "word": "đơn",
+      "startMs": 88386,
+      "durationMs": 179
+    },
+    {
+      "word": "lẻ",
+      "startMs": 88565,
+      "durationMs": 119
+    },
+    {
+      "word": "mà",
+      "startMs": 88684,
+      "durationMs": 119
+    },
+    {
+      "word": "tung",
+      "startMs": 88803,
+      "durationMs": 238
+    },
+    {
+      "word": "ra",
+      "startMs": 89041,
+      "durationMs": 119
+    },
+    {
+      "word": "5",
+      "startMs": 89160,
+      "durationMs": 60
+    },
+    {
+      "word": "đạo",
+      "startMs": 89220,
+      "durationMs": 179
+    },
+    {
+      "word": "quân",
+      "startMs": 89399,
+      "durationMs": 238
+    },
+    {
+      "word": "đồng",
+      "startMs": 89637,
+      "durationMs": 238
+    },
+    {
+      "word": "bộ",
+      "startMs": 89875,
+      "durationMs": 119
+    },
+    {
+      "word": "như",
+      "startMs": 89994,
+      "durationMs": 179
+    },
+    {
+      "word": "chiếc",
+      "startMs": 90173,
+      "durationMs": 298
+    },
+    {
+      "word": "lưới.",
+      "startMs": 90471,
+      "durationMs": 298
+    },
+    {
+      "word": "Trong",
+      "startMs": 91210,
+      "durationMs": 296
+    },
+    {
+      "word": "khi",
+      "startMs": 91506,
+      "durationMs": 178
+    },
+    {
+      "word": "ông",
+      "startMs": 91684,
+      "durationMs": 178
+    },
+    {
+      "word": "nghiền",
+      "startMs": 91862,
+      "durationMs": 355
+    },
+    {
+      "word": "nát",
+      "startMs": 92217,
+      "durationMs": 178
+    },
+    {
+      "word": "Ngọc",
+      "startMs": 92395,
+      "durationMs": 237
+    },
+    {
+      "word": "Hồi",
+      "startMs": 92632,
+      "durationMs": 178
+    },
+    {
+      "word": "ở",
+      "startMs": 92810,
+      "durationMs": 60
+    },
+    {
+      "word": "cửa",
+      "startMs": 92870,
+      "durationMs": 178
+    },
+    {
+      "word": "Nam,",
+      "startMs": 93048,
+      "durationMs": 237
+    },
+    {
+      "word": "Đô",
+      "startMs": 93283,
+      "durationMs": 121
+    },
+    {
+      "word": "đốc",
+      "startMs": 93404,
+      "durationMs": 181
+    },
+    {
+      "word": "Long",
+      "startMs": 93585,
+      "durationMs": 241
+    },
+    {
+      "word": "tung",
+      "startMs": 93826,
+      "durationMs": 241
+    },
+    {
+      "word": "hỏa",
+      "startMs": 94067,
+      "durationMs": 181
+    },
+    {
+      "word": "công",
+      "startMs": 94248,
+      "durationMs": 241
+    },
+    {
+      "word": "đốt",
+      "startMs": 94489,
+      "durationMs": 181
+    },
+    {
+      "word": "cháy",
+      "startMs": 94670,
+      "durationMs": 241
+    },
+    {
+      "word": "đồn",
+      "startMs": 94911,
+      "durationMs": 181
+    },
+    {
+      "word": "Đống",
+      "startMs": 95092,
+      "durationMs": 241
+    },
+    {
+      "word": "Đa",
+      "startMs": 95333,
+      "durationMs": 121
+    },
+    {
+      "word": "mở",
+      "startMs": 95454,
+      "durationMs": 121
+    },
+    {
+      "word": "toang",
+      "startMs": 95575,
+      "durationMs": 302
+    },
+    {
+      "word": "cửa",
+      "startMs": 95877,
+      "durationMs": 181
+    },
+    {
+      "word": "Tây,",
+      "startMs": 96058,
+      "durationMs": 241
+    },
+    {
+      "word": "còn",
+      "startMs": 96298,
+      "durationMs": 182
+    },
+    {
+      "word": "ba",
+      "startMs": 96480,
+      "durationMs": 122
+    },
+    {
+      "word": "đạo",
+      "startMs": 96602,
+      "durationMs": 182
+    },
+    {
+      "word": "quân",
+      "startMs": 96784,
+      "durationMs": 243
+    },
+    {
+      "word": "khác",
+      "startMs": 97027,
+      "durationMs": 243
+    },
+    {
+      "word": "phục",
+      "startMs": 97270,
+      "durationMs": 243
+    },
+    {
+      "word": "sẵn",
+      "startMs": 97513,
+      "durationMs": 182
+    },
+    {
+      "word": "ở",
+      "startMs": 97695,
+      "durationMs": 61
+    },
+    {
+      "word": "Đầm",
+      "startMs": 97756,
+      "durationMs": 182
+    },
+    {
+      "word": "Mực,",
+      "startMs": 97938,
+      "durationMs": 243
+    },
+    {
+      "word": "Hải",
+      "startMs": 98182,
+      "durationMs": 174
+    },
+    {
+      "word": "Dương",
+      "startMs": 98356,
+      "durationMs": 290
+    },
+    {
+      "word": "và",
+      "startMs": 98646,
+      "durationMs": 116
+    },
+    {
+      "word": "Lạng",
+      "startMs": 98762,
+      "durationMs": 232
+    },
+    {
+      "word": "Giang",
+      "startMs": 98994,
+      "durationMs": 290
+    },
+    {
+      "word": "khóa",
+      "startMs": 99284,
+      "durationMs": 232
+    },
+    {
+      "word": "chặt",
+      "startMs": 99516,
+      "durationMs": 232
+    },
+    {
+      "word": "mọi",
+      "startMs": 99748,
+      "durationMs": 174
+    },
+    {
+      "word": "đường",
+      "startMs": 99922,
+      "durationMs": 290
+    },
+    {
+      "word": "rút.",
+      "startMs": 100212,
+      "durationMs": 232
+    },
+    {
+      "word": "Thế",
+      "startMs": 101080,
+      "durationMs": 152
+    },
+    {
+      "word": "trận",
+      "startMs": 101232,
+      "durationMs": 203
+    },
+    {
+      "word": "sụp",
+      "startMs": 101435,
+      "durationMs": 152
+    },
+    {
+      "word": "đổ",
+      "startMs": 101587,
+      "durationMs": 102
+    },
+    {
+      "word": "dây",
+      "startMs": 101689,
+      "durationMs": 152
+    },
+    {
+      "word": "chuyền",
+      "startMs": 101841,
+      "durationMs": 305
+    },
+    {
+      "word": "chỉ",
+      "startMs": 102146,
+      "durationMs": 152
+    },
+    {
+      "word": "trong",
+      "startMs": 102298,
+      "durationMs": 254
+    },
+    {
+      "word": "một",
+      "startMs": 102552,
+      "durationMs": 152
+    },
+    {
+      "word": "buổi",
+      "startMs": 102704,
+      "durationMs": 203
+    },
+    {
+      "word": "sáng.",
+      "startMs": 102907,
+      "durationMs": 254
+    },
+    {
+      "word": "Tôn",
+      "startMs": 103610,
+      "durationMs": 182
+    },
+    {
+      "word": "Sĩ",
+      "startMs": 103792,
+      "durationMs": 121
+    },
+    {
+      "word": "Nghị",
+      "startMs": 103913,
+      "durationMs": 242
+    },
+    {
+      "word": "vội",
+      "startMs": 104155,
+      "durationMs": 182
+    },
+    {
+      "word": "vã",
+      "startMs": 104337,
+      "durationMs": 121
+    },
+    {
+      "word": "tháo",
+      "startMs": 104458,
+      "durationMs": 242
+    },
+    {
+      "word": "chạy",
+      "startMs": 104700,
+      "durationMs": 242
+    },
+    {
+      "word": "qua",
+      "startMs": 104942,
+      "durationMs": 182
+    },
+    {
+      "word": "cầu",
+      "startMs": 105124,
+      "durationMs": 182
+    },
+    {
+      "word": "phao",
+      "startMs": 105306,
+      "durationMs": 242
+    },
+    {
+      "word": "sông",
+      "startMs": 105548,
+      "durationMs": 242
+    },
+    {
+      "word": "Nhị",
+      "startMs": 105790,
+      "durationMs": 182
+    },
+    {
+      "word": "Hà",
+      "startMs": 105972,
+      "durationMs": 121
+    },
+    {
+      "word": "đến",
+      "startMs": 106093,
+      "durationMs": 182
+    },
+    {
+      "word": "mức",
+      "startMs": 106275,
+      "durationMs": 182
+    },
+    {
+      "word": "cầu",
+      "startMs": 106457,
+      "durationMs": 182
+    },
+    {
+      "word": "đứt",
+      "startMs": 106639,
+      "durationMs": 182
+    },
+    {
+      "word": "giữa",
+      "startMs": 106821,
+      "durationMs": 242
+    },
+    {
+      "word": "dòng.",
+      "startMs": 107063,
+      "durationMs": 303
+    },
+    {
+      "word": "Đúng",
+      "startMs": 107810,
+      "durationMs": 226
+    },
+    {
+      "word": "trưa",
+      "startMs": 108036,
+      "durationMs": 226
+    },
+    {
+      "word": "mồng",
+      "startMs": 108262,
+      "durationMs": 226
+    },
+    {
+      "word": "5",
+      "startMs": 108488,
+      "durationMs": 60
+    },
+    {
+      "word": "Tết,",
+      "startMs": 108548,
+      "durationMs": 226
+    },
+    {
+      "word": "Quang",
+      "startMs": 108771,
+      "durationMs": 282
+    },
+    {
+      "word": "Trung",
+      "startMs": 109053,
+      "durationMs": 282
+    },
+    {
+      "word": "mặc",
+      "startMs": 109335,
+      "durationMs": 169
+    },
+    {
+      "word": "chiến",
+      "startMs": 109504,
+      "durationMs": 282
+    },
+    {
+      "word": "bào",
+      "startMs": 109786,
+      "durationMs": 169
+    },
+    {
+      "word": "sạm",
+      "startMs": 109955,
+      "durationMs": 169
+    },
+    {
+      "word": "đen",
+      "startMs": 110124,
+      "durationMs": 169
+    },
+    {
+      "word": "khói",
+      "startMs": 110293,
+      "durationMs": 225
+    },
+    {
+      "word": "súng",
+      "startMs": 110518,
+      "durationMs": 225
+    },
+    {
+      "word": "tiến",
+      "startMs": 110743,
+      "durationMs": 225
+    },
+    {
+      "word": "vào",
+      "startMs": 110968,
+      "durationMs": 169
+    },
+    {
+      "word": "Thăng",
+      "startMs": 111137,
+      "durationMs": 282
+    },
+    {
+      "word": "Long,",
+      "startMs": 111419,
+      "durationMs": 282
+    },
+    {
+      "word": "sớm",
+      "startMs": 111700,
+      "durationMs": 178
+    },
+    {
+      "word": "hơn",
+      "startMs": 111878,
+      "durationMs": 178
+    },
+    {
+      "word": "hẳn",
+      "startMs": 112056,
+      "durationMs": 178
+    },
+    {
+      "word": "hai",
+      "startMs": 112234,
+      "durationMs": 178
+    },
+    {
+      "word": "ngày",
+      "startMs": 112412,
+      "durationMs": 237
+    },
+    {
+      "word": "so",
+      "startMs": 112649,
+      "durationMs": 119
+    },
+    {
+      "word": "với",
+      "startMs": 112768,
+      "durationMs": 178
+    },
+    {
+      "word": "lời",
+      "startMs": 112946,
+      "durationMs": 178
+    },
+    {
+      "word": "hẹn",
+      "startMs": 113124,
+      "durationMs": 178
+    },
+    {
+      "word": "mồng",
+      "startMs": 113302,
+      "durationMs": 237
+    },
+    {
+      "word": "7",
+      "startMs": 113539,
+      "durationMs": 60
+    },
+    {
+      "word": "lúc",
+      "startMs": 113599,
+      "durationMs": 178
+    },
+    {
+      "word": "xuất",
+      "startMs": 113777,
+      "durationMs": 237
+    },
+    {
+      "word": "quân.",
+      "startMs": 114014,
+      "durationMs": 296
+    },
+    {
+      "word": "Lịch",
+      "startMs": 114960,
+      "durationMs": 236
+    },
+    {
+      "word": "sử",
+      "startMs": 115196,
+      "durationMs": 118
+    },
+    {
+      "word": "thường",
+      "startMs": 115314,
+      "durationMs": 354
+    },
+    {
+      "word": "nhớ",
+      "startMs": 115668,
+      "durationMs": 177
+    },
+    {
+      "word": "đến",
+      "startMs": 115845,
+      "durationMs": 177
+    },
+    {
+      "word": "khí",
+      "startMs": 116022,
+      "durationMs": 177
+    },
+    {
+      "word": "thế",
+      "startMs": 116199,
+      "durationMs": 177
+    },
+    {
+      "word": "hào",
+      "startMs": 116376,
+      "durationMs": 177
+    },
+    {
+      "word": "hùng,",
+      "startMs": 116553,
+      "durationMs": 295
+    },
+    {
+      "word": "nhưng",
+      "startMs": 116850,
+      "durationMs": 300
+    },
+    {
+      "word": "đằng",
+      "startMs": 117150,
+      "durationMs": 240
+    },
+    {
+      "word": "sau",
+      "startMs": 117390,
+      "durationMs": 180
+    },
+    {
+      "word": "chiến",
+      "startMs": 117570,
+      "durationMs": 300
+    },
+    {
+      "word": "thắng",
+      "startMs": 117870,
+      "durationMs": 300
+    },
+    {
+      "word": "Ngọc",
+      "startMs": 118170,
+      "durationMs": 240
+    },
+    {
+      "word": "Hồi",
+      "startMs": 118410,
+      "durationMs": 180
+    },
+    {
+      "word": "Đống",
+      "startMs": 118590,
+      "durationMs": 240
+    },
+    {
+      "word": "Đa",
+      "startMs": 118830,
+      "durationMs": 120
+    },
+    {
+      "word": "là",
+      "startMs": 118950,
+      "durationMs": 120
+    },
+    {
+      "word": "một",
+      "startMs": 119070,
+      "durationMs": 180
+    },
+    {
+      "word": "bộ",
+      "startMs": 119250,
+      "durationMs": 120
+    },
+    {
+      "word": "máy",
+      "startMs": 119370,
+      "durationMs": 180
+    },
+    {
+      "word": "hậu",
+      "startMs": 119550,
+      "durationMs": 180
+    },
+    {
+      "word": "cần,",
+      "startMs": 119730,
+      "durationMs": 240
+    },
+    {
+      "word": "tình",
+      "startMs": 119968,
+      "durationMs": 241
+    },
+    {
+      "word": "báo",
+      "startMs": 120209,
+      "durationMs": 181
+    },
+    {
+      "word": "và",
+      "startMs": 120390,
+      "durationMs": 121
+    },
+    {
+      "word": "tốc",
+      "startMs": 120511,
+      "durationMs": 181
+    },
+    {
+      "word": "độ",
+      "startMs": 120692,
+      "durationMs": 121
+    },
+    {
+      "word": "vận",
+      "startMs": 120813,
+      "durationMs": 181
+    },
+    {
+      "word": "hành",
+      "startMs": 120994,
+      "durationMs": 241
+    },
+    {
+      "word": "chính",
+      "startMs": 121235,
+      "durationMs": 301
+    },
+    {
+      "word": "xác",
+      "startMs": 121536,
+      "durationMs": 181
+    },
+    {
+      "word": "tới",
+      "startMs": 121717,
+      "durationMs": 181
+    },
+    {
+      "word": "từng",
+      "startMs": 121898,
+      "durationMs": 241
+    },
+    {
+      "word": "giờ.",
+      "startMs": 122139,
+      "durationMs": 241
+    },
+    {
+      "word": "Khi",
+      "startMs": 122820,
+      "durationMs": 168
+    },
+    {
+      "word": "tốc",
+      "startMs": 122988,
+      "durationMs": 168
+    },
+    {
+      "word": "độ",
+      "startMs": 123156,
+      "durationMs": 112
+    },
+    {
+      "word": "được",
+      "startMs": 123268,
+      "durationMs": 224
+    },
+    {
+      "word": "tổ",
+      "startMs": 123492,
+      "durationMs": 112
+    },
+    {
+      "word": "chức",
+      "startMs": 123604,
+      "durationMs": 224
+    },
+    {
+      "word": "thành",
+      "startMs": 123828,
+      "durationMs": 280
+    },
+    {
+      "word": "hệ",
+      "startMs": 124108,
+      "durationMs": 112
+    },
+    {
+      "word": "thống,",
+      "startMs": 124220,
+      "durationMs": 336
+    },
+    {
+      "word": "đội",
+      "startMs": 124558,
+      "durationMs": 173
+    },
+    {
+      "word": "quân",
+      "startMs": 124731,
+      "durationMs": 230
+    },
+    {
+      "word": "ít",
+      "startMs": 124961,
+      "durationMs": 115
+    },
+    {
+      "word": "hơn",
+      "startMs": 125076,
+      "durationMs": 173
+    },
+    {
+      "word": "vẫn",
+      "startMs": 125249,
+      "durationMs": 173
+    },
+    {
+      "word": "có",
+      "startMs": 125422,
+      "durationMs": 115
+    },
+    {
+      "word": "thể",
+      "startMs": 125537,
+      "durationMs": 173
+    },
+    {
+      "word": "đập",
+      "startMs": 125710,
+      "durationMs": 173
+    },
+    {
+      "word": "tan",
+      "startMs": 125883,
+      "durationMs": 173
+    },
+    {
+      "word": "đối",
+      "startMs": 126056,
+      "durationMs": 173
+    },
+    {
+      "word": "thủ",
+      "startMs": 126229,
+      "durationMs": 173
+    },
+    {
+      "word": "đông",
+      "startMs": 126402,
+      "durationMs": 230
+    },
+    {
+      "word": "gấp",
+      "startMs": 126632,
+      "durationMs": 173
+    },
+    {
+      "word": "nhiều",
+      "startMs": 126805,
+      "durationMs": 288
+    },
+    {
+      "word": "lần.",
+      "startMs": 127093,
+      "durationMs": 230
+    }
+  ]
+}

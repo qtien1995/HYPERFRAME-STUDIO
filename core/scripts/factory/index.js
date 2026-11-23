@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 import minimist from "minimist";
 import { validateSpec } from "../../schemas/zod.js";
 import { duration } from "./media.js";
+import { appendAuditLog } from "./audit-log.js";
+import { auditProjectComposition } from "../validate/composition-audit.js";
+import qcValidator from "./qc-validator.cjs";
 import {
   ROOT,
   artifactPath,
@@ -18,6 +21,8 @@ import {
   stageInput
 } from "./state.js";
 import { loadProjectConfig } from "./project-config.js";
+
+const { validateQcSignoff } = qcValidator;
 
 // Kiểm tra CTA bị cấm theo brand của dự án (chỉ chạy khi dự án có brand và brand khai báo forbiddenCtaPatterns)
 function checkBrandCta(project, content, filename) {
@@ -54,8 +59,8 @@ function requireBlueprint(project) {
   const file = artifactPath(project, "PRODUCTION-BLUEPRINT.md");
   if (!fs.existsSync(file) || fs.statSync(file).size < 800) {
     throw new Error(
-      `[PHASE 2 LOCK]: Thiếu hoặc chưa hoàn chỉnh 'projects/${project}/PRODUCTION-BLUEPRINT.md' (yêu cầu >= 800 bytes). ` +
-      `Cấm nhảy cóc từ TTS sang viết code! Bắt buộc hoàn thành Pha 2 (xuất PRODUCTION-BLUEPRINT.md gồm Word Map/anchor, Palette :root, DOM/SVG và kịch bản GSAP T(wordIndex)) và dừng nghiệm thu trước khi sang Pha 3.`
+      `[PHASE 2/3 LOCK]: Thiếu hoặc chưa hoàn chỉnh 'projects/${project}/PRODUCTION-BLUEPRINT.md' (yêu cầu >= 800 bytes). ` +
+      `Cấm nhảy cóc từ TTS sang viết code! Bắt buộc hoàn thành PRODUCTION-BLUEPRINT.md (Word Map/anchor, Palette :root, DOM/SVG và kịch bản GSAP T(wordIndex)) trước khi sang code.`
     );
   }
   const content = fs.readFileSync(file, "utf8");
@@ -63,8 +68,8 @@ function requireBlueprint(project) {
   const missing = requiredTokens.filter(t => !content.includes(t));
   if (missing.length > 0) {
     throw new Error(
-      `[PHASE 2 LOCK]: 'projects/${project}/PRODUCTION-BLUEPRINT.md' thiếu các thành phần kỹ thuật bắt buộc: [${missing.join(", ")}]. ` +
-      `Phải định nghĩa đủ anchor(), T(wordIndex) và :root palette trong Blueprint trước khi sang Pha 3.`
+      `[PHASE 2/3 LOCK]: 'projects/${project}/PRODUCTION-BLUEPRINT.md' thiếu các thành phần kỹ thuật bắt buộc: [${missing.join(", ")}]. ` +
+      `Phải định nghĩa đủ anchor(), T(wordIndex) và :root palette trong Blueprint.`
     );
   }
   checkBrandCta(project, content, `projects/${project}/PRODUCTION-BLUEPRINT.md`);
@@ -75,21 +80,23 @@ function requireCompiler(project) {
   const htmlFile = artifactPath(project, "index.html");
   if (!fs.existsSync(compilerFile) || fs.statSync(compilerFile).size < 1000) {
     throw new Error(
-      `[PHASE 3 LOCK]: Thiếu hoặc chưa hoàn chỉnh 'projects/${project}/build-index.cjs'. Bắt buộc biên dịch từ build-index.cjs sang index.html.`
+      `[PHASE 3 LOCK]: Thiếu trình biên dịch 'projects/${project}/build-index.cjs' (>= 1000 bytes). ` +
+      `Engine yêu cầu viết build-index.cjs đồng bộ từng từ từ timing.json để sinh index.html, video-spec.json và storyboard.json.`
     );
   }
   if (!fs.existsSync(htmlFile) || fs.statSync(htmlFile).size < 1000) {
     throw new Error(
-      `[PHASE 3 LOCK]: Thiếu 'projects/${project}/index.html'. Hãy chạy 'node projects/${project}/build-index.cjs' và 'npx hyperframes check projects/${project}' đạt 0 errors.`
+      `[PHASE 3 LOCK]: Thiếu hoặc rỗng 'projects/${project}/index.html'. Chạy 'node projects/${project}/build-index.cjs' trước.`
     );
   }
   const code = fs.readFileSync(compilerFile, "utf8");
-  if (/\/\/\s*TODO|\/\*\s*TODO|các cảnh sau tương tự|tự viết tiếp/i.test(code)) {
-    throw new Error(
-      `[PHASE 3 LOCK - FULL OUTPUT ENFORCEMENT]: Phát hiện comment viết tắt / placeholder ('TODO' / 'tự viết tiếp') trong 'build-index.cjs'. Cấm cắt xén mã nguồn!`
-    );
-  }
   checkBrandCta(project, code, `projects/${project}/build-index.cjs`);
+
+  const compAudit = auditProjectComposition(project, projectDir(project));
+  if (!compAudit.passed) {
+    const details = compAudit.errors.map(e => `  - [${e.code}] ${e.message}`).join("\n");
+    throw new Error(`[COMPOSITION AUDIT BLOCKED]: 'projects/${project}' vi phạm chuẩn thiết kế/chất lượng:\n${details}`);
+  }
 }
 
 function requireSpec(project) {
@@ -113,15 +120,47 @@ function requireTechnicalQa(project) {
   return qc;
 }
 
+function requireVisualQa(project) {
+  const check = validateQcSignoff(projectDir(project), { allowPending: false, requireFrames: false });
+  if (!check.passed) {
+    throw new Error(`[VISUAL QA BLOCKED - ${check.code}]: ${check.message}`);
+  }
+}
+
 function status(project) {
   const result = evaluate(project);
   const { signatures, ...visible } = result;
   return visible;
 }
 
+/** Generate compact word-map lookup table (`assets/audio/word-map.txt`) from timing.json. */
+export function exportWordMapFile(project, timing) {
+  const outPath = artifactPath(project, "assets/audio/word-map.txt");
+  const words = Array.isArray(timing?.words) ? timing.words : [];
+  const durSec = Number(timing?.durationSec || 0);
+  const durMs = Number(timing?.durationMs || Math.round(durSec * 1000));
+  const fps = Number(timing?.fps || 30);
+  const frames = Number(timing?.durationFrames || Math.ceil(durSec * fps));
+  const lines = [
+    `=== WORD MAP: ${project} ===`,
+    `Total words: ${words.length}`,
+    `Total duration: ${durSec.toFixed(3)}s (${durMs}ms) / ${frames} frames @ ${fps}fps`,
+    `Voice: ${timing?.voice || "unknown"} | Speed: ${timing?.speed ?? 1.0}`,
+    "-------------------------------------------------------"
+  ];
+  words.forEach((w, idx) => {
+    const s = (Number(w.startMs || 0) / 1000).toFixed(3);
+    const e = ((Number(w.startMs || 0) + Number(w.durationMs || 0)) / 1000).toFixed(3);
+    lines.push(`[${String(idx).padStart(3, " ")}] "${w.word}" (${s}s -> ${e}s)`);
+  });
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, lines.join("\n") + "\n", "utf8");
+  return outPath;
+}
+
 export async function main(argv = process.argv.slice(2)) {
   const [command, ...rest] = argv;
-  const args = minimist(rest, { boolean: ["reviewed"] });
+  const args = minimist(rest, { boolean: ["reviewed", "skip-browser"] });
   if (!command || command === "help") {
     console.log("factory <doctor|status|next|record|approve|check|dirty|tts|render|package> --project <id> [options]");
     return;
@@ -141,9 +180,15 @@ export async function main(argv = process.argv.slice(2)) {
   const project = args.project;
   projectDir(project);
   if (command === "package") {
-    const { packageProject } = await import("./package.js");
-    await packageProject(project);
-    return;
+    try {
+      const { packageProject } = await import("./package.js");
+      const out = await packageProject(project);
+      appendAuditLog(project, { event: "PACKAGE", status: "PASS", model: args.model });
+      return out;
+    } catch (err) {
+      appendAuditLog(project, { event: "PACKAGE", status: "FAIL", model: args.model, reason: err.message });
+      throw err;
+    }
   }
   if (command === "status") { console.log(JSON.stringify(status(project), null, 2)); return; }
   if (command === "next") { console.log(JSON.stringify({ project, next: evaluate(project).next })); return; }
@@ -154,118 +199,192 @@ export async function main(argv = process.argv.slice(2)) {
     return;
   }
   if (command === "dirty") {
-    console.log(JSON.stringify(invalidateFrom(project, String(args.stage || "").toUpperCase()).stages));
+    const result = invalidateFrom(project, String(args.stage || "").toUpperCase());
+    appendAuditLog(project, { event: "INVALIDATE", stage: String(args.stage || "").toUpperCase(), status: "PASS", model: args.model });
+    console.log(JSON.stringify(result.stages));
     return;
   }
   if (command === "approve") {
     const gate = String(args.gate || "").toUpperCase();
-    if (gate === "GATE2") requireDesign(project);
-    const result = approveGate(project, gate, args.evidence);
-    console.log(JSON.stringify({ approved: gate, next: result.next }));
-    return;
+    try {
+      if (gate === "GATE2") requireDesign(project);
+      const result = approveGate(project, gate, args.evidence);
+      appendAuditLog(project, {
+        event: "GATE_APPROVE",
+        gate,
+        status: "PASS",
+        model: args.model,
+        evidence: args.evidence
+      });
+      console.log(JSON.stringify({ approved: gate, next: result.next }));
+      return;
+    } catch (err) {
+      appendAuditLog(project, {
+        event: "GATE_APPROVE",
+        gate,
+        status: "BLOCKED",
+        model: args.model,
+        reason: err.message
+      });
+      throw err;
+    }
   }
   if (command === "record") {
     const stage = String(args.stage || "").toUpperCase();
-    if (stage === "CREATIVE_DIRECTION") requireDesign(project);
-    if (["STORYBOARD", "VIDEO_SPEC", "VALIDATION", "PRODUCTION"].includes(stage)) requireBlueprint(project);
-    if (["VIDEO_SPEC", "VALIDATION", "PRODUCTION"].includes(stage)) {
-      requireCompiler(project);
-      requireSpec(project);
-    }
-    if (stage === "VALIDATION") {
-      const checked = spawnSync(process.execPath,
-        [path.join(ROOT, "core", "scripts", "validate", "index.js"), "--project", project],
-        { cwd: path.join(ROOT, "core"), stdio: "inherit", timeout: 30000 });
-      if (checked.status !== 0) throw new Error(`VideoSpec validation failed: ${checked.status ?? checked.error?.message}`);
-    }
-    if (stage === "TTS") {
-      const voiceSeconds = duration(artifactPath(project, "assets/audio/narration.mp3"));
-      const timing = JSON.parse(fs.readFileSync(artifactPath(project, "assets/audio/timing.json"), "utf8"));
-      if (Math.abs(timing.durationMs / 1000 - voiceSeconds) > 0.1) throw new Error("TTS timing is not measured from actual audio");
-      if (!Array.isArray(timing.words) || !timing.words.length || timing.words.some(word =>
-        !Number.isFinite(word.startMs) || !Number.isFinite(word.durationMs) || word.durationMs <= 0)) {
-        throw new Error("TTS needs measured word boundaries");
+    try {
+      if (stage === "CREATIVE_DIRECTION") requireDesign(project);
+      if (stage === "STORYBOARD") requireBlueprint(project);
+      if (["VIDEO_SPEC", "VALIDATION", "PRODUCTION"].includes(stage)) {
+        requireBlueprint(project);
+        requireCompiler(project);
+        requireSpec(project);
       }
+      if (stage === "VALIDATION") {
+        const valArgs = [path.join(ROOT, "core", "scripts", "validate", "index.js"), "--project", project];
+        if (args["skip-browser"] || process.env.FACTORY_SKIP_BROWSER_CHECK === "1") valArgs.push("--skip-browser");
+        const checked = spawnSync(process.execPath, valArgs, { cwd: path.join(ROOT, "core"), stdio: "inherit", timeout: 180000 });
+        if (checked.status !== 0) throw new Error(`VideoSpec & Composition validation failed: ${checked.status ?? checked.error?.message}`);
+      }
+      if (stage === "TTS") {
+        const voiceSeconds = duration(artifactPath(project, "assets/audio/narration.mp3"));
+        const timing = JSON.parse(fs.readFileSync(artifactPath(project, "assets/audio/timing.json"), "utf8"));
+        if (Math.abs(timing.durationMs / 1000 - voiceSeconds) > 0.1) throw new Error("TTS timing is not measured from actual audio");
+        if (!Array.isArray(timing.words) || !timing.words.length || timing.words.some(word =>
+          !Number.isFinite(word.startMs) || !Number.isFinite(word.durationMs) || word.durationMs <= 0)) {
+          throw new Error("TTS needs measured word boundaries");
+        }
+      }
+      if (stage === "FINAL_QA") {
+        requireTechnicalQa(project);
+        requireVisualQa(project);
+      }
+      const artifacts = args.artifact ? [args.artifact].flat() : [];
+      const defaultEngine = stage === "FINAL_RENDER" ? (args.engine || "HYPERFRAMES") : args.engine;
+      const metadata = {
+        ...(args.reviewed && { reviewed: true }),
+        ...(args.voice && { voice: args.voice }),
+        ...(args.speed && { speed: Number(args.speed) }),
+        ...(args.provider && { provider: args.provider }),
+        ...(defaultEngine && { engine: defaultEngine })
+      };
+      const result = recordStage(project, stage, artifacts, metadata);
+      appendAuditLog(project, {
+        event: "STAGE_RECORD",
+        stage,
+        status: "PASS",
+        model: args.model,
+        artifacts
+      });
+      console.log(JSON.stringify({ recorded: stage, next: result.next }));
+      return;
+    } catch (err) {
+      appendAuditLog(project, {
+        event: "STAGE_RECORD",
+        stage,
+        status: "BLOCKED",
+        model: args.model,
+        reason: err.message
+      });
+      throw err;
     }
-    if (stage === "FINAL_QA") requireTechnicalQa(project);
-    const artifacts = args.artifact ? [args.artifact].flat() : [];
-    const defaultEngine = stage === "FINAL_RENDER" ? (args.engine || "HYPERFRAMES") : args.engine;
-    const metadata = {
-      ...(args.reviewed && { reviewed: true }),
-      ...(args.voice && { voice: args.voice }),
-      ...(args.speed && { speed: Number(args.speed) }),
-      ...(args.provider && { provider: args.provider }),
-      ...(defaultEngine && { engine: defaultEngine })
-    };
-    const result = recordStage(project, stage, artifacts, metadata);
-    console.log(JSON.stringify({ recorded: stage, next: result.next }));
-    return;
   }
   if (command === "tts") {
-    const { ensureCitVoiceStudio } = await import("./services.js");
-    await ensureCitVoiceStudio(4000);
+    try {
+      const { ensureCitVoiceStudio } = await import("./services.js");
+      await ensureCitVoiceStudio(4000);
 
-    const projCfg = loadProjectConfig(project);
-    const resolvedVoice = args.voice ? String(args.voice).trim() : projCfg.voice;
-    const resolvedSpeed = args.speed != null ? Number(args.speed) : projCfg.ttsSpeed;
+      const projCfg = loadProjectConfig(project);
+      const resolvedVoice = args.voice ? String(args.voice).trim() : projCfg.voice;
+      const resolvedSpeed = args.speed != null ? Number(args.speed) : projCfg.ttsSpeed;
 
-    const settings = {
-      voice: resolvedVoice,
-      speed: resolvedSpeed,
-      provider: "cit-voice-studio",
-    };
-    const state = readState(project);
-    let current = evaluate(project, state);
-    const prior = current.signatures.GATE2;
-    const wantedInput = prior && stageInput(project, "TTS", state, prior, settings);
-    if (current.stages.TTS.status === "complete" && state.stages.TTS?.input === wantedInput) {
-      console.log(JSON.stringify({ stage: "TTS", cache: "HIT" })); return;
+      const settings = {
+        voice: resolvedVoice,
+        speed: resolvedSpeed,
+        provider: "cit-voice-studio",
+      };
+      const state = readState(project);
+      let current = evaluate(project, state);
+      const prior = current.signatures.GATE2;
+      const wantedInput = prior && stageInput(project, "TTS", state, prior, settings);
+      if (current.stages.TTS.status === "complete" && state.stages.TTS?.input === wantedInput) {
+        appendAuditLog(project, { event: "TTS", stage: "TTS", status: "PASS", cache: "HIT", model: args.model, voice: resolvedVoice, speed: resolvedSpeed });
+        console.log(JSON.stringify({ stage: "TTS", cache: "HIT" })); return;
+      }
+      if (state.stages.TTS && state.stages.TTS.input !== wantedInput) {
+        current = invalidateFrom(project, "TTS");
+      }
+      if (current.next !== "TTS") throw new Error(`Expected ${current.next} before TTS`);
+      const narration = narrationFromScript(project);
+      const commandArgs = [path.join(ROOT, "core", "scripts", "tts", "index.js"), "--project", project,
+        "--text", narration, "--voice", resolvedVoice, "--speed", String(resolvedSpeed)];
+      const result = spawnSync(process.execPath, commandArgs, { cwd: path.join(ROOT, "core"), stdio: "inherit", timeout: 600000 });
+      if (result.status !== 0) throw new Error(`TTS failed with code ${result.status ?? result.error?.message}`);
+      const voiceSeconds = duration(artifactPath(project, "assets/audio/narration.mp3"));
+      const timingFile = artifactPath(project, "assets/audio/timing.json");
+      const timing = JSON.parse(fs.readFileSync(timingFile, "utf8"));
+      timing.durationSec = voiceSeconds;
+      timing.durationMs = Math.round(voiceSeconds * 1000);
+      timing.durationFrames = Math.ceil(voiceSeconds * 30);
+      timing.measuredBy = "ffprobe";
+      fs.writeFileSync(timingFile, JSON.stringify(timing, null, 2) + "\n");
+      if (!Array.isArray(timing.words) || !timing.words.length) throw new Error("TTS provider returned no word boundaries");
+      exportWordMapFile(project, timing);
+      const recorded = recordStage(project, "TTS", [], settings);
+      appendAuditLog(project, {
+        event: "TTS",
+        stage: "TTS",
+        status: "PASS",
+        cache: "MISS",
+        model: args.model,
+        voice: resolvedVoice,
+        speed: resolvedSpeed,
+        words: timing.words.length,
+        durationSec: voiceSeconds
+      });
+      console.log(JSON.stringify({ stage: "TTS", cache: "MISS", next: recorded.next }));
+      return;
+    } catch (err) {
+      appendAuditLog(project, { event: "TTS", stage: "TTS", status: "FAIL", model: args.model, reason: err.message });
+      throw err;
     }
-    if (state.stages.TTS && state.stages.TTS.input !== wantedInput) {
-      current = invalidateFrom(project, "TTS");
-    }
-    if (current.next !== "TTS") throw new Error(`Expected ${current.next} before TTS`);
-    const narration = narrationFromScript(project);
-    const commandArgs = [path.join(ROOT, "core", "scripts", "tts", "index.js"), "--project", project,
-      "--text", narration, "--voice", resolvedVoice, "--speed", String(resolvedSpeed)];
-    const result = spawnSync(process.execPath, commandArgs, { cwd: path.join(ROOT, "core"), stdio: "inherit", timeout: 600000 });
-    if (result.status !== 0) throw new Error(`TTS failed with code ${result.status ?? result.error?.message}`);
-    const voiceSeconds = duration(artifactPath(project, "assets/audio/narration.mp3"));
-    const timingFile = artifactPath(project, "assets/audio/timing.json");
-    const timing = JSON.parse(fs.readFileSync(timingFile, "utf8"));
-    timing.durationSec = voiceSeconds;
-    timing.durationMs = Math.round(voiceSeconds * 1000);
-    timing.durationFrames = Math.ceil(voiceSeconds * 30);
-    timing.measuredBy = "ffprobe";
-    fs.writeFileSync(timingFile, JSON.stringify(timing, null, 2) + "\n");
-    if (!Array.isArray(timing.words) || !timing.words.length) throw new Error("TTS provider returned no word boundaries");
-    const recorded = recordStage(project, "TTS", [], settings);
-    console.log(JSON.stringify({ stage: "TTS", cache: "MISS", next: recorded.next }));
-    return;
   }
   if (command === "render") {
     const stage = "FINAL_RENDER";
-    requireBlueprint(project);
-    requireCompiler(project);
-    requireSpec(project);
-    let current = evaluate(project);
-    if (current.stages[stage].status === "complete") {
-      console.log(JSON.stringify({ render: "final", cache: "HIT" }));
-      return;
-    }
-    if (current.next !== stage) {
-      throw new Error(`Expected ${current.next} before ${stage}`);
-    }
-    process.env.FACTORY_FINAL_APPROVED = "1";
     try {
-      const { renderProject } = await import("../render/index.js");
-      const report = await renderProject({ project });
-      const recorded = recordStage(project, stage, [], { engine: report.engine });
-      console.log(JSON.stringify({ render: "final", qa: report, next: recorded.next }));
-    } finally {
-      delete process.env.FACTORY_FINAL_APPROVED;
+      requireBlueprint(project);
+      requireCompiler(project);
+      requireSpec(project);
+      let current = evaluate(project);
+      if (current.stages[stage].status === "complete") {
+        appendAuditLog(project, { event: "RENDER", stage, status: "PASS", cache: "HIT", model: args.model });
+        console.log(JSON.stringify({ render: "final", cache: "HIT" }));
+        return;
+      }
+      if (current.next !== stage) {
+        throw new Error(`Expected ${current.next} before ${stage}`);
+      }
+      process.env.FACTORY_FINAL_APPROVED = "1";
+      try {
+        const { renderProject } = await import("../render/index.js");
+        const report = await renderProject({ project });
+        const recorded = recordStage(project, stage, [], { engine: report.engine });
+        appendAuditLog(project, {
+          event: "RENDER",
+          stage,
+          status: "PASS",
+          model: args.model,
+          engine: report.engine,
+          qcPass: report.qc?.pass
+        });
+        console.log(JSON.stringify({ render: "final", qa: report, next: recorded.next }));
+      } finally {
+        delete process.env.FACTORY_FINAL_APPROVED;
+      }
+      return;
+    } catch (err) {
+      appendAuditLog(project, { event: "RENDER", stage, status: "FAIL", model: args.model, reason: err.message });
+      throw err;
     }
-    return;
   }
   throw new Error(`Unknown factory command: ${command}`);
 }

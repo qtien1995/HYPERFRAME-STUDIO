@@ -1,6 +1,8 @@
 /*
- * build-index-template.cjs — Mẫu trình sinh mã HyperFrames đồng bộ từng từ (Word-Level Choreography)
- * Đa chủ đề · Đa phong cách · Tự động thích ứng N cảnh theo độ sâu ý tưởng & khổ hình 9:16 / 16:9 / 1:1
+ * build-index-template.cjs — Khung nối timing cơ bản (Word-Level Choreography)
+ * CHÚ Ý SÁNG TẠO: File này CHỈ là bộ khung kỹ thuật nối timing.json -> HTML/GSAP/video-spec.
+ * Tuyệt đối KHÔNG giữ nguyên cấu trúc mẫu rập khuôn (#dust .mote 16 hạt bụi, #cam zoom 3%, hay chia slide 3 tầng meta-top / mech-stage / footer-strip) cho mọi dự án!
+ * Hãy tự thiết kế thế giới đồ họa tràn viền (Full-Bleed <canvas>, WebGL/Three.js, GLSL Shaders, Graded Media, hoặc Living SVG) phù hợp bản chất từng đề tài.
  * Đặt tại: projects/<project-id>/build-index.cjs
  * Chạy:    node projects/<project-id>/build-index.cjs
  */
@@ -100,8 +102,8 @@ const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&
 const subsHTML = subLines
   .map(
     (line, li) =>
-      `<div class="sub-line" id="sl${li}">${line
-        .map(i => `<span class="sub-word" id="sw${i}">${esc(words[i].w)}</span>`)
+      `<div class="sub-line" id="sl${li}" data-layout-allow-caption-zone>${line
+        .map(i => `<span class="sub-word" id="sw${i}" data-layout-allow-caption-zone>${esc(words[i].w)}</span>`)
         .join(" ")}</div>`
   )
   .join("\n      ");
@@ -109,7 +111,7 @@ const subsHTML = subLines
 const scenesHTML = scenes
   .map(
     s =>
-      `<div class="clip scene" id="${s.id}" data-start="${s.start}" data-duration="${s.dur}" data-track-index="1"><div class="wrap" id="${s.id}w" data-layout-allow-overlap data-layout-allow-occlusion></div></div>`
+      `<div class="clip scene" id="${s.id}" data-start="${s.start}" data-duration="${s.dur}" data-track-index="1"><div class="wrap" id="${s.id}w"></div></div>`
   )
   .join("\n    ");
 
@@ -128,12 +130,14 @@ const html = `<!doctype html>
 @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/BeVietnamPro-ExtraBold.ttf') format('truetype'); font-weight: 800; }
 @font-face { font-family: 'Be Vietnam Pro'; src: url('assets/fonts/BeVietnamPro-Black.ttf') format('truetype'); font-weight: 900; }
 
-/* Điền hệ Semantic Tokens từ DESIGN.md của dự án (sáng, tối điện ảnh, màu mạnh, collage... tùy chủ đề) */
+/* Điền hệ Semantic Tokens từ DESIGN.md của dự án (sáng, tối điện ảnh, màu mạnh, collage... tùy chủ đề)
+   Lưu ý kiểm định HyperFrames: mọi chữ đọc được hiển thị >= 0.5s phải >= 28px và đạt tương phản WCAG AA (>= 4.5:1 chữ chính, >= 3.0:1 nhãn phụ). */
 :root {
+  --bg-hook: #121316;
   --bg-stage: #121316;
   --bg-surface: #1C1E24;
   --ink-primary: #F5F5F7;
-  --ink-secondary: #A1A6B4;
+  --ink-secondary: #B8BECB;
   --accent-1: #FDE047;
   --accent-2: #38BDF8;
 }
@@ -141,6 +145,8 @@ const html = `<!doctype html>
 html, body, #root { width: 100%; height: 100%; overflow: hidden; font-family: 'Be Vietnam Pro', sans-serif; background: var(--bg-stage); color: var(--ink-primary); }
 #cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
 .scene, .wrap { position: absolute; inset: 0; width: 100%; height: 100%; }
+#dust { position: absolute; inset: 0; pointer-events: none; z-index: 40; }
+.mote { position: absolute; border-radius: 50%; background: var(--accent-1); opacity: 0.25; }
 
 /* Phụ đề Karaoke không chồng lấp, tự động co giãn theo khổ hình */
 #subs { position: absolute; left: 0; right: 0; bottom: ${SUB_BOTTOM}px; height: 200px; pointer-events: none; }
@@ -155,7 +161,8 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; font-family: 'B
   <div id="cam">
     ${scenesHTML}
   </div>
-  <div id="subs" data-layout-allow-overlap>
+  <div id="dust"></div>
+  <div id="subs" data-track-kind="captions" data-layout-allow-caption-zone>
       ${subsHTML}
   </div>
 </div>
@@ -167,8 +174,29 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; font-family: 'B
   var TOTAL = ${TOTAL};
   function T(i) { return W[i].s; }
   function E(i) { return W[i].e; }
+  function createRng(seed) {
+    var s = seed >>> 0;
+    return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+  var rng = createRng(20261114);
 
   var tl = gsap.timeline({ paused: true });
+
+  // Chuyển động môi trường tham khảo (nếu dùng hạt nền; ưu tiên thay bằng mô phỏng vật lý/shader riêng của chủ đề)
+  var dust = document.getElementById('dust');
+  for (var mi = 0; mi < 16; mi++) {
+    var m = document.createElement('div');
+    m.className = 'mote';
+    var sz = 3 + rng() * 5;
+    m.style.width = sz + 'px';
+    m.style.height = sz + 'px';
+    m.style.left = Math.round(rng() * ${WIDTH}) + 'px';
+    m.style.top = Math.round(rng() * ${HEIGHT}) + 'px';
+    dust.appendChild(m);
+    var cyc = 6 + rng() * 4;
+    var reps = Math.max(0, Math.floor(TOTAL / cyc) - 1);
+    tl.fromTo(m, { y: 0, opacity: 0.15 }, { y: -60 - rng() * 40, opacity: 0.35, duration: cyc, repeat: reps, yoyo: true, ease: 'sine.inOut', immediateRender: true }, 0);
+  }
 
   // Chuyển động máy quay đa hướng theo tâm lý từng cảnh (chống lỗi freeze frame)
   SC.forEach(function (s, i) {
@@ -188,12 +216,12 @@ html, body, #root { width: 100%; height: 100%; overflow: hidden; font-family: 'B
     var el = document.getElementById('sl' + li);
     var st = li === 0 ? 0 : Math.max(0, W[line[0]].s - .03);
     var en = li < SUB.length - 1 ? Math.max(st + .2, W[SUB[li + 1][0]].s - .04) : TOTAL;
-    tl.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .14, ease: 'power2.out', immediateRender: li === 0 }, st);
+    tl.fromTo(el, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .14, ease: 'expo.out', immediateRender: li === 0 }, st);
     if (li < SUB.length - 1) tl.set(el, { opacity: 0 }, en);
     line.forEach(function (wi) {
       var w = document.getElementById('sw' + wi), ws = W[wi].s, we = Math.max(W[wi].e, ws + .12);
       tl.fromTo(w, { scale: 1, y: 0, color: 'rgba(255,255,255,0.55)' }, { scale: 1.18, y: -6, color: 'var(--accent-1)', duration: .1, ease: 'back.out(3)', immediateRender: false }, ws);
-      tl.to(w, { scale: 1, y: 0, color: '#FFFFFF', duration: .12, ease: 'power1.out' }, we);
+      tl.to(w, { scale: 1, y: 0, color: '#FFFFFF', duration: .12, ease: 'power2.inOut' }, we);
     });
   });
 

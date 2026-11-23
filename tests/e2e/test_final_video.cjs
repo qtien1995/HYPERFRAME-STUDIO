@@ -20,6 +20,7 @@ const { spawnSync } = require('node:child_process');
 
 // Default paths
 const WORKSPACE_ROOT = path.resolve(__dirname, '../..');
+const { validateQcSignoff } = require(path.join(WORKSPACE_ROOT, 'core', 'scripts', 'factory', 'qc-validator.cjs'));
 
 // Binary resolution for FFmpeg / FFprobe
 function resolveBinary(name) {
@@ -157,9 +158,10 @@ function decodeBitstream(filePath) {
 
 // Test Result Collector
 class TestSuite {
-  constructor(targetPath, projectDir) {
+  constructor(targetPath, projectDir, options = {}) {
     this.targetPath = targetPath;
     this.projectDir = projectDir;
+    this.allowPendingQc = Boolean(options.allowPendingQc);
     this.results = [];
   }
 
@@ -724,18 +726,18 @@ class TestSuite {
       brandExpected
     );
 
-    // 4.4 QA Review Log Sign-off (qc.md)
-    const qcMdPath1 = path.join(this.projectDir, 'output', 'qc.md');
-    const qcMdPath2 = path.join(this.projectDir, 'qc.md');
-    const hasQcMd = fs.existsSync(qcMdPath1) || fs.existsSync(qcMdPath2);
+    // 4.4 QA Review Log Sign-off (qc.md) — anti-stale / post-render / all PNG frames documented
+    const qcCheck = this.projectDir
+      ? validateQcSignoff(this.projectDir, { allowPending: this.allowPendingQc, requireFrames: false })
+      : { passed: false, message: 'No project directory provided for qc.md verification', observed: 'Missing projectDir', expected: 'Signed qc.md' };
     this.addResult(
       tier,
       'T4.4_FINAL_QC_SIGNOFF',
-      'Phase 4 inspection audit log (qc.md) documented and verified',
-      hasQcMd,
-      hasQcMd ? `QA inspection log verified (${fs.existsSync(qcMdPath1) ? qcMdPath1 : qcMdPath2})` : 'Phase 4 qc.md log to be signed off upon final render inspection',
-      hasQcMd ? 'Signed off' : 'Pending Phase 4 QA',
-      'Signed qc.md'
+      'Phase 4 inspection audit log (qc.md) updated post-render with storyboard PNGs verified',
+      qcCheck.passed,
+      qcCheck.message,
+      qcCheck.observed,
+      qcCheck.expected
     );
 
     // 4.5 Clean Delivery Packaging Contract
@@ -816,7 +818,6 @@ function generateConformingFixture(fixtureDir) {
   fs.mkdirSync(path.join(fixtureDir, 'output'), { recursive: true });
   fs.mkdirSync(audioDir, { recursive: true });
 
-  fs.writeFileSync(qcPath, '# QA Inspection Log\n- [x] Phase 4 Final QA Approved\n');
   fs.writeFileSync(
     path.join(fixtureDir, 'storyboard.json'),
     JSON.stringify({
@@ -847,6 +848,13 @@ function generateConformingFixture(fixtureDir) {
     throw new Error(`Failed to generate conforming test fixture: ${res.stderr}`);
   }
 
+  // Write qc.md AFTER final.mp4 generation so post-render mtime contract is enforced in self-test
+  fs.writeFileSync(qcPath, [
+    '# QA Inspection Log (Self-Test Fixture)',
+    '- [x] Phase 4 Final QA Approved post-render after inspecting frame_00_hook and scenes s1..s8.',
+    '- [x] Verified Frame-0 impact, subtitle safe-zone clearance, contrast compliance, and single deliverable output/final.mp4.'
+  ].join('\n'));
+
   // Also create a dummy narration file for T3.2 alignment check
   const narrationMp3 = path.join(audioDir, 'narration.mp3');
   spawnSync(FFMPEG_BIN, [
@@ -867,6 +875,7 @@ async function main() {
   let runTier = 'all';
   let selfTest = false;
   let jsonMode = false;
+  let duringMake = false;
 
   for (let i = 0; i < args.length; i++) {
     if (args[i] === '--target' && args[i + 1]) {
@@ -879,6 +888,8 @@ async function main() {
       selfTest = true;
     } else if (args[i] === '--json') {
       jsonMode = true;
+    } else if (args[i] === '--during-make') {
+      duringMake = true;
     }
   }
 
@@ -923,7 +934,7 @@ Cách sử dụng:
   console.log(`FFmpeg:        ${FFMPEG_BIN}`);
   console.log(`FFprobe:       ${FFPROBE_BIN}`);
 
-  const suite = new TestSuite(targetPath, projectDir);
+  const suite = new TestSuite(targetPath, projectDir, { allowPendingQc: duringMake });
 
   if (runTier === 'all' || runTier === '1') suite.runTier1();
   if (runTier === 'all' || runTier === '2') suite.runTier2();

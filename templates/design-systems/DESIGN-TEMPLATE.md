@@ -54,8 +54,8 @@ Mọi mã màu của dự án phải được khai báo trong `:root` và truy x
 ## 3. THIẾT KẾ CHỮ VIẾT & PHÂN CẤP THỊ GIÁC (TYPOGRAPHIC HIERARCHY)
 
 ### 3.1. Phông chữ theo chủ đề
-- Chọn bộ font phù hợp cá tính chủ đề (ví dụ: `Be Vietnam Pro`, `Inter`, `Space Grotesk`, `Playfair Display`, `JetBrains Mono`...) và nhúng `@font-face` cục bộ từ `assets/fonts/` để HyperFrames đóng gói thành Data URI (0 lỗi `font_family_without_font_face`).
-- **Bắt buộc hỗ trợ đầy đủ dấu tiếng Việt** nếu video dùng ngôn ngữ tiếng Việt (tránh lỗi lệch dấu do fallback font).
+- Chọn bộ font phù hợp cá tính chủ đề (đã có sẵn cục bộ `Be Vietnam Pro` 600–900 + `Roboto Mono` 500/700 đầy đủ dấu tiếng Việt trong `assets/fonts/`, hoặc font hỗ trợ tiếng Việt đầy đủ khác — tránh `JetBrains Mono` vì thiếu/vỡ dấu tiếng Việt). Nhúng `@font-face` cục bộ từ `assets/fonts/` để HyperFrames đóng gói sạch (0 lỗi `font_family_without_font_face`).
+- **Bắt buộc hỗ trợ đầy đủ dấu tiếng Việt** và bọc `<span class="nowrap">` cho thuật ngữ ghép để không gãy dòng vô duyên.
 - **Bộ đếm & Số liệu**: Bật `font-variant-numeric: tabular-nums` cho mọi con số biến thiên.
 
 ### 3.2. Bảng tỷ lệ chữ gợi ý
@@ -68,24 +68,23 @@ Mọi mã màu của dự án phải được khai báo trong `:root` và truy x
 
 ---
 
-## 4. CHẤT LIỆU, ÁNH SÁNG & KHÔNG GIAN SỐNG (MATERIALITY & ZERO DEAD FRAME)
+## 4. CHẤT LIỆU, KHÔNG GIAN TRÀN VIỀN & CHUYỂN CẢNH LIÊN MẠCH (FULL-BLEED & ZERO DEAD FRAME)
 
-- **Chất liệu & Ánh sáng theo chủ đề**: Tự do sử dụng Procedural Canvas, SVG filters, ánh sáng spotlight, hạt môi trường, lưới kỹ thuật, thấu kính quang học, hoặc hình khối 3D CSS/Canvas tùy theo thế giới thị giác của video (mọi hiệu ứng ngẫu nhiên nếu dùng phải có seed cố định để render tất định).
-- **Zero Dead Frame (`0 freeze events`)**:
-  - Sân khấu `#cam` vận động liên tục theo tâm lý từng cảnh (`punch-in`, `pull-back`, `pan-left`, `pan-right`, `breathe`).
-  - Có chuyển động môi trường nền (hạt sáng, sóng lưới, dòng chảy, hoặc ánh sáng quét) lặp hữu hạn để không có khung hình nào đứng yên quá 3 giây.
+- **Phá bỏ khuôn Slide 3 Tầng**: Không đóng khung mọi cảnh thành `[Header + Kicker] / [Hộp SVG 2D] / [Footer]`. Thiết kế không gian tràn viền (Full-Bleed), biến hóa cự ly & góc máy qua từng cảnh.
+- **5 Trường phái Đồ họa bằng Code**: Tự do chọn/kết hợp `3D Spatial (Three.js/GIS)`, `Procedural Simulation (<canvas> sim.t)`, `Mathematical Shaders (WebGL GLSL/SDF)`, `Graded Real Media`, hoặc `Spatial Kinetic Typography`. Mọi hiệu ứng ngẫu nhiên phải dùng seed cố định (`rng(seed)` / `mulberry32(seed)`).
+- **Zero Dead Frame (`0 freeze events`)**: Chuyển cảnh bằng hành trình camera liên hoàn hoặc tiến hóa liên tục của thế giới; không lặp công thức `#dust .mote` + `#cam` zoom 3% ở mọi video.
 
 ---
 
-## 5. SƠ ĐỒ SỐNG & ĐIỀU PHỐI CHUYỂN ĐỘNG (LIVING MECHANISMS & GSAP PHYSICS)
+## 5. ĐỒNG BỘ TIMELINE, EAV PHYSICS & ÂM THANH VẬT LÝ
 
-1. **Mỗi cảnh 1 ẩn dụ thị giác trung tâm (Single Central Metaphor)**: Hình ảnh tự vận động để giải thích cơ chế; tắt tiếng vẫn hiểu câu chuyện.
+1. **Mỗi cảnh 1 thế giới vận động sống**: Hình ảnh tự tiến hóa để giải thích cơ chế; tắt tiếng vẫn hiểu câu chuyện; sử dụng khoảng nghỉ `[nghỉ ...ms]` và SFX (`assets/audio/sfx/`) để tạo trọng lượng âm học.
 2. **Easing vật lý có trọng lượng**:
    - Va chạm, xuất hiện có quán tính: `back.out(1.7)` hoặc `elastic.out(1, 0.5)`.
-   - Quét, trượt, dẫn hướng mắt: `power2.inOut` hoặc `expo.out`.
-   - Cấm dùng `power1.out` hay `none`/`linear` cho chuyển động chính.
-3. **Khóa toàn bộ timeline vào hàm `T(wordIndex)` & `E(wordIndex)`**:
-   - Cấm gán cứng giây ước lượng; mọi tween GSAP neo trực tiếp vào mili-giây của từ ngữ trong `timing.json`.
-   - Phụ đề Karaoke tắt dòng cũ tại `W[SUB[li + 1][0]].s - 0.04` (chống `content_overlap`).
+   - Quét, trượt, dẫn hướng mắt: `power2.inOut`, `power3.out` hoặc `expo.out`.
+   - Cấm dùng `power1.out` hay `none`/`linear` cho chuyển động không gian chính (cho phép `ease: "none"` trên biến mô phỏng `<canvas>`/`WebGL` `sim = { t: 0 }` và thanh `progress`).
+3. **Hai chế độ đồng bộ Timeline**:
+   - **Luồng Modular Sub-Compositions**: `compositions/scene-*.html` đăng ký `window.__timelines[id]` + `captions.html` (`data-track-kind="captions"`).
+   - **Luồng Compiler `build-index.cjs`**: Khóa mọi tween GSAP vào `T(wordIndex)` & `E(wordIndex)` từ `timing.json`, phụ đề tắt dòng cũ tại `W[SUB[li + 1][0]].s - 0.04`.
 4. **Outro (Chỉ áp dụng khi `brand != "none"`)**:
    - Nếu dự án có khai báo brand trong `inputProps.json`, cảnh cuối hiển thị đầy đủ thông tin từ `brand/<id>/profile.json`, căn giữa theo trục ngang (`WIDTH / 2`). Nếu `brand: "none"`, cảnh cuối kết thúc tự nhiên theo mạch nội dung của bộ phim.

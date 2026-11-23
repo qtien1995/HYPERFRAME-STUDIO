@@ -1,0 +1,46 @@
+{
+  "projectId": "chuyen-giao-danh-muc",
+  "totalDurationSec": 84.4,
+  "scenes": [
+    {
+      "id": "s1",
+      "start": 0,
+      "dur": 13.03
+    },
+    {
+      "id": "s2",
+      "start": 13.03,
+      "dur": 11.48
+    },
+    {
+      "id": "s3",
+      "start": 24.51,
+      "dur": 11.98
+    },
+    {
+      "id": "s4",
+      "start": 36.49,
+      "dur": 12.11
+    },
+    {
+      "id": "s5",
+      "start": 48.6,
+      "dur": 9.32
+    },
+    {
+      "id": "s6",
+      "start": 57.92,
+      "dur": 13.75
+    },
+    {
+      "id": "s7",
+      "start": 71.67,
+      "dur": 7.84
+    },
+    {
+      "id": "s8",
+      "start": 79.51,
+      "dur": 4.89
+    }
+  ]
+}

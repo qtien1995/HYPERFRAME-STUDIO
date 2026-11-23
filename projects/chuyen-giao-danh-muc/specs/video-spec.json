@@ -1,0 +1,180 @@
+{
+  "schemaVersion": "0.1",
+  "project": {
+    "id": "chuyen-giao-danh-muc",
+    "title": "Cơ Chế Chuyển Giao Danh Mục Bắt Buộc: Tiền Bảo Hiểm Đi Đâu Khi Công Ty Tái Cấu Trúc?",
+    "version": 2
+  },
+  "format": {
+    "aspectRatio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fpsPreference": 30,
+    "targetDurationMs": 84400
+  },
+  "content": {
+    "coreMessage": "Cơ chế Chuyển giao danh mục bắt buộc theo Điều 91-93 Luật KDBH 2022 bảo vệ 100% quyền lợi và tài sản khách hàng",
+    "audience": "General",
+    "tone": "Institutional Sovereign",
+    "language": "vi"
+  },
+  "script": {
+    "narration": "Nhiều người lo sợ nếu công ty bảo hiểm phá sản hoặc giải thể, hợp đồng tích lũy mấy chục năm của mình sẽ mất trắng. Thực tế, bảo hiểm nhân thọ là định chế tài chính duy nhất có cơ chế bảo hiểm cho chính doanh nghiệp bảo hiểm, được luật hóa ở cấp độ quốc gia. Đầu tiên là bản chất tách bạch dòng tiền. Tiền phí bạn đóng vào không nằm chung với chi phí vận hành của công ty, mà được đưa thẳng vào Quỹ dự phòng nghiệp vụ riêng biệt, đặt dưới sự giám sát độc lập của Bộ Tài chính. Khi một doanh nghiệp gặp khó khăn tài chính, luật pháp tuyệt đối không cho phép công ty tự ý quỵt nợ hay âm thầm biến mất. Ngay khi khả năng thanh toán có dấu hiệu suy giảm, Nhà nước sẽ lập tức kích hoạt chế độ kiểm soát đặc biệt. Theo Điều 91, 92 và 93 Luật Kinh doanh Bảo hiểm 2022, Bộ Tài chính sẽ chỉ định bắt buộc chuyển giao toàn bộ danh mục hợp đồng đang có hiệu lực sang một doanh nghiệp bảo hiểm khác có năng lực tài chính vững mạnh. Doanh nghiệp tiếp nhận không hề nhận nợ suông. Đi kèm với danh mục hợp đồng, toàn bộ khối Quỹ dự phòng nghiệp vụ tương ứng cũng được chuyển giao song hành, để bảo đảm nguồn tiền chi trả lâu dài. Quan trọng nhất là nguyên tắc kế thừa nguyên trạng một trăm phần trăm. Mọi quyền lợi bảo vệ, viện phí, bệnh hiểm nghèo và giá trị tài khoản tích lũy của bạn được bảo lưu trọn vẹn. Bạn không bị khám lại sức khỏe, không tính lại thời gian chờ và không tăng phí theo tuổi. Bởi vậy, sự an toàn của bạn không phụ thuộc vào sự tồn vong của một cái tên thương hiệu, mà được bảo chứng bởi toàn bộ hành lang pháp lý của thị trường tài chính. Nhắn 'KẾ HOẠCH' để nhận bản phân tích rủi ro và giải pháp tài chính vững bền.",
+    "scenes": [
+      {
+        "id": "s1",
+        "purpose": "Scene 1",
+        "narration": "",
+        "startMs": 0,
+        "durationMs": 13030,
+        "visualIntent": {
+          "description": "Living SVG Mechanical Stage Scene 1",
+          "layout": "centered"
+        },
+        "motionIntent": [
+          {
+            "type": "fade-in",
+            "subject": "s1"
+          }
+        ],
+        "assets": []
+      },
+      {
+        "id": "s2",
+        "purpose": "Scene 2",
+        "narration": "",
+        "startMs": 13030,
+        "durationMs": 11480,
+        "visualIntent": {
+          "description": "Living SVG Mechanical Stage Scene 2",
+          "layout": "centered"
+        },
+        "motionIntent": [
+          {
+            "type": "fade-in",
+            "subject": "s2"
+          }
+        ],
+        "assets": []
+      },
+      {
+        "id": "s3",
+        "purpose": "Scene 3",
+        "narration": "",
+        "startMs": 24510,
+        "durationMs": 11980,
+        "visualIntent": {
+          "description": "Living SVG Mechanical Stage Scene 3",
+          "layout": "centered"
+        },
+        "motionIntent": [
+          {
+            "type": "fade-in",
+            "subject": "s3"
+          }
+        ],
+        "assets": []
+      },
+      {
+        "id": "s4",
+        "purpose": "Scene 4",
+        "narration": "",
+        "startMs": 36490,
+        "durationMs": 12110,
+        "visualIntent": {
+          "description": "Living SVG Mechanical Stage Scene 4",
+          "layout": "centered"
+        },
+        "motionIntent": [
+          {
+            "type": "fade-in",
+            "subject": "s4"
+          }
+        ],
+        "assets": []
+      },
+      {
+        "id": "s5",
+        "purpose": "Scene 5",
+        "narration": "",
+        "startMs": 48600,
+        "durationMs": 9320,
+        "visualIntent": {
+          "description": "Living SVG Mechanical Stage Scene 5",
+          "layout": "centered"
+        },
+        "motionIntent": [
+          {
+            "type": "fade-in",
+            "subject": "s5"
+          }
+        ],
+        "assets": []
+      },
+      {
+        "id": "s6",
+        "purpose": "Scene 6",
+        "narration": "",
+        "startMs": 57920,
+        "durationMs": 13750,
+        "visualIntent": {
+          "description": "Living SVG Mechanical Stage Scene 6",
+          "layout": "centered"
+        },
+        "motionIntent": [
+          {
+            "type": "fade-in",
+            "subject": "s6"
+          }
+        ],
+        "assets": []
+      },
+      {
+        "id": "s7",
+        "purpose": "Scene 7",
+        "narration": "",
+        "startMs": 71670,
+        "durationMs": 7840,
+        "visualIntent": {
+          "description": "Living SVG Mechanical Stage Scene 7",
+          "layout": "centered"
+        },
+        "motionIntent": [
+          {
+            "type": "fade-in",
+            "subject": "s7"
+          }
+        ],
+        "assets": []
+      },
+      {
+        "id": "s8",
+        "purpose": "Scene 8",
+        "narration": "",
+        "startMs": 79510,
+        "durationMs": 4890,
+        "visualIntent": {
+          "description": "Living SVG Mechanical Stage Scene 8",
+          "layout": "centered"
+        },
+        "motionIntent": [
+          {
+            "type": "fade-in",
+            "subject": "s8"
+          }
+        ],
+        "assets": [
+          {
+            "id": "logo",
+            "type": "image",
+            "path": "assets/branding/manulife-logo.png"
+          }
+        ]
+      }
+    ]
+  },
+  "engineRouting": {
+    "suggestedEngine": "HYPERFRAMES",
+    "reason": "Pure Bespoke V4 Living SVG Compiler"
+  }
+}

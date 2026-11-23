@@ -4,16 +4,25 @@
 
 Workspace sản xuất video đa chủ đề, đa phong cách bằng Codex/Antigravity theo triết lý **độc bản thuần túy (Pure Bespoke)**: mỗi video là một tác phẩm được thiết kế riêng từ nội dung, cảm xúc và thế giới quan của chủ đề đó (khoa học, lịch sử, công nghệ, điện ảnh, kinh tế, văn hóa, đời sống, tài chính...).
 
-- **Engine duy nhất**: **HyperFrames CLI v0.9.15 + GSAP Timelines + trình sinh mã `build-index.cjs`** (Native HTML, SVG, Procedural Canvas 2D/3D).
-- **Voiceover**: CIT Voice Studio (VieNeu-TTS local `:8001`, 48kHz, trích xuất timing từng từ; giọng mặc định `"Hải Đăng"`, có thể đổi giọng theo từng dự án qua `inputProps.json`).
+- **Engine duy nhất**: **HyperFrames CLI v0.9.15 + GSAP Timelines** (HTML, SVG, Procedural Canvas 2D/3D, WebGL/GLSL Shaders, Three.js, MapLibre GL 3D, Graded Media) hỗ trợ song song **2 kiến trúc dựng hình**:
+  1. **Modular Sub-Compositions (`index.html` + `compositions/scene-*.html` + `compositions/captions.html`)** — lý tưởng cho phim tài liệu không gian 3D, mô phỏng vật lý/toán học, tư liệu xử lý màu điện ảnh, chuyển cảnh hành trình camera liên tục & SFX khớp chuyển động.
+  2. **Word-Synced Compiler (`build-index.cjs`)** — lý tưởng cho video giải thích đồng bộ từng từ qua `T(wordIndex)` & `anchor()`.
+- **Voiceover & Âm thanh**: CIT Voice Studio (VieNeu-TTS local `:8001`, 48kHz, hỗ trợ ngắt nhịp `[nghỉ ...ms]` và xuất `word-map.txt` tự động) kết hợp kho SFX tại `assets/audio/sfx/` tạo trọng lượng âm học (Acoustic Weight & Pacing).
 
 ---
 
-## THỨ ĐƯỢC KHÓA — CHỈ 3 NHÓM KỶ LUẬT CHẤT LƯỢNG NÀY, NGOÀI RA KHÔNG KHÓA GÌ HẾT
+## THỨ ĐƯỢC KHÓA — KỶ LUẬT CHẤT LƯỢNG & TỰ DO SÁNG TẠO
 
-1. **Giao thức 4 Pha Tuần Tự & Cổng Duyệt User (Gate 1 / Gate 2)**: Làm xong pha nào dừng lại nghiệm thu pha đó, cấm nhảy cóc từ TTS sang code mà bỏ qua `PRODUCTION-BLUEPRINT.md`, cấm tự duyệt (fast-track).
-2. **Đồng bộ Từng Từ (`T(wordIndex)`) & CIT Voice Studio `:8001`**: Mọi chuyển động GSAP neo vào mili-giây từ ngữ thật trong `timing.json` qua `build-index.cjs`. CIT Voice Studio offline thì DỪNG và báo lỗi (không tự ý fallback sang dịch vụ khác).
-3. **Cổng QC Kỹ Thuật (`tests/e2e/test_final_video.cjs`) & Chống AI Slop**: Khổ hình đúng theo khai báo dự án, 30fps, H.264+AAC 48kHz, âm lượng EBU R128 (-14..-12 LUFS), `0 freeze events`, `0 error(s)` trên `npx hyperframes check`.
+**Không đóng khung vào bất kỳ model hay khuôn mẫu sáng tạo cố định nào.** Chỉ khóa 3 nguyên tắc chất lượng và tính toàn vẹn sau:
+
+1. **Quy trình Linh hoạt theo Mục tiêu (Autonomous SPEC-first hoặc 4 Pha Có Cổng Duyệt)**:
+   - **Chế độ Tự chủ Nhanh (Autonomous / SPEC-first)**: Khi người dùng giao đề bài ngắn gọn muốn ra sản phẩm ngay (không yêu cầu dừng duyệt từng bước), có thể đi thẳng từ `SPEC.md` → dựng âm thanh & tài nguyên → `compositions/*.html` (hoặc `build-index.cjs`) → `npx hyperframes check` → soi frame PNG → `REVIEW.md` → render MP4 hoàn chỉnh.
+   - **Chế độ 4 Pha Factory Có Cổng Duyệt**: Khi chạy qua Factory CLI (`npm run make`), tuân thủ Gate 1 / Gate 2, `PRODUCTION-BLUEPRINT.md`, `build-index.cjs` và nghiệm thu ảnh PNG.
+2. **Chính xác Dữ kiện, Địa lý & Số liệu**:
+   - Mọi số liệu, điều luật, mốc thời gian và địa danh trên màn hình phải khớp kịch bản/nguồn xác thực (cấm bịa số liệu hay dữ kiện giả lập).
+   - Khi dựng bản đồ địa lý Việt Nam, dùng ranh giới độ phân giải đầy đủ (`countries-50m.json` MultiPolygon gồm cả đất liền và hải đảo) và chú thích địa danh chính xác.
+3. **Cổng QC Kỹ Thuật (`composition-audit.js` + `hyperframes check` + `tests/e2e/test_final_video.cjs`)**:
+   - Đúng khổ hình (`9:16` / `16:9` / `1:1`), `30fps`, H.264+AAC `48kHz`, EBU R128 (`-14`..`-12 LUFS`, True Peak `< -1.0 dBFS`), `0 freeze events`, `0 error(s)` trên `npx hyperframes check`, cấm `data-layout-allow-overlap` trên cảnh và cấm `qc.md` ký khống trước render. Nhật ký kiểm định tự động ghi tại `projects/<id>/logs/factory-audit.jsonl`.
 
 ---
 
@@ -32,25 +41,31 @@ Mọi thông số sáng tạo và định dạng đều do từng dự án tự 
 
 ---
 
-## ⚖️ LUẬT SÁNG TẠO ĐỘC BẢN ĐA CHỦ ĐỀ
+## ⚖️ LUẬT SÁNG TẠO ĐỘC BẢN — ĐIỆN ẢNH ĐỒ HỌA BẰNG CODE (CODE-DRIVEN CINEMA)
 
-**ĐIỀU 1 — TỰ DO THẨM MỸ THEO CHỦ ĐỀ & CHỐNG AI SLOP:**
-- **Không đóng khung vào bất kỳ một phong cách cố định nào**: Tùy chủ đề (vũ trụ, cổ sử, công nghệ lõi, tâm lý học, kinh tế, tài chính...), Director hoàn toàn tự do chọn ngôn ngữ thị giác phù hợp: tối điện ảnh (Cinematic Dark), động năng màu mạnh (Kinetic Bold Color), cắt dán đa chất liệu (Paper Collage), bản vẽ kỹ thuật (Blueprint), hoặc sáng tối giản (Editorial Light). Thư viện `templates/design-systems/families/` chỉ là gợi ý tham khảo, không bắt buộc.
-- **Mỗi cảnh 1 ẩn dụ thị giác trung tâm (Single Central Metaphor)**: Khoảng thở hợp lý, không nhồi nhét nhiều đồ họa rời rạc cạnh tranh nhau.
-- **Loại bỏ tư duy Dashboard/Widget rẻ tiền**: Cấm vẽ vòng tròn phần trăm (`ring progress`), thanh tiến trình phẳng vô hồn, hay thẻ hộp chứa 1 icon đứng yên giữa khung + chữ chạy bên dưới.
-- **Cấm nhồi nhét văn bản (Zero Text Overload)**: Không bê nguyên đoạn văn dài lên màn hình; văn bản phụ chuyển thành đường nét trừu tượng hoặc nhãn chú thích ngắn (2–5 từ).
+**ĐIỀU 1 — PHÁ BỎ LỐI MÒN SLIDE BÁO CÁO 3 TẦNG (ANTI-SLIDE-DECK MANDATE) & CHỌN TRƯỜNG PHÁI:**
+- **Gọi tên căn bệnh khô khan cần triệt tiêu**: Cấm thói quen đóng khung mọi cảnh vào cấu trúc slide báo cáo 3 tầng lặp lại (`[Thanh meta-top + Kicker + Headline ở trên] + [Khung .mech-stage vẽ vài khối <svg> 2D phẳng ở giữa] + [Thanh footer-strip ở dưới]`) kèm 16 hạt bụi `#dust .mote` và `#cam` zoom 2D 3% giống nhau từ video này sang video khác.
+- **100% Full-Bleed Camera Lens**: Mỗi khung hình là một ống kính máy quay nhìn vào một thế giới sống tràn viền; bố cục, tỷ lệ vật thể và góc máy phải biến hóa theo từng cảnh (đại cảnh, cận cảnh vi mô, mặt cắt xuyên thấu, lia theo quỹ đạo). Chữ chỉ xuất hiện gọn tại vùng thở rồi tan biến để nhường không gian cho hình ảnh.
+- **5 Trường phái Đồ họa bằng Code (Multi-Paradigm Visual Engine)**: Tùy bản chất chủ đề, chủ động chọn và phối hợp trường phái mạnh nhất thay vì mặc định vẽ vector 2D phẳng:
+  1. **3D Spatial & Camera Flight** (`Three.js` / `WebGL` / `3D GIS & Terrain` / Pre-baked 3D flights): Bay xuyên không gian 3D có chiều sâu thật.
+  2. **Procedural Simulation & Generative Canvas** (`<canvas>` 2D/3D theo `sim.t`): Hệ thống hạt vật lý, dòng chảy, sóng, mô phỏng cơ học/quang học/sinh học/kinh tế sống động.
+  3. **Mathematical Shaders & Raymarching** (`WebGL GLSL` / `SDF` / `Optical Fields`): Ánh sáng volumetric, trường lực, chất lỏng, biến hình toán học cấp độ pixel.
+  4. **Tactile Mixed-Media & Graded Real Imagery**: Tư liệu thật, bản đồ thật, ảnh thật được xử lý màu điện ảnh kết hợp lớp đồ họa vector/HUD động.
+  5. **Spatial Kinetic Typography & Living Diagrams**: Chữ và cấu trúc đồ họa có trọng lượng vật lý, tương tác trực tiếp trong không gian thay vì nằm trong khung thẻ.
+- **Loại bỏ tư duy Dashboard/Widget rẻ tiền**: Cấm `ring progress`, thanh tiến trình phẳng vô hồn, hoặc thẻ hộp bo góc chiếm quá 30% số cảnh. Không bê nguyên đoạn văn dài lên màn hình.
 
-**ĐIỀU 2 — ART DIRECTION SHEET & `DESIGN.md` TRƯỚC KHI CODE:**
-Trước khi viết code, Director bắt buộc xuất `creative-direction.md` và `DESIGN.md` định nghĩa rõ: (1) Lý do chọn ngôn ngữ thị giác cho chủ đề này; (2) Ẩn dụ trung tâm & cơ chế sống; (3) Hệ màu `:root` CSS Variables; (4) Bộ font cục bộ; (5) Ngôn ngữ máy quay & chuyển cảnh. Chưa được User duyệt = không code.
+**ĐIỀU 2 — ĐỊNH HƯỚNG THỊ GIÁC (`SPEC.md` HOẶC `DESIGN.md`) TRƯỚC KHI CODE:**
+Trước khi viết code, định nghĩa rõ: (1) Mục tiêu & Trường phái đồ họa chọn cho chủ đề này; (2) Thế giới không gian / ẩn dụ trung tâm & sự tiến hóa liên tục; (3) Hệ màu `:root` CSS Variables; (4) Bộ font cục bộ (`Be Vietnam Pro` / `Roboto Mono` đầy đủ dấu tiếng Việt); (5) Ngôn ngữ máy quay & thiết kế âm thanh. Với Luồng A (Autonomous) dùng `SPEC.md`; với Luồng B (Factory 4 Pha) xuất `creative-direction.md` + `DESIGN.md` chờ duyệt Gate 2.
 
-**ĐIỀU 3 — HÌNH TỰ KỂ CHUYỆN, CHẤT LIỆU CÓ CHỦ ĐÍCH & KHÔNG GIAN SỐNG (ZERO DEAD FRAME):**
-- **Ẩn dụ tiến hoá & Sơ đồ sống (Living Mechanisms):** Hình ảnh tự vận động để giải thích cơ chế; tắt tiếng vẫn hiểu câu chuyện đang diễn ra.
-- **Chất liệu & Ánh sáng có chủ đích:** Tự do dùng Procedural Canvas, SVG filters, hạt sáng, lưới không gian, thấu kính, 3D CSS... phù hợp đề tài. Nếu dùng sinh số ngẫu nhiên trên Canvas/DOM thì dùng hàm `rng(seed)` cố định để đảm bảo render tất định (deterministic).
-- **Zero Dead Frame & Nhịp máy quay điện ảnh:** Sân khấu `#cam` vận động đa hướng theo tâm lý từng cảnh (`punch-in`, `pull-back`, `pan-left`, `pan-right`, `breathe`) kết hợp nối mạch **Match-Cut** giữa các cảnh, bảo đảm đạt tuyệt đối **`0 freeze events`**.
+**ĐIỀU 3 — KHÔNG GIAN LIÊN MẠCH, CHẤT LIỆU CÓ CHỦ ĐÍCH & CHỐNG ĐỨNG HÌNH (ZERO DEAD FRAME):**
+- **Continuous World Transitions:** Các cảnh nối tiếp nhau bằng hành trình camera hoặc sự tiến hóa liên tục của thế giới trên màn hình thay vì bật/tắt từng trang slide rời rạc. Trước khi chuyển cảnh hoặc bay camera, làm mờ sạch lớp UI/chú thích trong `0.45s` cuối cảnh.
+- **Canvas, Shader & Đồ họa Tất định:** Tự do dùng `<canvas>` (`sim = { t: 0 }`), `Three.js` / `WebGL`, dữ liệu địa lý 3D, vector Bezier vẽ theo tiến độ (`stopShort` dừng gọn ngoài điểm mốc để không đè nhãn), ảnh/video tư liệu xử lý màu điện ảnh... Nếu dùng sinh số ngẫu nhiên trên Canvas/DOM thì dùng `rng(seed)` / `mulberry32(seed)` cố định để đảm bảo seek-safe 100%.
+- **Decluttered UI & `.nowrap` Tiếng Việt:** Khi cần hộp chú thích, giữ tối đa **1 khối thông tin gọn** (hoán đổi nội dung theo nhịp thay vì xếp chồng nhiều hộp), bọc `.nowrap` cho thuật ngữ ghép/tên riêng để không gãy dòng vô duyên.
+- **Zero Dead Frame & Chuyển động có Chủ đích:** Dùng chuyển động camera đa trục (3D fly-through, `punch-in`, `pull-back`, `pan-left`, `pan-right`, `breathe`) kết hợp mô phỏng sống liên tục để đạt tuyệt đối **`0 freeze events`**.
 
-**ĐIỀU 4 — VẬT LÝ HỌC CHUYỂN ĐỘNG GSAP & ĐỒNG BỘ TỪNG TỪ (`T(wordIndex)`):**
-- **Easing vật lý có trọng lượng**: Cấm dùng `power1.out` hay `none`/`linear` cho chuyển động chính. Va chạm/xuất hiện vật thể dùng `ease: "back.out(1.7)"` hoặc `ease: "elastic.out(1, 0.5)"`; quét/trượt dẫn hướng mắt dùng `ease: "power2.inOut"` hoặc `ease: "expo.out"`.
-- **Khóa toàn bộ chuyển động vào `T(wordIndex)` & `E(wordIndex)`**: Cấm gán cứng giây ước lượng (`0.5s`, `1.2s`...). Mọi tween GSAP phải neo trực tiếp vào mili-giây của từ ngữ trong `timing.json`.
+**ĐIỀU 4 — VẬT LÝ HỌC CHUYỂN ĐỘNG GSAP & NHỊP THỞ ÂM THANH (ACOUSTIC WEIGHT & PACING):**
+- **Easing vật lý có trọng lượng**: Cấm dùng `power1.out` hay `none`/`linear` cho chuyển động không gian chính (trừ tween điều khiển biến `sim = { t: 0 }` trên `<canvas>`/`WebGL`, thanh tiến trình `progress`, hoặc vòng lặp môi trường). Va chạm/xuất hiện vật thể dùng `ease: "back.out(1.7)"` hoặc `ease: "elastic.out(1, 0.5)"`; quét/trượt dẫn hướng mắt dùng `ease: "power2.inOut"`, `ease: "power3.out"` hoặc `ease: "expo.out"`.
+- **Nhịp thở & Âm thanh Vật lý**: Kết hợp khoảng nghỉ tự nhiên (`[nghỉ ...ms]`, `lead_in`/`tail`) để hình ảnh tự kể chuyện cùng lớp âm thanh vật lý từ `assets/audio/sfx/` (SFX khớp điểm tác động/chuyển động) nhằm tạo cảm xúc và sức nặng. Với `build-index.cjs`, neo tween vào `T(wordIndex)` / `E(wordIndex)` trong `timing.json`.
 
 **ĐIỀU 5 — CẢNH 1 ĐẬP VÀO PHẢI THU HÚT (FRAME-0 VISUAL IMPACT):**
 - Tại `t = 0.0s`, vật thể trung tâm và tiêu đề Hook (2–5 từ đắt giá) phải hiện diện ngay lập tức trên khung hình (cấm mở màn bằng màn hình trống rồi mới fade-in chậm).
@@ -79,38 +94,23 @@ Trước khi viết code, Director bắt buộc xuất `creative-direction.md` v
 
 ---
 
-## 🔒 GIAO THỨC CƯỠNG CHẾ 4 PHA TUẦN TỰ & PHÂN VAI MODEL TỐI ƯU QUOTA (ONE-PHASE-PER-TURN)
+## 🔄 HAI LUỒNG SẢN XUẤT (TỰ DO CHỌN THEO YÊU CẦU)
 
-> **Quy tắc Báo Trước Model Cụ Thể (Mandatory Next-Model Banner)**: Vì mỗi lượt chạy (turn/task) trên Antigravity gắn với 1 model cố định, ở **cuối mỗi Pha**, AI **BẮT BUỘC** phải in hộp thông báo chỉ rõ **tên chính xác của Model** cần chọn cho Pha kế tiếp (`Gemini 4 Hydrogen (High)`, `Gemini 4 Argon (High)`, `Gemini 3.8 Flash (High)`, hoặc `Claude Sonnet 5.5 (High)` / `Claude Opus 5.5 (High)`).
+Không khóa cứng model cho bất kỳ pha nào — mọi model phù hợp đều có thể thực thi trọn vẹn hoặc chia chặng tùy ý người dùng.
 
-### PHA 1 — CẤU HÌNH DỰ ÁN, KỊCH BẢN CHIỀU SÂU & ĐẠO DIỄN MỸ THUẬT · *[MODEL: 🧠 Gemini 4 Hydrogen (High/XHigh) hoặc Gemini 4 Argon (High)]* · *[CẤM GỌI TTS · CẤM VIẾT CODE]*
-1. Tạo `projects/<id>/inputProps.json` (tự động đề xuất `targetScenes`, `targetDurationSec`, chốt `brand`, `voice`, `ttsSpeed`, `format`). Nếu Brief chưa nói rõ có dùng brand hay không, hỏi User hoặc để mặc định `"brand": "none"` và nêu rõ khi trình duyệt Gate 1.
-2. Viết `projects/<id>/script.md` (mổ xẻ có chiều sâu bản chất, số cảnh và cấu trúc tự động theo ý tưởng, cấm đặt `---` dưới `# Narration`) và `projects/<id>/beats.json`.
-3. Soạn `projects/<id>/creative-direction.md` và `projects/<id>/DESIGN.md` (bắt buộc có `:root` khóa bảng màu của dự án).
-4. Ghi nhận `SCRIPT`, `BEATS` và **DỪNG LẠI** chờ User duyệt `GATE1` & `GATE2`.
-5. **Bắt buộc báo trước ở cuối Pha 1**:
-   > 🔔 **CHỌN MODEL CHO PHA 2 (Thu âm TTS & Chuẩn bị tài nguyên)**: Hãy chuyển sang **`Gemini 3.8 Flash (High)`** (chạy CLI/TTS siêu tốc & dùng bể quota hồi theo giờ) rồi nhắn *"Duyệt"*.
+### Luồng A — Tự chủ Nhanh (Autonomous / SPEC-first · Kiến trúc Modular Sub-Compositions)
+Phù hợp khi người dùng đưa đề bài sáng tạo trực tiếp muốn ra video hoàn chỉnh (phim tài liệu 3D, mô phỏng vật lý/shader, tư liệu hỗn hợp, giải thích chuyên sâu...):
+1. **Đặc tả `SPEC.md`**: Chốt ngắn gọn `GOAL`, `OUTPUT`, `TIME`, `LOOK` (trường phái đồ họa, bảng màu + font `Be Vietnam Pro` / `Roboto Mono`), `OBJECTS`, `MOTION`, `SHOTS` theo frame/giây và danh sách `BANNED`.
+2. **Dữ liệu & Âm thanh**: Chuẩn bị tài nguyên (font WOFF2 tiếng Việt đầy đủ trong `assets/fonts/`, dữ liệu 3D/tư liệu/shader, voiceover 48kHz có `[nghỉ ...ms]` + `lead_in`/`tail` để tạo khoảng thở, và SFX khớp chuyển động từ `assets/audio/sfx/`).
+3. **Dựng `index.html` + `compositions/scene-*.html` + `compositions/captions.html`**: Mỗi cảnh là 1 file sub-composition `<template>` tự chủ tràn viền (Full-Bleed), không đóng khung lặp lại, làm mờ sạch UI `0.45s` cuối cảnh trước khi nối mạch.
+4. **Kiểm định & Render**: Chạy `composition-audit` + `npx hyperframes check --json` (`0 errors`) → chụp & soi khung hình trọng điểm (khởi đầu, chuyển cảnh, nhãn, phụ đề) → ghi `REVIEW.md` → `npx hyperframes render --quality looks`.
 
-### PHA 2 — DUYỆT GATE, ĐO NHỊP VOICE 48kHz & DỌN TÀI NGUYÊN CỤC BỘ · *[MODEL: ⚡ Gemini 3.8 Flash (High)]* · *[CẤM VIẾT CODE ĐỒ HỌA Ở PHA NÀY]*
-1. Khi User duyệt, chạy lệnh chốt `approve --gate GATE1`, `record --stage CREATIVE_DIRECTION`, `approve --gate GATE2`.
-2. Chạy `node core/scripts/factory/index.js tts --project <id>` để sinh `assets/audio/narration.mp3` và `assets/audio/timing.json` theo đúng `voice` và `ttsSpeed` của dự án.
-3. Chuẩn bị đầy đủ tài nguyên cục bộ (`assets/fonts/`, `assets/vendor/gsap.min.js`, và `assets/branding/` nếu dự án có brand).
-4. Trích xuất bảng tra cứu từ ngữ gọn gàng (`[wordIdx] "word" (startSec -> endSec)`) từ `timing.json` lưu vào `projects/<id>/assets/audio/word-map.txt` (giúp tiết kiệm tối đa token đọc JSON ở Pha 3).
-5. **DỪNG LẠI** báo cáo kết quả thu âm và **Bắt buộc báo trước ở cuối Pha 2**:
-   > 🔔 **CHỌN MODEL CHO PHA 3 (Thiết kế Blueprint & Code Đồ họa SVG/GSAP)**: Hãy chuyển sang **`Claude Sonnet 5.5 (High)`** *(khuyên dùng chuẩn — tối ưu quota Claude)* hoặc **`Claude Opus 5.5 (High)`** *(nếu muốn đồ họa phức tạp kịch trần)* trước khi nhắn *"Chạy Pha 3"*!
-
-### PHA 3 — BẢN VẼ KỸ THUẬT (`PRODUCTION-BLUEPRINT.md`), COMPILER (`build-index.cjs`) & KIỂM ĐỊNH LỚP 1 · *[MODEL: 🎨 Claude Sonnet 5.5 (High) / Claude Opus 5.5 (High)]* · *[CẤM RENDER MP4 Ở PHA NÀY]*
-1. Đọc `DESIGN.md` và `assets/audio/word-map.txt` (cùng `timing.json`), xuất bản vẽ kỹ thuật `projects/<id>/PRODUCTION-BLUEPRINT.md` gồm 4 phần: (1) Word Map & `anchor(wordIdx, expectedWord)`; (2) Palette `:root` & Chất liệu/Không gian sống; (3) Kiến trúc DOM/SVG theo khổ hình `WIDTH×HEIGHT`; (4) Kịch bản GSAP gắn chặt vào `T(wordIndex)` và `E(wordIndex)`.
-2. Viết trọn vẹn `projects/<id>/build-index.cjs` từ `PRODUCTION-BLUEPRINT.md` (Full Output Enforcement, cấm `TODO` hay viết tắt, đồ họa SVG/Canvas sống động và vật lý GSAP mượt mà).
-3. Chạy `node projects/<id>/build-index.cjs` để sinh đồng bộ `index.html`, `specs/video-spec.json`, `storyboard.json`.
-4. Chạy `npx hyperframes check projects/<id>` đạt **`0 error(s)`** và ghi nhận `STORYBOARD`, `VIDEO_SPEC`, `VALIDATION`, `PRODUCTION`.
-5. **DỪNG LẠI** báo cáo hoàn tất bộ code đồ họa và **Bắt buộc báo trước ở cuối Pha 3**:
-   > 🔔 **CHỌN MODEL CHO PHA 4 (Render MP4, Soi ảnh PNG & Hard QC)**: Hãy chuyển về **`Gemini 4 Hydrogen (High)`** *(hoặc **`Gemini 3.8 Flash (High)`** / **`Gemini 4 Argon (High)`**)* trước khi nhắn *"Chạy Pha 4"* để không tốn quota Claude khi đọc ảnh PNG!
-
-### PHA 4 — RENDER FINAL, SOI TOÀN BỘ FRAME PNG THỰC TẾ (LỚP 2) & NGHIỆM THU HARD QC · *[MODEL: 👁️ Gemini 4 Hydrogen (High) / ⚡ Gemini 3.8 Flash (High) / 🧠 Gemini 4 Argon (High)]*
-1. Khởi tạo `projects/<id>/qc.md` và chạy `npm run make -- --project <id>`.
-2. Dùng `read_file` **soi trực tiếp toàn bộ các file PNG** trong `projects/<id>/output/storyboard-check/` (`frame_00_hook_0.30s.png` + đủ `N` frame đại diện từng cảnh `s1..sN`): kiểm tra Frame-0 Hook, không đè phụ đề `#subs`, không tràn chữ, không nhòe lớp cảnh cũ, và kiểm tra thẻ Outro (nếu có brand).
-3. Khi đạt **22/22 E2E Hard QC Assertions PASS** và toàn bộ ảnh PNG hoàn hảo: ghi nhận `FINAL_QA --reviewed --artifact qc.md`, `DONE` và bàn giao `output/final.mp4`.
+### Luồng B — Quy trình 4 Pha Factory (`npm run make` · Kiến trúc Compiler `build-index.cjs`)
+Phù hợp cho quy trình sản xuất có cổng duyệt Gate 1 / Gate 2 và biên dịch đồng bộ từng từ:
+1. **Pha 1 (Cấu hình, Kịch bản chiều sâu & Mỹ thuật)**: Tạo `inputProps.json`, `script.md` (cấm đặt `---` dưới `# Narration`), `beats.json`, `creative-direction.md`, `DESIGN.md` (có `:root`). Ghi nhận `SCRIPT`, `BEATS` → trình duyệt Gate 1 & Gate 2.
+2. **Pha 2 (Duyệt Gate, TTS 48kHz & Tài nguyên)**: Chạy `approve --gate GATE1`, `record --stage CREATIVE_DIRECTION`, `approve --gate GATE2`, sau đó chạy `node core/scripts/factory/index.js tts --project <id>` (tự động sinh `narration.mp3`, `timing.json` và trích xuất sẵn `assets/audio/word-map.txt`).
+3. **Pha 3 (Blueprint, Compiler & Kiểm định Lớp 1)**: Xuất `PRODUCTION-BLUEPRINT.md`, viết trọn vẹn `build-index.cjs`, chạy `node projects/<id>/build-index.cjs`, xác nhận `npx hyperframes check` đạt `0 error(s)` và ghi nhận `STORYBOARD`, `VIDEO_SPEC`, `VALIDATION`, `PRODUCTION`.
+4. **Pha 4 (Render Final, Soi Frame PNG & Hard QC)**: Chạy `npm run make -- --project <id>` (không ký khống `qc.md` trước render), dùng `read_file` soi 100% ảnh PNG trong `output/storyboard-check/`, cập nhật nhận xét thực tế vào `qc.md`, chạy `npm run verify -- --project projects/<id>` đạt 22/22 PASS rồi ghi nhận `FINAL_QA` → `DONE`.
 
 ---
 

@@ -5,6 +5,12 @@ import fs from "node:fs";
 import { ROOT, projectDir } from "./state.js";
 import { loadProjectConfig } from "./project-config.js";
 import { resolveMediaBinary } from "./media.js";
+import { appendAuditLog } from "./audit-log.js";
+import { auditProjectComposition } from "../validate/composition-audit.js";
+import { runHyperframesRuntimeCheck } from "../validate/hyperframes-check.js";
+import qcValidator from "./qc-validator.cjs";
+
+const { writePendingQcManifest } = qcValidator;
 
 const argv = minimist(process.argv.slice(2));
 const project = argv.project || argv.p;
@@ -87,7 +93,25 @@ try {
     console.error(`   Bắt buộc hoàn thành Pha 3 (biên dịch build-index.cjs và chạy npx hyperframes check đạt 0 errors) trước khi chạy npm run make.`);
     process.exit(1);
   }
-  console.log(`   ✅ Đã xác nhận khóa Pha 2 (PRODUCTION-BLUEPRINT.md) & Pha 3 (build-index.cjs + index.html + storyboard.json)`);
+
+  console.log(`   🔍 Chạy kiểm định Code/Skill & HyperFrames Runtime Gate trước khi render...`);
+  const compAudit = auditProjectComposition(project, pDir);
+  if (!compAudit.passed) {
+    console.error(`\n⛔ [COMPOSITION AUDIT BLOCKED]:`);
+    compAudit.errors.forEach(e => console.error(`   - [${e.code}] ${e.message}`));
+    appendAuditLog(project, { event: "MAKE_PRECHECK", status: "BLOCKED", checks: [{ name: "CompositionAudit", passed: false, errors: compAudit.errors }] });
+    process.exit(1);
+  }
+
+  const runtimeCheck = runHyperframesRuntimeCheck(pDir);
+  if (!runtimeCheck.passed) {
+    console.error(`\n⛔ [HYPERFRAMES CHECK GATE BLOCKED]:`);
+    runtimeCheck.failures.forEach(f => console.error(`   - [${f.code}] ${f.selector ? f.selector + ": " : ""}${f.message}`));
+    appendAuditLog(project, { event: "MAKE_PRECHECK", status: "BLOCKED", checks: [{ name: "HyperFramesCheck", passed: false, summary: runtimeCheck.summary, failures: runtimeCheck.failures }] });
+    process.exit(1);
+  }
+  appendAuditLog(project, { event: "MAKE_PRECHECK", status: "PASS", checks: [{ name: "CompositionAudit", passed: true, metrics: compAudit.metrics }, { name: "HyperFramesCheck", passed: true, summary: runtimeCheck.summary }] });
+  console.log(`   ✅ Đã xác nhận khóa Pha 2/3, Composition Audit & HyperFrames Check (0 errors, 0 craft readability blockers)`);
 
   // Bước 3: Render Final MP4
   console.log(`\n▶️ [3/4] Dựng hình HyperFrames & Chuẩn hóa âm lượng EBU R128 (Render Final)...`);
@@ -149,16 +173,22 @@ try {
 
   console.log(`\n📸 Đang trích xuất frame Hook 0.30s + ${sbScenes.length} cảnh từ storyboard.json vào storyboard-check/...`);
   const hookSec = Math.min(0.3, Math.max(0.05, totalSec * 0.05));
-  extractAt(hookSec, `frame_00_hook_${hookSec.toFixed(2)}s.png`);
+  const extractedFrames = [];
+  const hookName = `frame_00_hook_${hookSec.toFixed(2)}s.png`;
+  extractAt(hookSec, hookName);
+  extractedFrames.push(hookName);
   sbScenes.forEach((sc, idx) => {
     const sStart = Number(sc.start ?? sc.startSec ?? (sc.startMs != null ? sc.startMs / 1000 : 0));
     const sDur = Number(sc.dur ?? sc.duration ?? sc.durationSec ?? (sc.durationMs != null ? sc.durationMs / 1000 : 0));
     const isLast = idx === sbScenes.length - 1;
     const midSec = sStart + sDur * (isLast ? 0.65 : 0.55);
     const idSlug = String(sc.id || `s${idx + 1}`).replace(/[^a-zA-Z0-9_-]/g, "");
-    extractAt(midSec, `frame_${String(idx + 1).padStart(2, "0")}_${idSlug}_${midSec.toFixed(2)}s.png`);
+    const fName = `frame_${String(idx + 1).padStart(2, "0")}_${idSlug}_${midSec.toFixed(2)}s.png`;
+    extractAt(midSec, fName);
+    extractedFrames.push(fName);
   });
-  console.log(`   ✅ Đã trích 1 frame Hook + ${sbScenes.length} frame cảnh vào storyboard-check/`);
+  writePendingQcManifest(pDir, finalVideo, extractedFrames, runtimeCheck.summary);
+  console.log(`   ✅ Đã trích 1 frame Hook + ${sbScenes.length} frame cảnh vào storyboard-check/ & tạo checklist qc.md chờ soi PNG`);
 
   // Dọn dẹp tệp FAILED cũ nếu có để đảm bảo quy chuẩn T4.5 (chỉ duy nhất final.mp4)
   const prevFailed = path.join(pDir, "output", "final.FAILED.mp4");
@@ -167,7 +197,7 @@ try {
   // (b) Chạy bộ kiểm định lên file final: tests/e2e/test_final_video.cjs
   console.log(`\n🔬 [HARD QC GATE] Chạy bộ kiểm định E2E chất lượng video final...`);
   const testSuite = path.join(ROOT, "tests", "e2e", "test_final_video.cjs");
-  const qcRes = spawnSync(process.execPath, [testSuite, "--project", pDir], {
+  const qcRes = spawnSync(process.execPath, [testSuite, "--project", pDir, "--during-make"], {
     cwd: ROOT,
     stdio: "inherit",
   });
@@ -179,12 +209,15 @@ try {
       if (fs.existsSync(failedVideo)) fs.rmSync(failedVideo);
       fs.renameSync(finalVideo, failedVideo);
     }
+    appendAuditLog(project, { event: "MAKE_QC", status: "FAIL", reason: `test_final_video exited ${qcRes.status}` });
     console.error(`\n❌ [HARD QC FAILED]: Video không đạt chuẩn kiểm định!`);
     console.error(`   Đã đổi tên: final.mp4 -> final.FAILED.mp4`);
     console.error(`   Chỉ pass toàn bộ tiêu chuẩn mới được giữ file final.mp4.`);
     process.exit(1);
   }
-  console.log(`   ✅ HARD QC GATE: 100% TIÊU CHUẨN ĐẠT! Giữ nguyên final.mp4.`);
+  appendAuditLog(project, { event: "MAKE_QC", status: "PASS", frames: extractedFrames.length });
+  console.log(`   ✅ HARD QC GATE (Pre-Visual Technical): ĐẠT! Giữ nguyên final.mp4.`);
+  console.log(`   👁️  BƯỚC TIẾP THEO BẮT BUỘC: Soi toàn bộ ${extractedFrames.length} ảnh PNG trong output/storyboard-check/, cập nhật nhận xét vào qc.md, chạy 'npm run verify -- --project projects/${project}', rồi mới record FINAL_QA.`);
 
   // Bước 4: Đóng gói
   console.log(`\n▶️ [4/4] Đóng gói thành phẩm (Thumbnails, SEO Metadata)...`);

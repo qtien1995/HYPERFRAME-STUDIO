@@ -1,0 +1,81 @@
+{
+  "projectId": "chuyen-giao-tai-cau-truc",
+  "format": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "totalDurationSec": 96.576,
+  "scenes": [
+    {
+      "id": "s1",
+      "act": "Cảnh 1 - Hook: Cược 30 năm & Tái cấu trúc",
+      "cam": "punch-in",
+      "start": 0,
+      "dur": 8.69,
+      "narration": "Bạn ký hợp đồng bảo hiểm cho tương lai mấy chục năm. Nhưng câu hỏi ít ai dám nghĩ tới là: lỡ chính công ty bảo hiểm đó phải tái cấu trúc, hoặc giải thể giữa chừng thì sao?"
+    },
+    {
+      "id": "s2",
+      "act": "Cảnh 2 - Định chế bảo hiểm cho chính nó",
+      "cam": "pull-back",
+      "start": 8.69,
+      "dur": 10.22,
+      "narration": "Nhiều người tưởng sẽ mất trắng. Sự thật hoàn toàn ngược lại: bảo hiểm nhân thọ là định chế tài chính duy nhất có cơ chế bảo hiểm cho chính doanh nghiệp bảo hiểm, được luật hóa ở cấp độ quốc gia."
+    },
+    {
+      "id": "s3",
+      "act": "Cảnh 3 - Van một chiều tách Quỹ dự phòng",
+      "cam": "pan-right",
+      "start": 18.91,
+      "dur": 10.65,
+      "narration": "Gốc rễ nằm ở cấu trúc tách quỹ ngay từ đồng phí đầu tiên. Tiền bạn đóng không trộn lẫn vào chi phí vận hành của công ty, mà được hạch toán riêng vào Quỹ dự phòng nghiệp vụ dưới sự giám sát của Bộ Tài chính."
+    },
+    {
+      "id": "s4",
+      "act": "Cảnh 4 - Điều 91 kích hoạt chuyển mạch",
+      "cam": "punch-in",
+      "start": 29.56,
+      "dur": 12.85,
+      "narration": "Khi doanh nghiệp gặp khó khăn tài chính, giải thể, sáp nhập hay thu hẹp phạm vi, họ không được phép tự ý dừng cuộc chơi. Theo Điều 91 Luật Kinh doanh Bảo hiểm 2022, cơ chế chuyển giao danh mục hợp đồng bắt buộc lập tức được kích hoạt."
+    },
+    {
+      "id": "s5",
+      "act": "Cảnh 5 - Điều 93 Trạm kiểm soát Bộ Tài chính",
+      "cam": "pan-left",
+      "start": 42.41,
+      "dur": 12.74,
+      "narration": "Quá trình này không bao giờ diễn ra kiểu sang tay ngầm. Theo Điều 93, doanh nghiệp phải trình toàn bộ kế hoạch, và chỉ được phép chuyển giao sau khi Bộ Tài chính ra văn bản chấp thuận, chỉ định sang một công ty khác đủ chuẩn an toàn vốn và năng lực thanh toán."
+    },
+    {
+      "id": "s6",
+      "act": "Cảnh 6 - Điều 92 Cú khớp toa tài sản dự phòng",
+      "cam": "pan-right",
+      "start": 55.15,
+      "dur": 11.67,
+      "narration": "Điều then chốt nhất nằm ở Điều 92: chuyển giao hợp đồng bắt buộc phải kèm theo toàn bộ tài sản tương ứng với Quỹ dự phòng nghiệp vụ. Tức là bên tiếp nhận không hề gánh nợ suông, mà nhận trọn vẹn nguồn tiền dự phòng nuôi sống các hợp đồng đó."
+    },
+    {
+      "id": "s7",
+      "act": "Cảnh 7 - Kế thừa nguyên trạng 100%",
+      "cam": "breathe",
+      "start": 66.82,
+      "dur": 10.01,
+      "narration": "Nhờ nguồn tiền đi liền với trách nhiệm, mọi quyền lợi bảo vệ, điều khoản và giá trị tài khoản tích lũy của bạn được kế thừa trọn vẹn một trăm phần trăm, giữ nguyên không đổi cho đến hết thời hạn hợp đồng."
+    },
+    {
+      "id": "s8",
+      "act": "Cảnh 8 - Điểm mù Điều 92: Quyền tự quyết",
+      "cam": "pan-left",
+      "start": 76.83,
+      "dur": 10.65,
+      "narration": "Và một chi tiết rất ít người để ý trong Điều 92: bạn không hề bị ép buộc thụ động. Nếu không đồng ý chuyển sang doanh nghiệp mới, bên mua bảo hiểm vẫn có quyền đơn phương chấm dứt hợp đồng theo quy định pháp luật."
+    },
+    {
+      "id": "s9",
+      "act": "Cảnh 9 - Hành lang an toàn tài chính quốc gia",
+      "cam": "pull-back",
+      "start": 87.48,
+      "dur": 9.096,
+      "narration": "Vì vậy, giá trị một hợp đồng bảo hiểm không nằm ở sự tồn vong của một thương hiệu đơn lẻ, mà được bảo chứng bởi toàn bộ hành lang an toàn của thị trường tài chính quốc gia."
+    }
+  ]
+}

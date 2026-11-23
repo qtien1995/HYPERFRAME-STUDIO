@@ -1,0 +1,66 @@
+[
+  {
+    "scene": "s1",
+    "name": "Nỗi sợ mất trắng & Định chế tự thân",
+    "purpose": "Hook 3s đầu đánh trúng nỗi sợ mất trắng khi công ty phá sản, lật mở cơ chế bảo hiểm tự thân cấp quốc gia",
+    "narration": "Nhiều người lo sợ nếu công ty bảo hiểm phá sản hoặc giải thể, hợp đồng tích lũy mấy chục năm của mình sẽ mất trắng. Thực tế, bảo hiểm nhân thọ là định chế tài chính duy nhất có cơ chế bảo hiểm cho chính doanh nghiệp bảo hiểm, được luật hóa ở cấp độ quốc gia.",
+    "visualAction": "Không gian khoang két tối, gạch ngang dứt khoát chữ CÔNG TY PHÁ SẢN = MẤT TRẮNG, tỏa sáng Huy hiệu Thể Chế Quốc Gia mạ vàng kim",
+    "estDurationMs": 12000
+  },
+  {
+    "scene": "s2",
+    "name": "Tách bạch 2 khoang két sắt",
+    "purpose": "Mổ xẻ bản chất tách bạch dòng tiền: Chi phí vận hành công ty tách biệt hoàn toàn với Quỹ dự phòng nghiệp vụ",
+    "narration": "Đầu tiên là bản chất tách bạch dòng tiền. Tiền phí bạn đóng vào không nằm chung với chi phí vận hành của công ty, mà được đưa thẳng vào Quỹ dự phòng nghiệp vụ riêng biệt, đặt dưới sự giám sát độc lập của Bộ Tài chính.",
+    "visualAction": "Hai khoang két titan trượt tách đôi, dòng tiền phí vàng kim chảy thẳng vào Két Quỹ Dự Phòng có dấu niêm phong của Bộ Tài chính",
+    "estDurationMs": 10500
+  },
+  {
+    "scene": "s3",
+    "name": "Kiểm soát đặc biệt khi suy yếu",
+    "purpose": "Làm rõ cơ chế can thiệp sớm của Nhà nước: cấm quỵt nợ, kích hoạt kiểm soát đặc biệt ngay khi suy giảm khả năng thanh toán",
+    "narration": "Khi một doanh nghiệp gặp khó khăn tài chính, luật pháp tuyệt đối không cho phép công ty tự ý quỵt nợ hay âm thầm biến mất. Ngay khi khả năng thanh toán có dấu hiệu suy giảm, Nhà nước sẽ lập tức kích hoạt chế độ kiểm soát đặc biệt.",
+    "visualAction": "Thước đo thanh toán trượt xuống ngưỡng cảnh báo, 4 gọng kìm cơ học mạ vàng-xanh KIỂM SOÁT ĐẶC BIỆT sập khóa bảo hộ",
+    "estDurationMs": 10500
+  },
+  {
+    "scene": "s4",
+    "name": "Cơ chế Chuyển giao danh mục bắt buộc",
+    "purpose": "Trích dẫn Điều 91-93 Luật KDBH 2022: Bộ Tài chính chỉ định chuyển giao nguyên trạng toàn bộ hợp đồng sang công ty vững mạnh",
+    "narration": "Theo Điều 91, 92 và 93 Luật Kinh doanh Bảo hiểm 2022, Bộ Tài chính sẽ chỉ định bắt buộc chuyển giao toàn bộ danh mục hợp đồng đang có hiệu lực sang một doanh nghiệp bảo hiểm khác có năng lực tài chính vững mạnh.",
+    "visualAction": "Căn cứ pháp lý Điều 91-93 phát sáng, cầu nối chuyển giao cyan vươn sang Doanh nghiệp B, khối danh mục hợp đồng di chuyển an toàn",
+    "estDurationMs": 11000
+  },
+  {
+    "scene": "s5",
+    "name": "Quỹ dự phòng chuyển giao song hành",
+    "purpose": "Giải thích vì sao doanh nghiệp mới không nhận nợ suông: toàn bộ khối Quỹ dự phòng đi kèm để đảm bảo chi trả",
+    "narration": "Doanh nghiệp tiếp nhận không hề nhận nợ suông. Đi kèm với danh mục hợp đồng, toàn bộ khối Quỹ dự phòng nghiệp vụ tương ứng cũng được chuyển giao song hành, để bảo đảm nguồn tiền chi trả lâu dài.",
+    "visualAction": "Khối tài sản Quỹ dự phòng mạ vàng trượt song hành cùng danh mục hợp đồng qua cầu, khớp khóa cơ khí vào két sắt Doanh nghiệp B",
+    "estDurationMs": 9000
+  },
+  {
+    "scene": "s6",
+    "name": "Nguyên tắc Kế thừa nguyên trạng 100%",
+    "purpose": "Khẳng định giá trị thực tế cho người dùng: 100% quyền lợi, tích lũy giữ nguyên; không khám lại, không reset chờ, không tăng phí",
+    "narration": "Quan trọng nhất là nguyên tắc kế thừa nguyên trạng một trăm phần trăm. Mọi quyền lợi bảo vệ, viện phí, bệnh hiểm nghèo và giá trị tài khoản tích lũy của bạn được bảo lưu trọn vẹn. Bạn không bị khám lại sức khỏe, không tính lại thời gian chờ và không tăng phí theo tuổi.",
+    "visualAction": "4 biểu tượng quyền lợi rực sáng xanh ngọc, con dấu KẾ THỪA 100% NGUYÊN TRẠNG dập nảy, gạch bỏ 3 rủi ro khám lại / chờ / tăng phí",
+    "estDurationMs": 12000
+  },
+  {
+    "scene": "s7",
+    "name": "Mạng lưới Thể chế Quốc gia",
+    "purpose": "Đúc kết thông điệp đắt giá: Sự an toàn của người dùng được bảo chứng bởi toàn bộ hành lang tài chính quốc gia",
+    "narration": "Bởi vậy, sự an toàn của bạn không phụ thuộc vào sự tồn vong của một cái tên thương hiệu, mà được bảo chứng bởi toàn bộ hành lang pháp lý của thị trường tài chính.",
+    "visualAction": "Camera lùi rộng, hợp đồng nằm ở tâm điểm của 3 vòng vòm thép bảo vệ ánh sáng đa tầng cấp quốc gia",
+    "estDurationMs": 8000
+  },
+  {
+    "scene": "s8",
+    "name": "Brand Outro",
+    "purpose": "Thẻ thương hiệu Tiến Dương · Tài Chính Thực Chiến căn giữa tuyệt đối và CTA chuẩn gốc",
+    "narration": "Nhắn 'KẾ HOẠCH' để nhận bản phân tích rủi ro và giải pháp tài chính vững bền.",
+    "visualAction": "Thẻ thương hiệu căn giữa 540px xuất hiện dứt khoát, quẹt dạ quang vàng sáng cụm CTA Nhắn KẾ HOẠCH",
+    "estDurationMs": 5500
+  }
+]

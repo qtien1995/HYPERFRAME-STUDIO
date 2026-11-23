@@ -8,10 +8,12 @@ Hệ thống sản xuất video chuyển động độc bản (Pure Bespoke) đa
 
 ## Kiến trúc & Triết lý cốt lõi
 
-1. **Pure Bespoke (Độc bản theo chủ đề)**: Mỗi dự án tự định nghĩa ngôn ngữ thị giác, bảng màu `:root`, ẩn dụ trung tâm và hệ thống chuyển động riêng trong `DESIGN.md` và `creative-direction.md` — không ép vào một template cố định.
-2. **Word-Level Motion Sync (`T(wordIndex)` & `E(wordIndex)`)**: Mọi tween GSAP đều neo vào mốc thời gian mili-giây thực tế của từng từ trong `assets/audio/timing.json` (đo bằng `ffprobe`).
-3. **Cưỡng chế 4 Pha & Cổng duyệt (Gate 1 / Gate 2)**: Máy trạng thái tại [`core/scripts/factory/index.js`](core/scripts/factory/index.js) kiểm soát tiến độ qua từng pha, cấm bỏ qua duyệt kịch bản, art direction hoặc bản vẽ kỹ thuật `PRODUCTION-BLUEPRINT.md`.
-4. **Nghiệm thu E2E 4 tầng**: Mọi video đầu ra (`output/final.mp4`) phải vượt qua bộ kiểm định [`tests/e2e/test_final_video.cjs`](tests/e2e/test_final_video.cjs) (container, codec, 30fps, EBU R128 `-14` đến `-12 LUFS`, `0 freeze events`, đồng bộ A/V & phụ đề, decode toàn luồng).
+1. **Điện ảnh Đồ họa bằng Code (Code-Driven Cinema — No Forced Style / No Fixed Model Lock)**: Phá bỏ lối mòn slide infographic 2D đóng khung; mọi video chọn trường phái đồ họa bằng code phù hợp đề tài (`3D Spatial / Three.js`, `Procedural Simulation <canvas>`, `WebGL GLSL Shaders`, `Graded Real Media`, `Spatial Kinetic Type`), hỗ trợ song song **2 kiến trúc dựng hình**:
+   - **Modular Sub-Compositions (`index.html` + `compositions/scene-*.html` + `compositions/captions.html`)**: Không gian 3D / shader / mô phỏng tràn viền, chuyển cảnh liên tục & âm thanh khớp chuyển động.
+   - **Word-Synced Compiler (`build-index.cjs`)**: Biên dịch tự động từ `timing.json`, neo mọi tween GSAP vào `T(wordIndex)` / `E(wordIndex)` và `anchor()`.
+2. **Âm thanh Vật lý 48kHz**: CIT Voice Studio (`:8001`, hỗ trợ ngắt nhịp `[nghỉ ...ms]` và xuất `word-map.txt` tự động) kết hợp kho 11 hiệu ứng âm thanh điện ảnh tại `assets/audio/sfx/`.
+3. **Quy trình Linh hoạt (Autonomous SPEC-first hoặc 4 Pha Factory)**: Hỗ trợ chạy tự chủ nhanh từ `SPEC.md` tới MP4 hoàn chỉnh, hoặc qua máy trạng thái 4 Pha khóa SHA-256 tại [`core/scripts/factory/index.js`](core/scripts/factory/index.js).
+4. **Nghiệm thu Đa tầng & Chính xác Dữ kiện**: Kiểm định tĩnh [`composition-audit.js`](core/scripts/validate/composition-audit.js), runtime [`hyperframes check`](core/scripts/validate/hyperframes-check.js) và bộ test E2E 4 tầng [`tests/e2e/test_final_video.cjs`](tests/e2e/test_final_video.cjs) (H.264+AAC 48kHz, EBU R128 `-14` đến `-12 LUFS`, `0 freeze events`). Bản đồ Việt Nam chuẩn `countries-50m.json` đầy đủ đất liền và hải đảo.
 
 ---
 
@@ -126,10 +128,10 @@ HYPERFRAME-STUDIO/
 ├── DESIGN.md                   # Design system tham chiếu toàn cục
 ├── package.json                # Scripts & dependencies (hyperframes, minimist, zod)
 ├── .agents/skills/             # Bộ kỹ năng chuyên biệt (hyperframes, cit-voice-studio, bespoke-video-production, content-studio...)
-├── assets/                     # Tài nguyên dùng chung (fonts cục bộ, vendor JS)
+├── assets/                     # Tài nguyên dùng chung (fonts Be Vietnam Pro & Roboto Mono .ttf/.woff2, sfx/*.mp3, vendor JS)
 ├── brand/                      # Hồ sơ thương hiệu cắm-rút theo từng dự án (vd: tien-duong)
-├── core/                       # Lõi engine: factory CLI, render, tts, validate, timing, schemas, tests
-├── projects/                   # Thư mục các dự án video (kịch bản, blueprint, build-index.cjs, assets)
+├── core/                       # Lõi engine: factory CLI, render, tts, validate, timing, tools (fetch-fonts), tests
+├── projects/                   # Thư mục các dự án video (modular compositions, kịch bản, build-index.cjs, assets)
 ├── prompts/                    # Bộ prompt vai trò (Story Director, Creative Director, Hook Crafter, Production Agent)
 ├── rules/                      # Luật sáng tạo độc bản & kể chuyện thị giác
 ├── templates/                  # Hệ thống thiết kế tham khảo (architectural, cinematic, editorial, paper-collage...)
@@ -140,6 +142,9 @@ HYPERFRAME-STUDIO/
 
 ## Dự án mẫu trong Workspace
 
+- [`projects/ngoc-hoi-dong-da-1789/`](projects/ngoc-hoi-dong-da-1789/inputProps.json) — *Ngọc Hồi — Đống Đa 1789* (`16:9`, 9 cảnh, `brand: "none"`)
+- [`projects/chuyen-giao-tai-cau-truc/`](projects/chuyen-giao-tai-cau-truc/inputProps.json) — *Chuyển Giao & Tái Cấu Trúc Doanh Nghiệp Bảo Hiểm* (`9:16`, 9 cảnh)
+- [`projects/chuyen-giao-danh-muc/`](projects/chuyen-giao-danh-muc/inputProps.json) — *Chuyển Giao Danh Mục Hợp Đồng Bảo Hiểm* (`9:16`, 8 cảnh)
 - [`projects/gia-han-60-ngay/`](projects/gia-han-60-ngay/inputProps.json) — *Gia Hạn 60 Ngày & Khôi Phục Hợp Đồng 2 Năm* (`9:16`, 8 cảnh, brand `tien-duong`)
 - [`projects/nguon-goc-bao-hiem/`](projects/nguon-goc-bao-hiem/inputProps.json) — *Thủy Tổ Bảo Hiểm Bắt Nguồn Từ Đâu?* (`9:16`, 13 cảnh, brand `tien-duong`)
 - [`projects/quy-trinh-lam-hdbh/`](projects/quy-trinh-lam-hdbh/inputProps.json) — *Quy Trình Từng Bước Để Làm 1 Hợp Đồng Bảo Hiểm* (`9:16`, 10 cảnh, `brand: "none"`)

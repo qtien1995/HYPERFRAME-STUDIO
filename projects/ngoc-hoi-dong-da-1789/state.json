@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "0.2",
+  "projectId": "ngoc-hoi-dong-da-1789",
+  "stages": {
+    "SCRIPT": {
+      "input": "1966076ce0fe862cf1ed74e9267e57406687289bddefad9e55409ab16720400c",
+      "signature": "17b443f0ba2cddcb82c006f2a82487851fe5dbbb680dae85deb17d646da757e9",
+      "artifacts": [
+        "script.md"
+      ],
+      "metadata": {},
+      "recordedAt": "2026-11-20T16:45:49.261Z"
+    },
+    "BEATS": {
+      "input": "a0d54936cd3c3f02d1a105f6b755725de68b1dd3e84a61e74a9f3436dca7b6c9",
+      "signature": "1afa99fc3c2fd4541801b4804a6e8fbcae0ec083d01faa305dfb52198f5ee9b3",
+      "artifacts": [
+        "beats.json"
+      ],
+      "metadata": {},
+      "recordedAt": "2026-11-20T16:45:49.751Z"
+    },
+    "GATE1": {
+      "input": "bca8018c40c228d5691727f60cee2ba0fa7bd0e2e9feb36403f2844a45cb432e",
+      "signature": "8db8bae545f2cabb3b0650eb8491a7e3dab8749aee74ec4b60769d0c10b3b35f",
+      "artifacts": [],
+      "metadata": {
+        "evidence": "User approved Phase 1 script and beats: duyet"
+      },
+      "recordedAt": "2026-11-20T16:47:05.513Z"
+    },
+    "CREATIVE_DIRECTION": {
+      "input": "cb8b39869a8b84b8a5d4fdc5f149687a9c781744a54c6297a152988ead579b51",
+      "signature": "f057449cad6122af2cd1224a50da9845a1d6f7b38b4ed8ae25ba57159238b9d0",
+      "artifacts": [
+        "creative-direction.md",
+        "DESIGN.md"
+      ],
+      "metadata": {},
+      "recordedAt": "2026-11-20T16:47:05.589Z"
+    },
+    "GATE2": {
+      "input": "16c9329821b66bfc08260ca19ac5de6a37aabc94824ab00ab915dcc451e4e8e2",
+      "signature": "b27569022489de783ca4f9336d5c3f6758910f70071bdf2bf76349b46ac84add",
+      "artifacts": [],
+      "metadata": {
+        "evidence": "User approved Phase 1 creative-direction and DESIGN.md: duyet"
+      },
+      "recordedAt": "2026-11-20T16:47:05.689Z"
+    },
+    "TTS": {
+      "input": "8df97abf37e2abfc82fb8312d382adab66444fed1da5305f9b351e30f6756898",
+      "signature": "c089ef684fec1a0c94c70901666c6f7624dd24ad40dad948869b53ea100be9d3",
+      "artifacts": [
+        "assets/audio/narration.mp3",
+        "assets/audio/timing.json"
+      ],
+      "metadata": {
+        "voice": "Hải Đăng",
+        "speed": 1.05,
+        "provider": "cit-voice-studio"
+      },
+      "recordedAt": "2026-11-20T16:48:37.750Z"
+    },
+    "STORYBOARD": {
+      "input": "286beed908e641c08080f7ce74ac6f70c13730351b09fbfd7ad266483f1a2adc",
+      "signature": "76da256a731a88965cb2e8c0100e6103310d44f1ba1a299f17fd45c988350121",
+      "artifacts": [
+        "storyboard.json"
+      ],
+      "metadata": {},
+      "recordedAt": "2026-11-20T17:04:10.390Z"
+    },
+    "VIDEO_SPEC": {
+      "input": "ebb595f1e70c77e9750f976bb014dbdd1c0b8ea4cd3dd9d66e7bc0038419c961",
+      "signature": "a925033ca01bbcd3c931696c5a868a4fcb279108fd85cb6f885bd219a15f364f",
+      "artifacts": [
+        "specs/video-spec.json"
+      ],
+      "metadata": {},
+      "recordedAt": "2026-11-20T17:04:32.604Z"
+    },
+    "VALIDATION": {
+      "input": "7a70655e3c13790a108cdbc929ee6796e7a240cae87056fad5bebf0d4eddc191",
+      "signature": "517580f588a274bf567ee3d1632bd787b6d2b62c91967cbdff9a2f1bc9e2257d",
+      "artifacts": [],
+      "metadata": {},
+      "recordedAt": "2026-11-20T17:22:12.223Z"
+    },
+    "PRODUCTION": {
+      "input": "445333a4884e983ad5159badef23e351b1ea4eed347679ef670800a0134034a1",
+      "signature": "fbe196df7ecd420f6260d041e75466764871f269d7fd37bee0707d58064bea08",
+      "artifacts": [
+        "specs/video-spec.json",
+        "index.html"
+      ],
+      "metadata": {},
+      "recordedAt": "2026-11-20T17:22:12.337Z"
+    },
+    "FINAL_RENDER": {
+      "input": "f7668eb071eaa4d4b1a1069ee1b22e80d17b466b2ca1da1b0a022a02d4281c4b",
+      "signature": "82603ca7169eeee156f3a611320a025daca2d1b45b1c7e4650595cd6e59fb5fd",
+      "artifacts": [
+        "output/final.mp4",
+        "output/final-qc.json",
+        "output/final-contact-sheet.svg"
+      ],
+      "metadata": {
+        "engine": "HYPERFRAMES"
+      },
+      "recordedAt": "2026-11-20T17:28:47.558Z"
+    },
+    "FINAL_QA": {
+      "input": "caa8659e52b5e2ef9cdb66ea4a0d9bae23e3528d590b46dfcf125c9b4b57039b",
+      "signature": "6f5c25195ec34dfb2bd55f52b7d1ed486afbc2f6fbd412c2d352712ab3c7b508",
+      "artifacts": [
+        "qc.md"
+      ],
+      "metadata": {
+        "reviewed": true
+      },
+      "recordedAt": "2026-11-20T17:30:51.582Z"
+    },
+    "DONE": {
+      "input": "5d00faff4b287c7b2c066469e89476a35399107a20c7cd18b3e0f80023c99fcf",
+      "signature": "c0c4bc75cb23359d9a3592e424a5d02ec24268851780d82bdab0c5f6e9a0e4fc",
+      "artifacts": [
+        "output/final.mp4"
+      ],
+      "metadata": {},
+      "recordedAt": "2026-11-20T17:30:51.850Z"
+    }
+  },
+  "needsReview": false
+}

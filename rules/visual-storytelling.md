@@ -21,60 +21,57 @@ Dự án khai báo `format` trong `projects/<id>/inputProps.json` (mặc định
 
 ---
 
-## 2. KỶ LUẬT Ý NIỆM THỊ GIÁC & SƠ ĐỒ SỐNG (LIVING MECHANISMS)
+## 2. KỶ LUẬT KHÔNG GIAN TRÀN VIỀN & PHÁ BỎ LỐI MÒN SLIDE (CODE-DRIVEN CINEMA)
 
-### 2.1. Triết lý 1 Ẩn dụ Thị giác Duy nhất (Single Central Metaphor)
-1. **Loại bỏ tư duy Thẻ Card Dashboard hay Báo cáo Kỹ thuật**:
-   - Nghiêm cấm vẽ vòng tròn phần trăm (`ring progress` / `donut gauge`), thanh tiến trình phẳng kiểu web/app, hay thẻ hộp bo góc chứa 1 icon đứng yên giữa khung + chữ chạy bên dưới.
-   - **Mỗi cảnh chỉ chứa DUY NHẤT 1 ẩn dụ thị giác trung tâm**: Toàn bộ sự chú ý tập trung vào một cơ chế tự vận hành để diễn giải nội dung.
+### 2.1. Chống "Slide Báo Cáo 3 Tầng" & Tư duy Thẻ Card
+1. **Đập bỏ bố cục lặp lại giữa các cảnh**:
+   - ❌ Cấm đóng khung mọi cảnh theo mẫu cố định `[Header/Kicker trên + Khung SVG 2D ở giữa + Thanh Footer dưới]`.
+   - Biến hóa góc máy và bố cục theo mạch truyện: Cảnh 1 mở đại cảnh tràn viền (Full-Bleed), Cảnh 2 zoom cận cảnh vi mô vào mô phỏng `<canvas>` / `WebGL`, Cảnh 3 tách đôi đối chiếu hoặc xuyên lớp 3D, Cảnh 4 tổng hợp dòng chảy hạt/trường lực.
+   - Nghiêm cấm vẽ vòng tròn phần trăm (`ring progress` / `donut gauge`), thanh tiến trình phẳng kiểu web/app, hay thẻ hộp bo góc chứa 1 icon đứng yên + chữ chạy bên dưới.
 2. **Cấm nhồi nhét văn bản (Zero Text Overload)**:
-   - Tuyệt đối không bê nguyên đoạn văn dài dòng lên màn hình.
-   - Văn bản bổ trợ chuyển thành vạch trừu tượng (skeleton lines) hoặc chữ chú thích ngắn (marginalia opacity 0.2–0.35).
+   - Tuyệt đối không bê nguyên đoạn văn dài dòng lên màn hình. Văn bản chỉ xuất hiện gọn tại vùng thở rồi tan biến để nhường sân khấu cho hình ảnh.
 
 ### 2.2. Kỷ luật Typography & Chữ viết
 1. **CẤM CẮT CHỮ (NO TRUNCATION)**: Không dùng `overflow: hidden` làm cụt chữ hay `text-overflow: ellipsis`.
 2. **CẤM CO CHỮ (NO SHRINK-TO-FIT)**: Không giảm cỡ chữ bất thường gây khó đọc.
 3. **CẤM RENDER KHUNG RỖNG (NO EMPTY CONTAINERS)**: Không render khung viền trống khi nhãn rỗng.
 4. **Font chữ cục bộ & Hỗ trợ tiếng Việt**:
-   - Chọn bộ font phù hợp với chủ đề (ví dụ `Be Vietnam Pro` hoặc bộ font khác có đủ dấu tiếng Việt), đặt file `.ttf`/`.woff2` vào `projects/<id>/assets/fonts/` và khai báo `@font-face` cục bộ trong `<style>` của `index.html`.
+   - Chọn bộ font phù hợp với chủ đề (ưu tiên `Be Vietnam Pro` 600–900 + `Roboto Mono` 500/700 đã có sẵn bộ `vietnamese` + `latin` `.woff2`/`.ttf` trong `assets/fonts/` — **tránh `JetBrains Mono` vì thiếu/vỡ dấu tiếng Việt**), khai báo `@font-face` cục bộ trong `<style>`.
+   - Bọc `<span class="nowrap">` (`white-space: nowrap`) cho từ ghép kỹ thuật/tên riêng để tránh gãy dòng giữa từ.
    - Các bộ đếm số bắt buộc bật `font-variant-numeric: tabular-nums`.
 
 ---
 
-## 3. VẬT LÝ HỌC CHUYỂN ĐỘNG GSAP & ĐỒNG BỘ TỪNG TỪ (`T(wordIndex)`)
+## 3. VẬT LÝ HỌC CHUYỂN ĐỘNG GSAP & ĐỒNG BỘ TIMELINE
 
 1. **Bảng Quy Chuẩn Easing Vật Lý**:
-   - **Cấm Easing Mặc Định Vô Hồn**: Nghiêm cấm dùng `power1.out`, `power1.inOut` hay `none` / `linear` cho chuyển động chính.
+   - **Cấm Easing Mặc Định Vô Hồn**: Nghiêm cấm dùng `power1.out`, `power1.inOut` hay `none` / `linear` cho chuyển động không gian chính (cho phép `ease: "none"` trên tween mô phỏng `sim = { t: 0 }` của `<canvas>`, thanh `progress`, và vòng lặp nền `#dust`).
    - **Va chạm, Rơi, Xuất Hiện Vật Thể**: Dùng `ease: "back.out(1.7)"` hoặc `ease: "elastic.out(1, 0.5)"`.
-   - **Quét, Trượt, Dẫn Hướng Mắt**: Dùng `ease: "power2.inOut"` hoặc `ease: "expo.out"`.
+   - **Quét, Trượt, Dẫn Hướng Mắt**: Dùng `ease: "power2.inOut"`, `ease: "power3.out"` hoặc `ease: "expo.out"`.
    - **Nhảy Từng Chữ Phụ Đề Karaoke**: Dùng `ease: "back.out(3)"`.
    - **Chuyển Động Máy Quay `#cam`**: Dùng `ease: "sine.inOut"`.
-2. **Khóa Toàn Bộ Chuyển Động Vào Hàm `T(wordIndex)` & `E(wordIndex)`**:
-   - Cấm gán cứng giây ước lượng (`0.5s`, `1.2s`...). Toàn bộ timeline GSAP neo trực tiếp vào mảng timing từng từ trong `timing.json`.
+2. **Hai Kiến trúc Timeline & Audio**:
+   - **Modular Sub-Compositions (`compositions/scene-*.html` + `captions.html`)**: Mỗi cảnh đăng ký `window.__timelines[id]`, video bay 3D hoặc đồ họa `<canvas>` tự chủ, voiceover `[nghỉ ...ms]` theo cảnh + SFX khớp đỉnh sóng từ `assets/audio/sfx/`.
+   - **Compiler `build-index.cjs` (`T(wordIndex)` & `E(wordIndex)`)**: Toàn bộ timeline GSAP neo trực tiếp vào mảng timing từng từ trong `timing.json`.
 3. **Nhịp Máy Quay Điện Ảnh & Chống Đứng Hình (`0 freeze events`)**:
-   - Sân khấu `#cam` vận động đa hướng theo tâm lý từng cảnh (`punch-in`, `pull-back`, `pan-left`, `pan-right`, `breathe`) kết hợp nối mạch Match-Cut.
-   - Bắt buộc có chuyển động môi trường nền với số lần lặp hữu hạn `repeat: Math.max(0, Math.floor(TOTAL / cyc) - 1)`. Nếu dùng sinh số ngẫu nhiên trên Canvas/DOM, dùng hàm `rng(seed)` cố định để render tất định.
+   - Bay camera 3D liên hoàn hoặc sân khấu `#cam` vận động đa hướng (`punch-in`, `pull-back`, `pan-left`, `pan-right`, `breathe`) kết hợp nối mạch Match-Cut.
+   - Bắt buộc có chuyển động môi trường nền với số lần lặp hữu hạn `Math.max(0, Math.floor(TOTAL / cyc) - 1)` và seed cố định `rng(seed)` / `mulberry32(seed)`.
 
 ---
 
-## 4. KIẾN TRÚC COMPILER `build-index.cjs` (ZERO HAND-CODED TIMESTAMPS)
+## 4. KIẾN TRÚC COMPILER & MODULAR SUB-COMPOSITIONS
 
-1. **Cấm viết tay các con số giây ước lượng vào `index.html`**: Mọi mã HTML/CSS/SVG/GSAP phải được biên dịch từ `projects/<id>/build-index.cjs`.
-2. **Đọc `inputProps.json` & `assets/audio/timing.json`**:
-   - Lấy `format` (`WIDTH × HEIGHT`) từ `inputProps.json`.
-   - Lọc sạch token `---` từ `timing.json`, dùng `anchor(idx, expect)` để khóa mốc chuyển cảnh (`s1..sN`, số cảnh tự động theo chiều sâu đề tài).
-3. **Tự động sinh đồng bộ 3 file từ 1 nguồn duy nhất**:
-   - `projects/<id>/index.html`
-   - `projects/<id>/specs/video-spec.json`
-   - `projects/<id>/storyboard.json`
+- **Luồng A — Modular Sub-Compositions** (`index.html` + `compositions/scene-*.html` + `compositions/captions.html`): Dùng `SPEC.md` → dựng tài nguyên (`<canvas>`, `WebGL`/`Three.js`, `GLSL`, dữ liệu 3D hoặc tư liệu xử lý màu) → `compositions/*.html` → `npx hyperframes check` → `REVIEW.md` → `npx hyperframes render`.
+- **Luồng B — Compiler `build-index.cjs`** (Zero Hand-Coded Timestamps): Đọc `inputProps.json` và `assets/audio/timing.json`, lọc bỏ `---`, dùng `anchor(idx, expect)` khóa mốc cảnh, xuất đồng bộ `index.html`, `specs/video-spec.json` và `storyboard.json`.
 
 ---
 
-## 5. PHỤ ĐỀ KARAOKE ĐỒNG BỘ THEO TỪ (CHỐNG CHỒNG LẤP `content_overlap`)
+## 5. PHỤ ĐỀ LINH HOẠT (KARAOKE HOẶC CINEMATIC CAPTIONS) CHỐNG CHỒNG LẤP
 
-- **Phân dòng (9–10 từ/dòng)**: Ngắt ưu tiên ở dấu câu khi đạt 9+ chữ, hoặc tối đa 10 chữ/dòng; gộp dòng cuối <4 chữ vào dòng trước nếu tổng ≤ 10 chữ.
-- **Khóa thời điểm tắt dòng cũ**: Thời điểm ẩn dòng phụ đề hiện tại (`en`) bắt buộc khóa tại **`W[SUB[li + 1][0]].s - 0.04`** để dòng cũ tắt hẳn trước khi dòng kế tiếp mở.
-- **Hiệu ứng nhảy từng chữ**: Mỗi từ bọc trong `span.sub-word` (`display: inline-block; margin: 0 5px; transform-origin: 50% 80%;`), phóng to `scale: 1.18, y: -6` tại `W[wi].s` và trở về `scale: 1.0, y: 0` tại `Math.max(W[wi].e, ws + 0.12)`.
+- **Tự do chọn phong cách phụ đề phù hợp chủ đề**:
+  - **Cinematic / Editorial Pill (`captions.html`)**: Cụm câu gọn theo nhịp thở lời đọc, làm nổi bật từ khóa bằng màu nhấn, tự động fade mượt ở ranh giới câu (phù hợp phim tài liệu, kể chuyện 3D/shader).
+  - **Karaoke Word-Synced (`#subs`)**: Phân dòng 9–10 từ/dòng, khóa tắt dòng cũ tại **`W[SUB[li + 1][0]].s - 0.04`**, từng từ `span.sub-word` phóng `scale: 1.18, y: -6` (`back.out(3)`).
+- Cả hai kiểu đều bắt buộc gắn **`data-track-kind="captions"`** để không chồng chéo với đồ họa cảnh.
 
 ---
 
@@ -85,7 +82,8 @@ Dự án khai báo `format` trong `projects/<id>/inputProps.json` (mặc định
 
 ---
 
-## 7. TIÊU CHUẨN ÂM THANH: EBU R128
+## 7. TIÊU CHUẨN ÂM THANH: EBU R128 & PEAK-ALIGNED SFX
 
-- Giọng đọc từ CIT Voice Studio (`:8001`, 48kHz) theo `voice` và `ttsSpeed` đã khai báo trong `inputProps.json`.
+- Giọng đọc từ CIT Voice Studio (`:8001`, 48kHz) theo `voice` và `ttsSpeed` đã khai báo (hỗ trợ ngắt nhịp `[nghỉ ...ms]` theo từng cảnh).
+- Hỗ trợ trộn thêm **Peak-Aligned SFX** từ `assets/audio/sfx/` đặt sau điểm tác động thị giác `+1 frame` và giữ âm lượng không lấn giọng đọc.
 - Chuẩn đo EBU R128: `Integrated Loudness` **-14.0 đến -12.0 LUFS**, `True Peak` **< -1.0 dBFS**, `Loudness Range (LRA)` **< 8.0 LU**.

@@ -6,19 +6,22 @@
 
 ---
 
-## 1. TỰ DO THẨM MỸ THEO ĐỀ TÀI & CHỐNG AI SLOP (MULTI-STYLE FREEDOM)
+## 1. TỰ DO TRƯỜNG PHÁI ĐỒ HỌA & PHÁ BỎ LỐI MÒN SLIDE (CODE-DRIVEN CINEMA)
 
-- **Tự do chọn hệ màu & phong cách theo cảm xúc chủ đề**:
-  - **Light Editorial / Tactile Paper**: Giấy ngà `#F4EFE6`, trắng ấm `#FAF7F2`, mực graphite `#1F1D1A` (phù hợp tài chính, luật, giải thích chuyên sâu).
-  - **Cinematic Dark Documentary**: Nền tối điện ảnh `#0B0E14`, spotlight có hướng, vàng hổ phách `#F59E0B` (phù hợp lịch sử, vũ trụ, điều tra, công nghệ sâu).
-  - **Kinetic Bold Color**: Tương phản khối màu mạnh `#F4F0EA` / `#FF4D00` / `#0057FF` (phù hợp sáng tạo, thể thao, văn hóa đại chúng).
-  - **Paper Collage & Cutout / Blueprint**: Cắt dán thủ công hoặc bản vẽ kỹ thuật cơ khí.
+- **Tự do chọn trường phái đồ họa bằng code theo cảm xúc chủ đề (Multi-Paradigm Visual Engine)**:
+  - **3D Spatial & Camera Flight** (`Three.js` / `WebGL` / `3D GIS & Terrain`): Không gian 3D có chiều sâu và hành trình camera liên tục.
+  - **Procedural Simulation & Generative Canvas** (`<canvas>` 2D/3D theo `sim.t`): Hệ thống hạt vật lý, dòng chảy, sóng, mô phỏng sống động.
+  - **Mathematical Shaders & Raymarching** (`WebGL GLSL` / `SDF` / `Optical Fields`): Ánh sáng volumetric, chất lỏng, biến hình cấp pixel.
+  - **Tactile Mixed-Media & Graded Real Imagery**: Tư liệu/ảnh thật xử lý màu điện ảnh kết hợp đồ họa vector/HUD.
+  - **Spatial Kinetic Typography & Editorial/Paper Systems**: Light Editorial (`#F4EFE6`), Cinematic Dark (`#0B0E14`), Kinetic Bold (`#FF4D00` / `#0057FF`), Paper Collage, hoặc Blueprint — không ép bất kỳ dự án nào vào một khuôn mẫu duy nhất.
+- **100% Full-Bleed Camera Lens (Cấm khuôn Slide Báo cáo 3 Tầng)**:
+  - ❌ **CẤM** lặp lại bố cục slide khô khan ở mọi cảnh kiểu `[meta-top + kicker + headline ở trên] + [hộp SVG ở giữa] + [footer-strip ở dưới]`. Góc máy, tỷ lệ khung và điểm nhìn phải biến hóa theo diễn biến câu chuyện.
 - **Đặc quyền Phá Cách & Frame-0 Impact cho Cảnh 1 (`--bg-hook`)**:
   - Cảnh 1 (`s1`, 0–3 giây đầu) được phép dùng bảng màu tương phản gắt (`--bg-hook` / `--ink-hook`) để giữ chân người xem ngay lập tức.
-  - Tại `t = 0.0s` (Frame 0) và `t = 0.30s`, hình tượng trung tâm và tiêu đề Hook phải hiện diện ngay trên sân khấu (cấm khởi đầu bằng màn hình trống).
+  - Tại `t = 0.0s` (Frame 0) và `t = 0.30s`, thế giới thị giác trung tâm và tiêu đề Hook phải hiện diện ngay trên sân khấu (cấm khởi đầu bằng màn hình trống).
 - **Anti-AI Slop Blacklist (Cấm tuyệt đối ở mọi chủ đề)**:
   - ❌ Cấm gradient tím/hồng mặc định vô nghĩa (`linear-gradient(135deg, #6366f1, #a855f7)`).
-  - ❌ Cấm vòng tròn phần trăm (`ring progress`), thanh tiến trình phẳng vô hồn hoặc lạm dụng thẻ card/hộp quá 30% thời lượng video.
+  - ❌ Cấm vòng tròn phần trăm (`ring progress`), thanh tiến trình phẳng vô hồn hoặc lạm dụng thẻ card/hộp quá 30% số cảnh.
 
 ---
 
@@ -40,30 +43,31 @@
 
 ---
 
-## 3. HỆ THỐNG LỚP CHIỀU SÂU (3 LỚP VẬT LÝ + OVERLAY)
+## 3. HỆ THỐNG LỚP CHIỀU SÂU & KHÔNG GIAN TRÀN VIỀN (FULL-BLEED SPATIAL STAGE)
 
 ```
-[Overlay]    Phụ đề Karaoke (#subs) + Global VFX (ánh sáng, vignette, hạt môi trường #dust)
-[Foreground] z-index: 30-39 — Ánh sáng, kính quang học, tia quét, con dấu nổi
-[Midground]  z-index: 20-29 — Cơ chế sống trung tâm (Living Diagram / Evolving Metaphor)
-[Background] z-index: 0-19  — Chất liệu bề mặt (Procedural Canvas / SVG Grid) + chữ ma chìm
+[Overlay]    Phụ đề (#subs / captions.html) + Global VFX (ánh sáng, vignette, khí quyển)
+[Foreground] z-index: 30-39 — Ánh sáng có hướng, HUD/lớp tương tác quang học, vật thể tiền cảnh
+[Midground]  z-index: 20-29 — Thế giới/mô phỏng trung tâm (3D Stage / Canvas Simulation / Shader / Living Diagram)
+[Background] z-index: 0-19  — Không gian tràn viền (WebGL / Map / Graded Plate / Procedural Surface)
 ```
 
-- **Background**: bề mặt vật lý hoặc không gian khí quyển (vẽ tất định seek-safe), chữ ẩn mờ (ghosted marginalia opacity 0.2–0.35).
-- **Midground**: DUY NHẤT 1 ẩn dụ thị giác trung tâm tự vận động mỗi cảnh.
-- **Foreground**: ánh sáng có hướng, kính quang học hoặc lớp tương tác vật lý.
-- **Overlay**: phụ đề Karaoke đọc rõ trên mọi nền cảnh.
+- **Full-Bleed Stage (Tràn viền 100%)**: Mở rộng toàn bộ sân khấu từ mép này sang mép kia; không đóng khung header/footer rập khuôn giữa các cảnh.
+- **Background**: Không gian vật lý hoặc khí quyển có chiều sâu thật (vẽ tất định seek-safe), tránh nền phẳng vô hồn.
+- **Midground**: Thế giới vận động trung tâm (mô phỏng hạt, 3D mesh, đường dòng chảy, cơ chế sống) tự tiến hóa theo thời gian.
+- **Foreground**: Ánh sáng volumetric, tiền cảnh tạo thị sai (parallax) hoặc điểm nhấn dẫn mắt.
+- **Overlay**: Phụ đề đọc rõ trên mọi nền cảnh (tùy chọn Editorial/Cinematic pill hoặc Karaoke từng từ).
 
 ---
 
-## 4. CHẤT LIỆU CÓ CHIỀU SÂU & KHÔNG GIAN SỐNG LIÊN TỤC
+## 4. CHẤT LIỆU CÓ CHIỀU SÂU & CHUYỂN CẢNH LIÊN MẠCH (ZERO DEAD FRAME)
 
-### 4.1. Bề mặt tất định (`rng(seed)` / SVG Pattern)
-- Mọi bề mặt procedural trên `canvas#bg-canvas` phải dùng hàm sinh số giả ngẫu nhiên có seed cố định (`rng(seed)`) để đảm bảo tính tất định tuyệt đối khi render từng frame (seek-safe).
+### 4.1. Bề mặt & Mô phỏng Tất định (`rng(seed)` / `mulberry32(seed)`)
+- Mọi hiệu ứng procedural trên `<canvas>`, `WebGL` / `Three.js` hoặc `SVG` phải dùng seed cố định (`rng(seed)` / `mulberry32(seed)`) và biến thời gian tường minh (`sim.t` hoặc timeline progress) để đảm bảo seek-safe 100%.
 
-### 4.2. Không gian sống liên tục (Zero Dead Frame) & Camera Đa Hướng
-- Lớp hạt môi trường (`#dust .mote`) trôi nhẹ liên tục trong luồng sáng.
-- Sân khấu `#cam` vận động đa hướng theo tâm lý từng cảnh (`punch-in`, `pull-back`, `pan-left`, `pan-right`, `breathe`) và nối mạch Match-Cut giữa các cảnh `s1..sN`.
+### 4.2. Chuyển động Không gian Đa dạng (Cấm lặp công thức `#dust .mote` + 3% zoom)
+- Không ép mọi dự án dùng mẫu 16 hạt bụi `#dust .mote` cố định; thay bằng chuyển động sống sinh ra từ chính chất liệu chủ đề (sóng nhiễu, hạt vật lý, hành trình camera 3D, trường sáng shader, dòng dữ liệu hoặc khí quyển tự nhiên).
+- Nối các cảnh bằng hành trình camera liên tục (fly-through, match-cut, zoom xuyên lớp) thay vì tắt/bật các trang slide rời rạc.
 - Đạt tuyệt đối **`0 freeze events`** (không đứng hình quá 3 giây).
 
 ---
@@ -79,17 +83,17 @@
 | Trôi dạt / ánh sáng / nhịp thở `#cam` | `sine.inOut` |
 | ❌ CẤM | `power1.out`, `power1.inOut`, `none`, `linear` cho chuyển động chính |
 
-### 5.2. Khóa timeline vào hàm `T(wordIndex)` / `E(wordIndex)`
-- CẤM gán cứng giây ước lượng (`0.5s`, `1.2s`...). Mọi tween GSAP neo vào mili-giây từ ngữ trong `timing.json`:
-  - `T(i)` = `words[i].startMs / 1000`, `E(i)` = `(words[i].startMs + words[i].durationMs) / 1000`.
-- Lọc bỏ token `---`; khóa mốc chuyển cảnh bằng `anchor(idx, expectedWord)`.
+### 5.2. Hai chế độ đồng bộ Timeline & Animation
+- **Luồng Modular Sub-Compositions (`compositions/scene-*.html`)**: Mỗi cảnh đăng ký `window.__timelines[id]`, dùng biến mô phỏng `sim = { t: 0 }` chạy tuyến tính (`ease: "none"`) cho `<canvas>` frame-accurate kết hợp GSAP entrance/dissolve (`power3.out`, `power4.out`, `back.out`) và video bay 3D liên hoàn.
+- **Luồng Compiler `build-index.cjs` (`T(wordIndex)` / `E(wordIndex)`)**: Cấm gán cứng giây ước lượng (`0.5s`, `1.2s`...). Mọi tween GSAP neo vào mili-giây từ ngữ trong `timing.json`: `T(i)` = `words[i].startMs / 1000`, `E(i)` = `(words[i].startMs + words[i].durationMs) / 1000`, lọc bỏ `---`, khóa chuyển cảnh bằng `anchor(idx, expectedWord)`.
 
 ---
 
 ## 6. TYPOGRAPHY & PHỤ ĐỀ KARAOKE
 
 ### 6.1. Typography tự do theo chủ đề
-- Được tự do chọn bộ font phù hợp với chủ đề (Editorial Serif, Geometric Sans, Brutalist Display, Monospace...), miễn là **nhúng `@font-face` cục bộ** từ `assets/fonts/` (mặc định có sẵn `Be Vietnam Pro`).
+- Được tự do chọn bộ font phù hợp với chủ đề (Editorial Serif, Geometric Sans, Brutalist Display, Monospace...), miễn là **nhúng `@font-face` cục bộ** từ `assets/fonts/` (đã có sẵn `Be Vietnam Pro` 600–900 `.ttf`/`.woff2` và `Roboto Mono` 500/700 đầy đủ dấu tiếng Việt `vietnamese` + `latin` — tránh dùng `JetBrains Mono` vì thiếu/vỡ dấu tiếng Việt).
+- Bọc `<span class="nowrap">` (`white-space: nowrap`) cho thuật ngữ ghép, phiên hiệu, tên riêng để không gãy dòng vô duyên.
 - **Số liệu** bắt buộc `font-variant-numeric: tabular-nums`.
 - ❌ Cấm cắt chữ (`overflow:hidden`/`ellipsis`), cấm co chữ, cấm render khung rỗng.
 
@@ -108,24 +112,22 @@
 
 ---
 
-## 8. ÂM THANH (EBU R128 · ZERO-SFX)
+## 8. ÂM THANH (EBU R128 · VOICEOVER + PEAK-ALIGNED SFX)
 
-- **Giọng đọc**: CIT Voice Studio (VieNeu-TTS local `:8001`, 48kHz), chọn giọng qua trường `"voice"` trong `inputProps.json` (mặc định `"Hải Đăng"`).
+- **Giọng đọc**: CIT Voice Studio (VieNeu-TTS local `:8001`, 48kHz), chọn giọng qua trường `"voice"` trong `inputProps.json` (mặc định `"Hải Đăng"`, hoặc chỉ định giọng khác như `"Thiện Minh"`). Hỗ trợ ngắt nhịp tự nhiên `[nghỉ 300ms]`/`[nghỉ 400ms]` và đệm đầu/đuôi (`lead_in`/`tail`) theo từng cảnh.
 - **Chuẩn đo**:
   - `Integrated Loudness`: **-14.0 → -12.0 LUFS** (target -12.5).
   - `True Peak`: **< -1.0 dBFS**.
   - `Loudness Range (LRA)`: **< 8.0 LU**.
-- **Zero-SFX**: cấm SFX lấn giọng; BGM nền (nếu có) -18 → -22dB.
+- **Peak-Aligned SFX & BGM**: Hỗ trợ kho SFX vật lý/điện ảnh tại `assets/audio/sfx/` (whoosh, impact-bass, ping, pop, riser, glitch, whip, sub-boom). Đặt cue SFX khớp điểm tác động/chuyển động với âm lượng vừa đủ (khoảng `0.22–0.42`) tạo sức nặng âm học mà không lấn giọng đọc; kết hợp khoảng nghỉ tự nhiên (`[nghỉ ...ms]`, `lead_in`/`tail`) để hình ảnh tự kể chuyện; BGM nền (nếu có) giữ mức `-18 → -22dB`.
 
 ---
 
-## 9. QUY TRÌNH & CỔNG (THAM CHIẾU)
+## 9. QUY TRÌNH & LUỒNG THỰC THI (THAM CHIẾU)
 
-Tuân thủ nghiêm ngặt **4 Pha tuần tự** và **Hard Gates** trong [`AGENTS.md`](file:///d:/AI/HYPERFRAME-STUDIO/AGENTS.md):
-- Pha 1: `script.md` (chiều sâu bản chất, số cảnh & thời lượng tự động theo ý tưởng), `beats.json`, `inputProps.json`, `creative-direction.md`, `DESIGN.md` → Gate 1 & Gate 2.
-- Pha 2: `assets/audio/narration.mp3` + `timing.json`, `PRODUCTION-BLUEPRINT.md` → Hard Stop.
-- Pha 3: `build-index.cjs` → `index.html` + `specs/video-spec.json` + `storyboard.json`; `hyperframes check` 0 errors.
-- Pha 4: `qc.md`, render `output/final.mp4`, soi `frame_00_hook_0.30s.png` + `N` frame PNG, 22 cổng QC.
+Hỗ trợ song song **Luồng A (Autonomous SPEC-first / Modular Sub-Compositions)** và **Luồng B (4 Pha Factory Có Cổng Duyệt)** trong [`AGENTS.md`](file:///d:/AI/HYPERFRAME-STUDIO/AGENTS.md):
+- **Luồng A**: `SPEC.md` → Audio/Assets/3D/Shader/Canvas → `compositions/*.html` + `index.html` → `npx hyperframes check` → soi frame + `REVIEW.md` → Render MP4.
+- **Luồng B**: Pha 1 (`script.md`, `beats.json`, `inputProps.json`, `creative-direction.md`, `DESIGN.md` → Gate 1 & 2) → Pha 2 (`narration.mp3`, `timing.json`, `word-map.txt`, `PRODUCTION-BLUEPRINT.md`) → Pha 3 (`build-index.cjs` → `index.html`, `video-spec.json`, `storyboard.json`, `hyperframes check`) → Pha 4 (`npm run make`, soi 100% PNG, `qc.md`, 22 cổng QC).
 
 ---
 

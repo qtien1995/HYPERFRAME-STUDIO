@@ -5,6 +5,7 @@ import { spawnSync } from "child_process";
 import minimist from "minimist";
 import { resolveMediaBinary } from "../factory/media.js";
 import { pingHttp } from "../factory/services.js";
+import { exportWordMapFile } from "../factory/index.js";
 
 function convertWavToMp3(wavPath, mp3Path) {
   const ffmpegBin = resolveMediaBinary("ffmpeg");
@@ -181,6 +182,7 @@ async function run() {
     };
 
     fs.writeFileSync(timingPath, JSON.stringify(timingData, null, 2));
+    exportWordMapFile(projectId, timingData);
     console.log(`✅ Success (CIT Voice Studio)! Saved to ${outputPath}`);
     console.log(`⏱️  Timing: ${measuredSec.toFixed(2)}s (${durationMs}ms) / ${durationFrames} frames (${words.length} words synced)`);
   } catch (citErr) {
