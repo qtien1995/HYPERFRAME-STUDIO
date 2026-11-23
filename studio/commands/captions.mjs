@@ -91,7 +91,7 @@ export function renderCaptionsHtml({ groups, width, height, style = "editorial",
       const spans = g.words
         .map((w, wi) => `<span id="cw-${gi}-${wi}" class="cap-word">${escapeHtml(w.text)}</span>`)
         .join(" ");
-      return `    <div id="cg-${gi}" class="cap-group" data-start="${g.start}" data-end="${g.end}">
+      return `    <div id="cg-${gi}" class="cap-group">
       <div class="cap-pill">${spans}</div>
     </div>`;
     })

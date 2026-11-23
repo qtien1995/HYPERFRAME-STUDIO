@@ -37,7 +37,7 @@ if ($citOnline) {
             Write-Host "  -> Tim thay ung dung tai: $exe" -ForegroundColor Cyan
             Write-Host "  -> Dang mo CIT Voice Studio..." -ForegroundColor Cyan
             try {
-                Start-Process -FilePath $exe
+                Start-Process -FilePath $exe -WorkingDirectory (Split-Path $exe)
                 $startedCit = $true
                 break
             } catch {
