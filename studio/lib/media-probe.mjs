@@ -45,7 +45,7 @@ export function measureDuration(filePath) {
   return dur;
 }
 
-export function measureLoudness(filePath, { targetI = -13.0, targetLra = 7.0, targetTp = -1.5 } = {}) {
+export function measureLoudness(filePath, { targetI = -13.0, targetLra = 7.0, targetTp = -2.0 } = {}) {
   const res = runMedia("ffmpeg", [
     "-i", filePath,
     "-filter:a", `loudnorm=I=${targetI}:LRA=${targetLra}:TP=${targetTp}:print_format=json`,

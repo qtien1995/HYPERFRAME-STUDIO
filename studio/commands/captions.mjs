@@ -161,6 +161,24 @@ ${animLines.join("\n")}
 `;
 }
 
+function injectCaptionsHost(indexHtml, hostTag) {
+  const rootOpen = indexHtml.match(/<div\b[^>]*\bid=["']root["'][^>]*>/i);
+  if (!rootOpen) return null;
+  let depth = 1;
+  let pos = rootOpen.index + rootOpen[0].length;
+  const tagRe = /<\/?div\b[^>]*>/gi;
+  tagRe.lastIndex = pos;
+  let m;
+  while ((m = tagRe.exec(indexHtml)) !== null) {
+    if (m[0].startsWith("</")) depth--;
+    else depth++;
+    if (depth === 0) {
+      return indexHtml.slice(0, m.index) + hostTag + indexHtml.slice(m.index);
+    }
+  }
+  return null;
+}
+
 export function buildCaptions(idOrPath, opts = {}) {
   const projectDir = resolveProjectDir(idOrPath);
   const cfg = loadProjectConfig(projectDir);
@@ -201,8 +219,10 @@ export function buildCaptions(idOrPath, opts = {}) {
       const relSrc = path.relative(projectDir, outPath).replaceAll("\\", "/");
       if (!indexHtml.includes(relSrc)) {
         const hostTag = `    <div\n      id="captions"\n      class="clip"\n      data-composition-id="captions"\n      data-composition-src="${relSrc}"\n      data-start="0"\n      data-duration="${totalDuration}"\n      data-track-index="90"\n      data-track-kind="captions"\n      data-width="${cfg.width}"\n      data-height="${cfg.height}"\n      style="z-index: 90;"\n    ></div>\n`;
-        indexHtml = indexHtml.replace(/(<\/div>\s*<script>)/i, `${hostTag}  $1`);
-        fs.writeFileSync(indexPath, indexHtml, "utf8");
+        const injected = injectCaptionsHost(indexHtml, hostTag);
+        if (injected) {
+          fs.writeFileSync(indexPath, injected, "utf8");
+        }
       }
     }
   }

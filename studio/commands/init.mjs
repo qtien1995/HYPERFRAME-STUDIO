@@ -100,10 +100,30 @@ function buildStarterSceneHtml({ title, width, height, duration, primaryFont }) 
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       font-family: '${primaryFont}', sans-serif;
       color: #f8fafc;
     }
+    .stage-box {
+      position: relative;
+      width: ${width}px;
+      height: ${height}px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .ambient-glow {
+      position: absolute;
+      width: ${Math.round(width * 0.72)}px;
+      height: ${Math.round(height * 0.72)}px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(56, 189, 248, 0) 70%);
+      pointer-events: none;
+    }
     .stage {
+      position: relative;
+      z-index: 1;
       width: ${maxContentW}px;
       display: flex;
       flex-direction: column;
@@ -125,7 +145,7 @@ function buildStarterSceneHtml({ title, width, height, duration, primaryFont }) 
       color: #f8fafc;
     }
     .accent-bar {
-      width: 280px;
+      width: 320px;
       height: 8px;
       border-radius: 4px;
       background: #38bdf8;
@@ -134,20 +154,36 @@ function buildStarterSceneHtml({ title, width, height, duration, primaryFont }) 
   </style>
   <div id="root" data-composition-id="scene-01" data-width="${width}" data-height="${height}">
     <div id="s1-stage" class="clip" data-start="0" data-duration="${duration}">
-      <div class="stage">
-        <p class="kicker">HYPERFRAME STUDIO V5</p>
-        <h1 class="headline">${title}</h1>
-        <div class="accent-bar"></div>
+      <div class="stage-box">
+        <div class="ambient-glow" data-layout-ignore></div>
+        <div class="stage">
+          <p class="kicker">HYPERFRAME STUDIO V5</p>
+          <h1 class="headline">${title}</h1>
+          <div class="accent-bar"></div>
+        </div>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
+    const span = ${Math.max(0.8, duration - 0.15).toFixed(2)};
+    tl.fromTo(
+      ".ambient-glow",
+      { x: -180, y: -90, scale: 0.9 },
+      { x: 220, y: 110, scale: 1.18, duration: span, ease: "sine.inOut" },
+      0
+    );
+    tl.fromTo(
+      ".stage",
+      { y: 14, scale: 0.97 },
+      { y: -6, scale: 1.02, duration: span, ease: "power2.out" },
+      0
+    );
     tl.fromTo(
       ".accent-bar",
       { scaleX: 0.15 },
-      { scaleX: 1, duration: ${Math.max(0.8, duration - 0.3).toFixed(2)}, ease: "power3.out" },
-      0.1
+      { scaleX: 1, duration: Math.max(0.6, span * 0.75), ease: "power3.out" },
+      0.08
     );
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-01"] = tl;
