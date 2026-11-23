@@ -1,16 +1,15 @@
 # ==============================================================================
-# AI VIDEO FACTORY V4 - AUTO SERVICE LAUNCHER
+# HYPERFRAME STUDIO V5 - SERVICE LAUNCHER
 # Khoi dong tu dong CIT Voice Studio (VieNeu-TTS AI :8001)
 # ==============================================================================
 
 $CitUrl = "http://127.0.0.1:8001"
 
 Write-Host "==================================================" -ForegroundColor Cyan
-Write-Host "   AI VIDEO FACTORY V4 - AUTO SERVICE LAUNCHER   " -ForegroundColor Cyan
+Write-Host "   HYPERFRAME STUDIO V5 - SERVICE LAUNCHER        " -ForegroundColor Cyan
 Write-Host "==================================================" -ForegroundColor Cyan
 Write-Host ""
 
-# KIEM TRA CIT VOICE STUDIO (:8001)
 Write-Host "Kiem tra CIT Voice Studio (VieNeu-TTS :8001)..." -ForegroundColor Yellow
 $citOnline = $false
 try {
@@ -48,7 +47,7 @@ if ($citOnline) {
     }
 
     if (-not $startedCit) {
-        Write-Host "  -> [HUONG DAN] Vui long nhap dup chuot mo bieu tuong 'CIT Voice Studio' tren man hinh Desktop de bat server :8001." -ForegroundColor Yellow
+        Write-Host "  -> [HUONG DAN] Vui long mo ung dung 'CIT Voice Studio' de bat server :8001." -ForegroundColor Yellow
     } else {
         Write-Host "  -> Da gui lenh khoi chay CIT Voice Studio. Vui long doi 5-10 giay de server khoi tao xong." -ForegroundColor Green
     }
@@ -56,6 +55,6 @@ if ($citOnline) {
 
 Write-Host ""
 Write-Host "==================================================" -ForegroundColor Cyan
-Write-Host "   HOAN TAT! He thong da san sang san xuat video  " -ForegroundColor Green
+Write-Host "   HOAN TAT! Chay 'npm run doctor' de xac nhan    " -ForegroundColor Green
 Write-Host "==================================================" -ForegroundColor Cyan
 Write-Host ""

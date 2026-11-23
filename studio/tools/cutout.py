@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Cutout AI (Video Matting) Engine for HyperFrame Studio V4 / Auto-Footage.
+Cutout AI (Video Matting) Engine for HyperFrame Studio V5.
 Tách nền người nói từ video quay sẵn, xuất chuỗi ảnh RGBA hoặc video WebM trong suốt (alpha channel)
-để đưa vào composition HyperFrames (<video class="clip">) ghép lớp đè lên đồ họa Living Mechanisms.
+để đưa vào composition HyperFrames (<video class="clip">).
 
 Sử dụng:
-  python core/scripts/footage/cutout.py input.mp4 output_dir --format webm
-  python core/scripts/footage/cutout.py input.mp4 output_dir --start 0 --dur 10 --ratio 0.4
+  python studio/tools/cutout.py input.mp4 output_dir --format webm
+  python studio/tools/cutout.py input.mp4 output_dir --start 0 --dur 10 --ratio 0.4
 """
 
 import argparse
@@ -21,7 +21,29 @@ import numpy as np
 from PIL import Image
 
 MODEL_URL = "https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx"
-DEFAULT_CACHE = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "assets", "models")
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DEFAULT_CACHE = os.path.join(ROOT_DIR, "assets", "models")
+
+
+def resolve_ffmpeg():
+    exe = "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
+    candidates = [
+        os.path.join(ROOT_DIR, ".tools", "ffmpeg", "ffmpeg-9.0.2-full_build", "bin", exe),
+        "ffmpeg",
+    ]
+    for cand in candidates:
+        if cand != "ffmpeg" and not os.path.exists(cand):
+            continue
+        try:
+            res = subprocess.run([cand, "-version"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=8)
+            if res.returncode == 0:
+                return cand
+        except Exception:
+            pass
+    raise RuntimeError("Khong tim thay ffmpeg hoat dong trong .tools/ffmpeg hoac PATH")
+
+
+FFMPEG_BIN = resolve_ffmpeg()
 
 
 def get_model_path():
@@ -43,14 +65,14 @@ def get_frame_size(video, chain):
     with tempfile.TemporaryDirectory() as td:
         f = os.path.join(td, "probe.png")
         subprocess.check_call(
-            ["ffmpeg", "-v", "error", "-y", "-i", video, "-vf", chain, "-frames:v", "1", f]
+            [FFMPEG_BIN, "-v", "error", "-y", "-i", video, "-vf", chain, "-frames:v", "1", f]
         )
         return Image.open(f).size
 
 
 def process_frames(sess, out_dir, video, chain, w, h, t0, dur, rec_ratio, start_idx, stats, quality=90):
     cmd = (
-        ["ffmpeg", "-v", "error", "-ss", f"{t0:.3f}", "-i", video]
+        [FFMPEG_BIN, "-v", "error", "-ss", f"{t0:.3f}", "-i", video]
         + (["-t", f"{dur:.3f}"] if dur else [])
         + ["-vf", chain, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
     )
@@ -93,7 +115,7 @@ def process_frames(sess, out_dir, video, chain, w, h, t0, dur, rec_ratio, start_
 def assemble_transparent_webm(frames_dir, output_webm, fps=30):
     print(f"[*] Đang đóng gói chuỗi ảnh RGBA thành WebM trong suốt: {output_webm}...", file=sys.stderr)
     cmd = [
-        "ffmpeg",
+        FFMPEG_BIN,
         "-y",
         "-framerate", str(fps),
         "-i", os.path.join(frames_dir, "c%05d.webp"),
@@ -166,7 +188,7 @@ def main():
         webm_path = os.path.join(args.out, "speaker_alpha.webm") if args.format == "both" else os.path.join(args.out if not args.out.endswith(".webm") else os.path.dirname(args.out), "speaker_alpha.webm")
         assemble_transparent_webm(frames_temp_dir, webm_path, args.fps)
 
-    print(f"[✓] Đã hoàn thành tách nền người nói!")
+    print("[✓] Đã hoàn thành tách nền người nói!")
 
 
 if __name__ == "__main__":
