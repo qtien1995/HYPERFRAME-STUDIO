@@ -1,0 +1,1489 @@
+{
+  "durationSec": 61.721,
+  "durationMs": 61721,
+  "durationFrames": 1852,
+  "fps": 30,
+  "provider": "cit-voice-studio",
+  "timingPrecision": "per-scene-cue-interpolated",
+  "voice": "Thiện Minh",
+  "speed": 0.96,
+  "measuredBy": "ffprobe",
+  "scenes": [
+    {
+      "id": "scene-01",
+      "startSec": 0,
+      "endSec": 5.312,
+      "durationSec": 5.312,
+      "prePad": 0.35,
+      "postPad": 0.45,
+      "wordStartIdx": 0,
+      "wordEndIdx": 19,
+      "voice": "Thiện Minh",
+      "speed": 0.96,
+      "audioFile": "assets/audio/scenes/scene-01.mp3"
+    },
+    {
+      "id": "scene-02",
+      "startSec": 5.312,
+      "endSec": 11.593,
+      "durationSec": 6.281,
+      "prePad": 0.25,
+      "postPad": 0.35,
+      "wordStartIdx": 19,
+      "wordEndIdx": 43,
+      "voice": "Thiện Minh",
+      "speed": 0.96,
+      "audioFile": "assets/audio/scenes/scene-02.mp3"
+    },
+    {
+      "id": "scene-03",
+      "startSec": 11.593,
+      "endSec": 17.672,
+      "durationSec": 6.078,
+      "prePad": 0.25,
+      "postPad": 0.4,
+      "wordStartIdx": 43,
+      "wordEndIdx": 66,
+      "voice": "Thiện Minh",
+      "speed": 0.96,
+      "audioFile": "assets/audio/scenes/scene-03.mp3"
+    },
+    {
+      "id": "scene-04",
+      "startSec": 17.672,
+      "endSec": 23.865,
+      "durationSec": 6.193,
+      "prePad": 0.25,
+      "postPad": 0.4,
+      "wordStartIdx": 66,
+      "wordEndIdx": 88,
+      "voice": "Thiện Minh",
+      "speed": 0.96,
+      "audioFile": "assets/audio/scenes/scene-04.mp3"
+    },
+    {
+      "id": "scene-05",
+      "startSec": 23.865,
+      "endSec": 29.683,
+      "durationSec": 5.818,
+      "prePad": 0.25,
+      "postPad": 0.4,
+      "wordStartIdx": 88,
+      "wordEndIdx": 111,
+      "voice": "Thiện Minh",
+      "speed": 0.96,
+      "audioFile": "assets/audio/scenes/scene-05.mp3"
+    },
+    {
+      "id": "scene-06",
+      "startSec": 29.683,
+      "endSec": 35.692,
+      "durationSec": 6.009,
+      "prePad": 0.25,
+      "postPad": 0.4,
+      "wordStartIdx": 111,
+      "wordEndIdx": 133,
+      "voice": "Thiện Minh",
+      "speed": 0.96,
+      "audioFile": "assets/audio/scenes/scene-06.mp3"
+    },
+    {
+      "id": "scene-07",
+      "startSec": 35.692,
+      "endSec": 41.464,
+      "durationSec": 5.771,
+      "prePad": 0.25,
+      "postPad": 0.4,
+      "wordStartIdx": 133,
+      "wordEndIdx": 154,
+      "voice": "Thiện Minh",
+      "speed": 0.96,
+      "audioFile": "assets/audio/scenes/scene-07.mp3"
+    },
+    {
+      "id": "scene-08",
+      "startSec": 41.464,
+      "endSec": 48.902,
+      "durationSec": 7.438,
+      "prePad": 0.25,
+      "postPad": 0.5,
+      "wordStartIdx": 154,
+      "wordEndIdx": 180,
+      "voice": "Thiện Minh",
+      "speed": 0.96,
+      "audioFile": "assets/audio/scenes/scene-08.mp3"
+    },
+    {
+      "id": "scene-09",
+      "startSec": 48.902,
+      "endSec": 55.229,
+      "durationSec": 6.327,
+      "prePad": 0.25,
+      "postPad": 0.4,
+      "wordStartIdx": 180,
+      "wordEndIdx": 203,
+      "voice": "Thiện Minh",
+      "speed": 0.96,
+      "audioFile": "assets/audio/scenes/scene-09.mp3"
+    },
+    {
+      "id": "scene-10",
+      "startSec": 55.229,
+      "endSec": 61.721,
+      "durationSec": 6.491,
+      "prePad": 0.25,
+      "postPad": 1.2,
+      "wordStartIdx": 203,
+      "wordEndIdx": 224,
+      "voice": "Thiện Minh",
+      "speed": 0.96,
+      "audioFile": "assets/audio/scenes/scene-10.mp3"
+    }
+  ],
+  "words": [
+    {
+      "word": "Từ",
+      "startMs": 350,
+      "durationMs": 142,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "độ",
+      "startMs": 492,
+      "durationMs": 142,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "sâu",
+      "startMs": 634,
+      "durationMs": 213,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "gần",
+      "startMs": 847,
+      "durationMs": 213,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "bốn",
+      "startMs": 1060,
+      "durationMs": 213,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "nghìn",
+      "startMs": 1273,
+      "durationMs": 356,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "mét",
+      "startMs": 1629,
+      "durationMs": 213,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "dưới",
+      "startMs": 1842,
+      "durationMs": 284,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "đáy",
+      "startMs": 2126,
+      "durationMs": 213,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "biển,",
+      "startMs": 2339,
+      "durationMs": 356,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "người",
+      "startMs": 2997,
+      "durationMs": 345,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "ta",
+      "startMs": 3342,
+      "durationMs": 138,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "vớt",
+      "startMs": 3480,
+      "durationMs": 207,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "lên",
+      "startMs": 3687,
+      "durationMs": 207,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "một",
+      "startMs": 3894,
+      "durationMs": 207,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "bức",
+      "startMs": 4101,
+      "durationMs": 207,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "ký",
+      "startMs": 4308,
+      "durationMs": 138,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "họa",
+      "startMs": 4446,
+      "durationMs": 207,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "cũ.",
+      "startMs": 4653,
+      "durationMs": 207,
+      "sceneId": "scene-01"
+    },
+    {
+      "word": "Ngày",
+      "startMs": 5562,
+      "durationMs": 259,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "mười",
+      "startMs": 5821,
+      "durationMs": 259,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "tháng",
+      "startMs": 6080,
+      "durationMs": 324,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "tư",
+      "startMs": 6404,
+      "durationMs": 130,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "năm",
+      "startMs": 6534,
+      "durationMs": 194,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "một",
+      "startMs": 6728,
+      "durationMs": 194,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "chín",
+      "startMs": 6922,
+      "durationMs": 259,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "mười",
+      "startMs": 7181,
+      "durationMs": 259,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "hai,",
+      "startMs": 7440,
+      "durationMs": 259,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "con",
+      "startMs": 7951,
+      "durationMs": 196,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "tàu",
+      "startMs": 8147,
+      "durationMs": 196,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "lớn",
+      "startMs": 8343,
+      "durationMs": 196,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "nhất",
+      "startMs": 8539,
+      "durationMs": 261,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "thế",
+      "startMs": 8800,
+      "durationMs": 196,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "giới",
+      "startMs": 8996,
+      "durationMs": 261,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "rời",
+      "startMs": 9257,
+      "durationMs": 196,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "bến,",
+      "startMs": 9453,
+      "durationMs": 261,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "mang",
+      "startMs": 9913,
+      "durationMs": 222,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "theo",
+      "startMs": 10135,
+      "durationMs": 222,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "hai",
+      "startMs": 10357,
+      "durationMs": 166,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "số",
+      "startMs": 10523,
+      "durationMs": 111,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "phận",
+      "startMs": 10634,
+      "durationMs": 222,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "đối",
+      "startMs": 10856,
+      "durationMs": 166,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "lập.",
+      "startMs": 11022,
+      "durationMs": 222,
+      "sceneId": "scene-02"
+    },
+    {
+      "word": "Giữa",
+      "startMs": 11843,
+      "durationMs": 228,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "mênh",
+      "startMs": 12071,
+      "durationMs": 228,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "mông",
+      "startMs": 12299,
+      "durationMs": 228,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "Bắc",
+      "startMs": 12527,
+      "durationMs": 171,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "Đại",
+      "startMs": 12698,
+      "durationMs": 171,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "Tây",
+      "startMs": 12869,
+      "durationMs": 171,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "Dương,",
+      "startMs": 13040,
+      "durationMs": 342,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "cô",
+      "startMs": 13632,
+      "durationMs": 139,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "gái",
+      "startMs": 13771,
+      "durationMs": 208,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "hạng",
+      "startMs": 13979,
+      "durationMs": 277,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "nhất",
+      "startMs": 14256,
+      "durationMs": 277,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "buông",
+      "startMs": 14533,
+      "durationMs": 347,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "bỏ",
+      "startMs": 14880,
+      "durationMs": 139,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "mọi",
+      "startMs": 15019,
+      "durationMs": 208,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "gò",
+      "startMs": 15227,
+      "durationMs": 139,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "bó,",
+      "startMs": 15366,
+      "durationMs": 208,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "dang",
+      "startMs": 15773,
+      "durationMs": 250,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "tay",
+      "startMs": 16023,
+      "durationMs": 187,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "đón",
+      "startMs": 16210,
+      "durationMs": 187,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "gió",
+      "startMs": 16397,
+      "durationMs": 187,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "như",
+      "startMs": 16584,
+      "durationMs": 187,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "đang",
+      "startMs": 16771,
+      "durationMs": 250,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "bay.",
+      "startMs": 17021,
+      "durationMs": 250,
+      "sceneId": "scene-03"
+    },
+    {
+      "word": "Đêm",
+      "startMs": 17922,
+      "durationMs": 276,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "ấy,",
+      "startMs": 18198,
+      "durationMs": 276,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "dưới",
+      "startMs": 18724,
+      "durationMs": 234,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "ánh",
+      "startMs": 18958,
+      "durationMs": 176,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "đèn",
+      "startMs": 19134,
+      "durationMs": 176,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "lồng",
+      "startMs": 19310,
+      "durationMs": 234,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "khoang",
+      "startMs": 19544,
+      "durationMs": 351,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "hạng",
+      "startMs": 19895,
+      "durationMs": 234,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "ba,",
+      "startMs": 20129,
+      "durationMs": 176,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "chàng",
+      "startMs": 20505,
+      "durationMs": 336,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "họa",
+      "startMs": 20841,
+      "durationMs": 202,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "sĩ",
+      "startMs": 21043,
+      "durationMs": 135,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "phác",
+      "startMs": 21178,
+      "durationMs": 269,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "lại",
+      "startMs": 21447,
+      "durationMs": 202,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "khoảnh",
+      "startMs": 21649,
+      "durationMs": 404,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "khắc",
+      "startMs": 22053,
+      "durationMs": 269,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "tự",
+      "startMs": 22322,
+      "durationMs": 135,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "do",
+      "startMs": 22457,
+      "durationMs": 135,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "đẹp",
+      "startMs": 22592,
+      "durationMs": 202,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "nhất",
+      "startMs": 22794,
+      "durationMs": 269,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "đời",
+      "startMs": 23063,
+      "durationMs": 202,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "cô.",
+      "startMs": 23265,
+      "durationMs": 202,
+      "sceneId": "scene-04"
+    },
+    {
+      "word": "Nhưng",
+      "startMs": 24115,
+      "durationMs": 302,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "lúc",
+      "startMs": 24417,
+      "durationMs": 181,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "hai",
+      "startMs": 24598,
+      "durationMs": 181,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "mươi",
+      "startMs": 24779,
+      "durationMs": 241,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "ba",
+      "startMs": 25020,
+      "durationMs": 121,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "giờ",
+      "startMs": 25141,
+      "durationMs": 181,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "bốn",
+      "startMs": 25322,
+      "durationMs": 181,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "mươi",
+      "startMs": 25503,
+      "durationMs": 241,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "đêm",
+      "startMs": 25744,
+      "durationMs": 181,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "mười",
+      "startMs": 25925,
+      "durationMs": 241,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "bốn",
+      "startMs": 26166,
+      "durationMs": 181,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "tháng",
+      "startMs": 26347,
+      "durationMs": 302,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "tư,",
+      "startMs": 26649,
+      "durationMs": 181,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "một",
+      "startMs": 27080,
+      "durationMs": 189,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "tảng",
+      "startMs": 27269,
+      "durationMs": 252,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "băng",
+      "startMs": 27521,
+      "durationMs": 252,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "ngầm",
+      "startMs": 27773,
+      "durationMs": 252,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "lặng",
+      "startMs": 28025,
+      "durationMs": 252,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "lẽ",
+      "startMs": 28277,
+      "durationMs": 126,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "xé",
+      "startMs": 28403,
+      "durationMs": 126,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "toạc",
+      "startMs": 28529,
+      "durationMs": 252,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "thân",
+      "startMs": 28781,
+      "durationMs": 252,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "tàu.",
+      "startMs": 29033,
+      "durationMs": 252,
+      "sceneId": "scene-05"
+    },
+    {
+      "word": "Giữa",
+      "startMs": 29933,
+      "durationMs": 274,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "tiếng",
+      "startMs": 30207,
+      "durationMs": 343,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "còi",
+      "startMs": 30550,
+      "durationMs": 206,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "cứu",
+      "startMs": 30756,
+      "durationMs": 206,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "nạn",
+      "startMs": 30962,
+      "durationMs": 206,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "và",
+      "startMs": 31168,
+      "durationMs": 137,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "pháo",
+      "startMs": 31305,
+      "durationMs": 274,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "sáng",
+      "startMs": 31579,
+      "durationMs": 274,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "xé",
+      "startMs": 31853,
+      "durationMs": 137,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "đêm,",
+      "startMs": 31990,
+      "durationMs": 274,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "cô",
+      "startMs": 32514,
+      "durationMs": 119,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "bước",
+      "startMs": 32633,
+      "durationMs": 238,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "khỏi",
+      "startMs": 32871,
+      "durationMs": 238,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "chiếc",
+      "startMs": 33109,
+      "durationMs": 297,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "xuồng",
+      "startMs": 33406,
+      "durationMs": 297,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "an",
+      "startMs": 33703,
+      "durationMs": 119,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "toàn",
+      "startMs": 33822,
+      "durationMs": 238,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "để",
+      "startMs": 34260,
+      "durationMs": 129,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "quay",
+      "startMs": 34389,
+      "durationMs": 258,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "lại",
+      "startMs": 34647,
+      "durationMs": 194,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "bên",
+      "startMs": 34841,
+      "durationMs": 194,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "anh.",
+      "startMs": 35035,
+      "durationMs": 258,
+      "sceneId": "scene-06"
+    },
+    {
+      "word": "Hai",
+      "startMs": 35942,
+      "durationMs": 183,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "giờ",
+      "startMs": 36125,
+      "durationMs": 183,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "mười",
+      "startMs": 36308,
+      "durationMs": 243,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "tám",
+      "startMs": 36551,
+      "durationMs": 183,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "phút",
+      "startMs": 36734,
+      "durationMs": 243,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "sáng,",
+      "startMs": 36977,
+      "durationMs": 304,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "ánh",
+      "startMs": 37531,
+      "durationMs": 174,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "đèn",
+      "startMs": 37705,
+      "durationMs": 174,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "điện",
+      "startMs": 37879,
+      "durationMs": 232,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "phụt",
+      "startMs": 38111,
+      "durationMs": 232,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "tắt,",
+      "startMs": 38343,
+      "durationMs": 232,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "con",
+      "startMs": 38775,
+      "durationMs": 191,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "tàu",
+      "startMs": 38966,
+      "durationMs": 191,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "không",
+      "startMs": 39157,
+      "durationMs": 318,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "thể",
+      "startMs": 39475,
+      "durationMs": 191,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "chìm",
+      "startMs": 39666,
+      "durationMs": 254,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "gãy",
+      "startMs": 39920,
+      "durationMs": 191,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "đôi",
+      "startMs": 40111,
+      "durationMs": 191,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "giữa",
+      "startMs": 40302,
+      "durationMs": 254,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "vực",
+      "startMs": 40556,
+      "durationMs": 191,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "thẳm.",
+      "startMs": 40747,
+      "durationMs": 318,
+      "sceneId": "scene-07"
+    },
+    {
+      "word": "Trên",
+      "startMs": 41714,
+      "durationMs": 275,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "mặt",
+      "startMs": 41989,
+      "durationMs": 206,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "biển",
+      "startMs": 42195,
+      "durationMs": 275,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "âm",
+      "startMs": 42470,
+      "durationMs": 137,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "hai",
+      "startMs": 42607,
+      "durationMs": 206,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "độ,",
+      "startMs": 42813,
+      "durationMs": 206,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "anh",
+      "startMs": 43269,
+      "durationMs": 200,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "nhường",
+      "startMs": 43469,
+      "durationMs": 400,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "tấm",
+      "startMs": 43869,
+      "durationMs": 200,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "ván",
+      "startMs": 44069,
+      "durationMs": 200,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "gỗ",
+      "startMs": 44269,
+      "durationMs": 133,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "duy",
+      "startMs": 44402,
+      "durationMs": 200,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "nhất",
+      "startMs": 44602,
+      "durationMs": 267,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "cho",
+      "startMs": 44869,
+      "durationMs": 200,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "cô:",
+      "startMs": 45069,
+      "durationMs": 200,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "Hãy",
+      "startMs": 45568,
+      "durationMs": 201,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "sống",
+      "startMs": 45769,
+      "durationMs": 269,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "tiếp,",
+      "startMs": 46038,
+      "durationMs": 336,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "sống",
+      "startMs": 46374,
+      "durationMs": 269,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "thật",
+      "startMs": 46643,
+      "durationMs": 269,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "dài,",
+      "startMs": 46912,
+      "durationMs": 269,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "đừng",
+      "startMs": 47379,
+      "durationMs": 273,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "bao",
+      "startMs": 47652,
+      "durationMs": 205,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "giờ",
+      "startMs": 47857,
+      "durationMs": 205,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "từ",
+      "startMs": 48062,
+      "durationMs": 136,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "bỏ.",
+      "startMs": 48198,
+      "durationMs": 205,
+      "sceneId": "scene-08"
+    },
+    {
+      "word": "Bàn",
+      "startMs": 49152,
+      "durationMs": 169,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "tay",
+      "startMs": 49321,
+      "durationMs": 169,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "anh",
+      "startMs": 49490,
+      "durationMs": 169,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "buông",
+      "startMs": 49659,
+      "durationMs": 282,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "lơi",
+      "startMs": 49941,
+      "durationMs": 169,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "trước",
+      "startMs": 50110,
+      "durationMs": 282,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "bình",
+      "startMs": 50392,
+      "durationMs": 226,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "minh.",
+      "startMs": 50618,
+      "durationMs": 282,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "Nhưng",
+      "startMs": 51201,
+      "durationMs": 338,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "cô",
+      "startMs": 51539,
+      "durationMs": 135,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "đã",
+      "startMs": 51674,
+      "durationMs": 135,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "sống",
+      "startMs": 51809,
+      "durationMs": 270,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "trọn",
+      "startMs": 52079,
+      "durationMs": 270,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "một",
+      "startMs": 52349,
+      "durationMs": 203,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "đời",
+      "startMs": 52552,
+      "durationMs": 203,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "rực",
+      "startMs": 52755,
+      "durationMs": 203,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "rỡ,",
+      "startMs": 52958,
+      "durationMs": 203,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "giữ",
+      "startMs": 53361,
+      "durationMs": 220,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "đúng",
+      "startMs": 53581,
+      "durationMs": 294,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "lời",
+      "startMs": 53875,
+      "durationMs": 220,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "hứa",
+      "startMs": 54095,
+      "durationMs": 220,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "năm",
+      "startMs": 54315,
+      "durationMs": 220,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "xưa.",
+      "startMs": 54535,
+      "durationMs": 294,
+      "sceneId": "scene-09"
+    },
+    {
+      "word": "Một",
+      "startMs": 55479,
+      "durationMs": 195,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "con",
+      "startMs": 55674,
+      "durationMs": 195,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "tàu",
+      "startMs": 55869,
+      "durationMs": 195,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "có",
+      "startMs": 56064,
+      "durationMs": 130,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "thể",
+      "startMs": 56194,
+      "durationMs": 195,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "chìm",
+      "startMs": 56389,
+      "durationMs": 260,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "xuống",
+      "startMs": 56649,
+      "durationMs": 325,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "đáy",
+      "startMs": 56974,
+      "durationMs": 195,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "đại",
+      "startMs": 57169,
+      "durationMs": 195,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "dương.",
+      "startMs": 57364,
+      "durationMs": 390,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "Nhưng",
+      "startMs": 58055,
+      "durationMs": 385,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "tình",
+      "startMs": 58440,
+      "durationMs": 308,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "yêu",
+      "startMs": 58748,
+      "durationMs": 231,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "tự",
+      "startMs": 58979,
+      "durationMs": 154,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "do",
+      "startMs": 59133,
+      "durationMs": 154,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "thì",
+      "startMs": 59287,
+      "durationMs": 231,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "sẽ",
+      "startMs": 59518,
+      "durationMs": 154,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "ở",
+      "startMs": 59672,
+      "durationMs": 77,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "lại",
+      "startMs": 59749,
+      "durationMs": 231,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "mãi",
+      "startMs": 59980,
+      "durationMs": 231,
+      "sceneId": "scene-10"
+    },
+    {
+      "word": "mãi.",
+      "startMs": 60211,
+      "durationMs": 308,
+      "sceneId": "scene-10"
+    }
+  ]
+}

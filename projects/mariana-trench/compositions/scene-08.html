@@ -1,0 +1,392 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #060b14;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #f8fafc;
+    }
+    .s08-bg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .s08-main-frame {
+      position: absolute;
+      left: 84px;
+      top: 86px;
+      width: 1068px;
+      height: 628px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(251, 191, 36, 0.34);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      background: #0a101b;
+      z-index: 4;
+    }
+    .s08-main-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      filter: contrast(1.08) sepia(0.14) brightness(0.95);
+    }
+    .s08-main-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 11, 20, 0.36) 0%, rgba(6, 11, 20, 0) 32%, rgba(6, 11, 20, 0.88) 100%);
+      pointer-events: none;
+    }
+    .s08-stamp {
+      position: absolute;
+      left: 24px;
+      top: 22px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: rgba(6, 11, 20, 0.82);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+      z-index: 6;
+    }
+    .s08-hero-caption {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 24px;
+      z-index: 6;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+    .s08-hero-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 14px;
+      letter-spacing: 0.18em;
+      color: #38bdf8;
+      margin: 0 0 6px 0;
+      text-transform: uppercase;
+    }
+    .s08-hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 46px;
+      font-weight: 800;
+      margin: 0;
+      color: #f8fafc;
+      line-height: 1.08;
+    }
+    .s08-hero-year {
+      font-family: 'Oswald', sans-serif;
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 0.9;
+      color: #fbbf24;
+      text-shadow: 0 4px 20px rgba(251, 191, 36, 0.3);
+    }
+    .s08-crew-card {
+      position: absolute;
+      left: 1184px;
+      top: 86px;
+      width: 536px;
+      height: 628px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(10, 20, 38, 0.96) 0%, rgba(5, 11, 22, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      z-index: 4;
+    }
+    .s08-crew-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 446px;
+      overflow: hidden;
+      background: #080d16;
+    }
+    .s08-crew-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 24%;
+      filter: contrast(1.06) sepia(0.12);
+    }
+    .s08-crew-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 11, 20, 0.12) 0%, rgba(6, 11, 20, 0) 50%, rgba(7, 14, 26, 0.96) 100%);
+      pointer-events: none;
+    }
+    .s08-crew-meta {
+      padding: 16px 26px 20px;
+    }
+    .s08-crew-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: #fbbf24;
+      margin: 0 0 6px 0;
+      text-transform: uppercase;
+    }
+    .s08-crew-names {
+      font-family: 'Oswald', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin: 0 0 8px 0;
+      color: #f8fafc;
+    }
+    .s08-crew-stats {
+      font-size: 16px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      margin: 0;
+    }
+    .s08-timeline-panel {
+      position: absolute;
+      left: 84px;
+      top: 742px;
+      width: 1636px;
+      height: 152px;
+      border-radius: 14px;
+      background: rgba(7, 16, 32, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: 20px 36px;
+      box-sizing: border-box;
+      z-index: 5;
+    }
+    .s08-rail-bg {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.24);
+      border-radius: 2px;
+      margin-top: 8px;
+      margin-bottom: 18px;
+    }
+    .s08-rail-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 4px;
+      width: 0%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #fbbf24 0%, #38bdf8 60%, #22d3ee 100%);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+    }
+    .s08-milestones {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .s08-ms {
+      flex: 1;
+      position: relative;
+    }
+    .s08-ms-top {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 4px;
+    }
+    .s08-ms-year {
+      font-family: 'Oswald', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #fbbf24;
+    }
+    .s08-ms-ship {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-transform: uppercase;
+    }
+    .s08-ms-note {
+      font-size: 16px;
+      color: #cbd5e1;
+      margin: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-08" data-width="1920" data-height="1080">
+    <div id="s08-stage" class="clip" data-start="0" data-duration="7.593">
+      <canvas class="s08-bg" id="s08Bg" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <div class="s08-main-frame" id="s08Main">
+        <img id="s08TriesteImg" class="s08-main-img" src="assets/media/trieste-1960.jpg" alt="Bathyscaphe Trieste 1960" />
+        <div class="s08-main-vignette" data-layout-ignore></div>
+        <div class="s08-stamp">23 · 01 · 1960 · US NAVY ARCHIVE · CHALLENGER DEEP</div>
+        <div class="s08-hero-caption">
+          <div>
+            <p class="s08-hero-kicker">CUỘC CHINH PHỤC ĐẦU TIÊN TRONG LỊCH SỬ</p>
+            <h1 class="s08-hero-title">Tàu Lặn Bathyscaphe Trieste</h1>
+          </div>
+          <div class="s08-hero-year">1960</div>
+        </div>
+      </div>
+
+      <div class="s08-crew-card" id="s08Crew">
+        <div class="s08-crew-photo-wrap">
+          <img id="s08CrewImg" class="s08-crew-img" src="assets/media/trieste-crew.jpg" alt="Piccard and Walsh inside Trieste" />
+          <div class="s08-crew-fade" data-layout-ignore></div>
+          <div class="s08-stamp" style="left: 18px; top: 18px; font-size: 12px;">KHOANG CẦU THÉP · Ø 2,16 M</div>
+        </div>
+        <div class="s08-crew-meta">
+          <p class="s08-crew-kicker">HAI NHÀ THÁM HIỂM TIÊN PHONG</p>
+          <h2 class="s08-crew-names">JACQUES PICCARD &amp; DON WALSH</h2>
+          <p class="s08-crew-stats">Mất <strong>4 giờ 47 phút</strong> lặn xuống đáy vực Challenger, ở lại <strong>20 phút</strong> giữa bóng tối vĩnh cửu.</p>
+        </div>
+      </div>
+
+      <div class="s08-timeline-panel" id="s08Timeline">
+        <div class="s08-rail-bg">
+          <div class="s08-rail-fill" id="s08RailFill"></div>
+        </div>
+        <div class="s08-milestones">
+          <div class="s08-ms" id="s08Ms1">
+            <div class="s08-ms-top">
+              <span class="s08-ms-year">1960</span>
+              <span class="s08-ms-ship">TRIESTE</span>
+            </div>
+            <p class="s08-ms-note">Piccard &amp; Walsh — Lần đầu tiên con người chạm đáy Challenger Deep.</p>
+          </div>
+          <div class="s08-ms" id="s08Ms2">
+            <div class="s08-ms-top">
+              <span class="s08-ms-year" style="color: #38bdf8;">2012</span>
+              <span class="s08-ms-ship">DEEPSEA CHALLENGER</span>
+            </div>
+            <p class="s08-ms-note">Đạo diễn James Cameron thực hiện chuyến lặn đơn độc lịch sử.</p>
+          </div>
+          <div class="s08-ms" id="s08Ms3">
+            <div class="s08-ms-top">
+              <span class="s08-ms-year" style="color: #22d3ee;">2019</span>
+              <span class="s08-ms-ship">LIMITING FACTOR</span>
+            </div>
+            <p class="s08-ms-note">Victor Vescovo mở kỷ nguyên tàu lặn thương mại tái sử dụng độ sâu Hadal.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const DUR = 7.593;
+      const bgCanvas = document.getElementById("s08Bg");
+      const ctx = bgCanvas.getContext("2d");
+      const mainEl = document.getElementById("s08Main");
+      const crewEl = document.getElementById("s08Crew");
+      const timelineEl = document.getElementById("s08Timeline");
+      const triesteImg = document.getElementById("s08TriesteImg");
+      const crewImg = document.getElementById("s08CrewImg");
+      const railFill = document.getElementById("s08RailFill");
+      const ms1 = document.getElementById("s08Ms1");
+      const ms2 = document.getElementById("s08Ms2");
+      const ms3 = document.getElementById("s08Ms3");
+
+      function seeded(seed) {
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return () => (s = (s * 16807) % 2147483647) / 2147483647;
+      }
+      const rand = seeded(1960);
+      const specs = Array.from({ length: 110 }, () => ({
+        x: rand() * 1920,
+        y: rand() * 1080,
+        r: 0.7 + rand() * 1.8,
+        a: 0.05 + rand() * 0.14,
+      }));
+
+      function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+      function easeOut(v) { const c = clamp01(v); return 1 - Math.pow(1 - c, 3); }
+
+      function drawBg(t) {
+        const g = ctx.createLinearGradient(0, 0, 1920, 1080);
+        g.addColorStop(0, "#091322");
+        g.addColorStop(0.5, "#050b16");
+        g.addColorStop(1, "#030710");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 1920, 1080);
+
+        // Subtle archival sonar blueprint rings in background
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
+        ctx.lineWidth = 1.2;
+        const pulseR = ((t * 140) % 900) + 120;
+        for (let i = 0; i < 3; i++) {
+          const r = ((pulseR + i * 300) % 960) + 90;
+          ctx.beginPath();
+          ctx.arc(620, 400, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Vintage archival dust / grain motes (deterministic frame shift)
+        const frameIdx = Math.floor(t * 12);
+        for (let i = 0; i < specs.length; i++) {
+          const sp = specs[i];
+          const sx = (sp.x + frameIdx * 73 * ((i % 3) + 1)) % 1920;
+          const sy = (sp.y + frameIdx * 41 * ((i % 5) + 1)) % 1080;
+          ctx.fillStyle = `rgba(253, 230, 138, ${sp.a.toFixed(3)})`;
+          ctx.fillRect(sx, sy, sp.r, sp.r);
+        }
+
+        // Crisp subtle top archival hairline ruler
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.18)";
+        ctx.beginPath();
+        ctx.moveTo(84, 58);
+        ctx.lineTo(1720, 58);
+        ctx.stroke();
+        ctx.font = "600 12px 'Roboto Mono', monospace";
+        ctx.fillStyle = "rgba(148, 163, 184, 0.72)";
+        ctx.fillText("ARCHIVAL REEL 01 // PROJECT NEKTON // MARIANA TRENCH", 84, 48);
+        ctx.textAlign = "right";
+        ctx.fillText("11°22'N 142°35'E // -10.984M", 1720, 48);
+        ctx.textAlign = "left";
+      }
+
+      function draw(t) {
+        drawBg(t);
+
+        const mainIn = easeOut((t + 0.15) / 0.75);
+        mainEl.style.opacity = String((0.55 + 0.45 * mainIn).toFixed(3));
+        mainEl.style.transform = `translateY(${((1 - mainIn) * 18).toFixed(1)}px)`;
+
+        const crewIn = easeOut((t - 0.35) / 0.8);
+        crewEl.style.opacity = String((0.25 + 0.75 * crewIn).toFixed(3));
+        crewEl.style.transform = `translateX(${((1 - crewIn) * 26).toFixed(1)}px)`;
+
+        const tlIn = easeOut((t - 0.65) / 0.8);
+        timelineEl.style.opacity = String(tlIn.toFixed(3));
+        timelineEl.style.transform = `translateY(${((1 - tlIn) * 22).toFixed(1)}px)`;
+
+        // Ken Burns motion on archival photos
+        const zoom1 = 1.03 + (t / DUR) * 0.11;
+        triesteImg.style.transform = `scale(${zoom1.toFixed(4)}) translateX(${(-t * 2.2).toFixed(1)}px)`;
+        const zoom2 = 1.02 + (t / DUR) * 0.08;
+        crewImg.style.transform = `scale(${zoom2.toFixed(4)})`;
+
+        // Sweeping milestone timeline bar
+        const progress = easeOut((t - 1.0) / 4.8) * 100;
+        railFill.style.width = `${progress.toFixed(2)}%`;
+
+        ms1.style.opacity = String(easeOut((t - 0.9) / 0.6).toFixed(3));
+        ms2.style.opacity = String((0.25 + 0.75 * easeOut((t - 2.6) / 0.7)).toFixed(3));
+        ms3.style.opacity = String((0.25 + 0.75 * easeOut((t - 4.2) / 0.7)).toFixed(3));
+      }
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(state.t) }, 0);
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-08"] = tl;
+    })();
+  </script>
+</template>

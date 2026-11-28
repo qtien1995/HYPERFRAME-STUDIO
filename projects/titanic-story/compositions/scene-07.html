@@ -1,0 +1,496 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s07-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #s07-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+      background: #07111C;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #F5EDE0;
+    }
+    #s07-camera {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #173452;
+    }
+    #s07-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      opacity: 0.96;
+      mix-blend-mode: luminosity;
+      display: block;
+    }
+    #s07-hull-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    #s07-atmo-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      z-index: 2;
+    }
+    #s07-text-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 21%, rgba(4, 10, 18, 0.84) 0%, rgba(4, 10, 18, 0.44) 36%, rgba(4, 10, 18, 0) 62%),
+        radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 58%, rgba(3, 7, 12, 0.56) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    #s07-header {
+      position: absolute;
+      left: 110px;
+      top: 100px;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 4;
+    }
+    #s07-time {
+      margin: 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: 0.06em;
+      color: #E56B55;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
+    }
+    #s07-rule {
+      width: 220px;
+      height: 3px;
+      background: linear-gradient(90deg, #E56B55 0%, #D8A348 100%);
+      transform-origin: 0% 50%;
+    }
+    #s07-title {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: #F5EDE0;
+      text-shadow: 0 5px 22px rgba(0, 0, 0, 0.9);
+    }
+    #s07-fact {
+      margin: 4px 0 0 0;
+      max-width: 860px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.36;
+      color: #B8C7D6;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+    }
+    #s07-credit {
+      position: absolute;
+      left: 110px;
+      top: 830px;
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(245, 237, 224, 0.58);
+      z-index: 4;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-07" data-width="1920" data-height="1080">
+    <div id="s07-stage" class="clip" data-start="0" data-duration="5.771">
+      <div id="s07-box">
+        <div id="s07-camera" data-layout-ignore>
+          <img
+            id="s07-bg-img"
+            src="assets/media/archival/titanic-stower-1912.jpg"
+            alt="Minh họa Titanic chìm của Willy Stöwer năm 1912"
+            data-layout-ignore
+          />
+          <canvas id="s07-hull-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+        </div>
+
+        <canvas id="s07-atmo-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+        <div id="s07-text-scrim" data-layout-ignore></div>
+
+        <div id="s07-header">
+          <p id="s07-time">02:18</p>
+          <div id="s07-rule"></div>
+          <h1 id="s07-title">CON TÀU GÃY ĐÔI</h1>
+          <p id="s07-fact">20 xuồng cứu sinh · 1.178 chỗ cho hơn 2.200 người</p>
+        </div>
+
+        <p id="s07-credit" data-layout-ignore>Minh họa lịch sử: Willy Stöwer (1912) · Wikimedia Commons</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const s07HullCanvas = document.getElementById("s07-hull-canvas");
+    const s07HullCtx = s07HullCanvas.getContext("2d");
+    const s07AtmoCanvas = document.getElementById("s07-atmo-canvas");
+    const s07AtmoCtx = s07AtmoCanvas.getContext("2d");
+
+    function s07Rand(seed) {
+      let s = (seed * 1664525 + 1013904223) >>> 0;
+      s ^= s >>> 13;
+      s = Math.imul(s, 0x5bd1e995) >>> 0;
+      s ^= s >>> 15;
+      return (s >>> 0) / 4294967296;
+    }
+
+    // Build deterministic porthole coordinates aligned inside Willy Stower's rising stern hull
+    const s07Portholes = [];
+    // Upper hull row just beneath white sheer rail: from (625, 558) up to (1395, 174)
+    for (let i = 0; i < 24; i++) {
+      if (i % 7 === 4) continue; // realistic cabin spacing break
+      const f = i / 23;
+      s07Portholes.push({
+        x: 625 + f * 770,
+        y: 558 - f * 384 + (s07Rand(i * 5 + 1) - 0.5) * 2.5,
+        r: 2.1 + s07Rand(i * 5 + 2) * 1.1,
+        halo: 9 + s07Rand(i * 5 + 3) * 5,
+        phase: s07Rand(i * 5 + 4) * Math.PI * 2,
+        zone: f < 0.35 ? 0 : 1
+      });
+    }
+    // Lower hull row inside black flank: from (655, 588) up to (1368, 224)
+    for (let i = 0; i < 20; i++) {
+      if (i % 5 === 2) continue;
+      const f = i / 19;
+      s07Portholes.push({
+        x: 655 + f * 713,
+        y: 588 - f * 364 + (s07Rand(i * 7 + 101) - 0.5) * 2.5,
+        r: 1.8 + s07Rand(i * 7 + 102) * 0.9,
+        halo: 7 + s07Rand(i * 7 + 103) * 4,
+        phase: s07Rand(i * 7 + 104) * Math.PI * 2,
+        zone: f < 0.35 ? 0 : 1
+      });
+    }
+    // Mid-ship superstructure promenade windows: from (662, 514) up to (1025, 336)
+    for (let i = 0; i < 12; i++) {
+      const f = i / 11;
+      s07Portholes.push({
+        x: 662 + f * 363,
+        y: 514 - f * 178 + (s07Rand(i * 9 + 201) - 0.5) * 2,
+        r: 2.4 + s07Rand(i * 9 + 202) * 1.0,
+        halo: 10 + s07Rand(i * 9 + 203) * 5,
+        phase: s07Rand(i * 9 + 204) * Math.PI * 2,
+        zone: 0
+      });
+    }
+
+    // Structural snap sparks during ship breakup (t = 3.1s .. 5.0s)
+    const s07BreakSparks = Array.from({ length: 40 }, (_, i) => ({
+      spawnT: 3.18 + s07Rand(i * 11 + 301) * 1.25,
+      life: 0.45 + s07Rand(i * 11 + 302) * 0.58,
+      x0: 515 + s07Rand(i * 11 + 303) * 110,
+      y0: 510 + s07Rand(i * 11 + 304) * 105,
+      vx: (s07Rand(i * 11 + 305) - 0.5) * 210,
+      vy: -115 - s07Rand(i * 11 + 306) * 165,
+      r: 1.6 + s07Rand(i * 11 + 307) * 2.4
+    }));
+
+    const s07Stars = Array.from({ length: 85 }, (_, i) => ({
+      x: s07Rand(i * 7 + 401) * 1920,
+      y: s07Rand(i * 7 + 402) * 410,
+      r: 0.7 + s07Rand(i * 7 + 403) * 1.3,
+      phase: s07Rand(i * 7 + 404) * Math.PI * 2,
+      a: 0.25 + s07Rand(i * 7 + 405) * 0.42
+    }));
+
+    const s07WaterMist = Array.from({ length: 14 }, (_, i) => ({
+      x: s07Rand(i * 13 + 501) * 1920,
+      y: 635 + s07Rand(i * 13 + 502) * 185,
+      w: 320 + s07Rand(i * 13 + 503) * 440,
+      h: 26 + s07Rand(i * 13 + 504) * 38,
+      speed: (i % 2 === 0 ? 1 : -1) * (12 + s07Rand(i * 13 + 505) * 16),
+      a: 0.06 + s07Rand(i * 13 + 506) * 0.08
+    }));
+
+    const s07Grain = Array.from({ length: 220 }, (_, i) => ({
+      x: s07Rand(i * 15 + 601) * 1920,
+      y: s07Rand(i * 15 + 602) * 1080,
+      r: 0.8 + s07Rand(i * 15 + 603) * 1.1,
+      a: 0.02 + s07Rand(i * 15 + 604) * 0.024,
+      light: s07Rand(i * 15 + 605) > 0.5
+    }));
+
+    function s07PowerBrightness(t, zone) {
+      // Bright tungsten glow 0..1.72s, dramatic brownout flicker 1.72..2.02s, plunging dark at 2.02s!
+      if (t < 1.72) {
+        return 0.92 + 0.08 * Math.sin(t * 9.5 + zone * 1.1);
+      }
+      if (t < 2.02) {
+        const u = (t - 1.72) / 0.30;
+        // Deterministic multi-flicker sag curve
+        if (u < 0.22) return 0.28 + zone * 0.14;
+        if (u < 0.44) return 0.88 - u * 0.4;
+        if (u < 0.64) return 0.16;
+        if (u < 0.82) return 0.68 - zone * 0.18;
+        return Math.max(0, (1 - u) * 1.8);
+      }
+      if (t < 2.18) {
+        // Brief red-orange filament ember fade
+        return Math.max(0, 0.12 * (1 - (t - 2.02) / 0.16));
+      }
+      return 0;
+    }
+
+    function s07Draw(t) {
+      // --- LAYER A: Hull-locked Nocturnal Color Wash + Lights + Split Flash ---
+      const hCtx = s07HullCtx;
+      hCtx.clearRect(0, 0, 1920, 1080);
+
+      // Nocturnal indigo color-wash compositing over monochrome engraving (preserves silver moonlight contrast)
+      const powerDim = t >= 2.0 ? Math.min(1, (t - 2.0) / 0.45) : 0;
+      hCtx.save();
+      hCtx.globalCompositeOperation = "multiply";
+      const wash = hCtx.createLinearGradient(0, 0, 0, 1080);
+      wash.addColorStop(0, `rgba(38, 82, 128, ${(0.84 + powerDim * 0.10).toFixed(3)})`);
+      wash.addColorStop(0.55, `rgba(56, 106, 152, ${(0.78 + powerDim * 0.10).toFixed(3)})`);
+      wash.addColorStop(1, "rgba(28, 62, 98, 0.90)");
+      hCtx.fillStyle = wash;
+      hCtx.fillRect(0, 0, 1920, 1080);
+      hCtx.restore();
+
+      // Subtle moonlit blue-silver night sky overlay (adds nocturnal depth without crushing engraving)
+      const nightCurtain = hCtx.createLinearGradient(0, 0, 0, 620);
+      nightCurtain.addColorStop(0, `rgba(4, 12, 24, ${(0.40 + powerDim * 0.14).toFixed(3)})`);
+      nightCurtain.addColorStop(0.65, `rgba(8, 22, 38, ${(0.06 + powerDim * 0.08).toFixed(3)})`);
+      nightCurtain.addColorStop(1, "rgba(8, 22, 38, 0)");
+      hCtx.fillStyle = nightCurtain;
+      hCtx.fillRect(0, 0, 1920, 620);
+
+      // Porthole lights & hull tungsten glow
+      const glow0 = s07PowerBrightness(t, 0);
+      const glow1 = s07PowerBrightness(t, 1);
+
+      if (glow0 > 0.01 || glow1 > 0.01) {
+        // Soft radial warm deckhouse glow (no hard polygon edge)
+        const avgGlow = (glow0 + glow1) * 0.5;
+        const softDeckGlow = hCtx.createRadialGradient(920, 410, 40, 920, 410, 390);
+        softDeckGlow.addColorStop(0, `rgba(255, 192, 92, ${(avgGlow * 0.16).toFixed(3)})`);
+        softDeckGlow.addColorStop(0.55, `rgba(245, 162, 64, ${(avgGlow * 0.07).toFixed(3)})`);
+        softDeckGlow.addColorStop(1, "rgba(245, 162, 64, 0)");
+        hCtx.fillStyle = softDeckGlow;
+        hCtx.beginPath();
+        hCtx.ellipse(940, 410, 420, 140, -0.45, 0, Math.PI * 2);
+        hCtx.fill();
+
+        const isEmber = t >= 2.02;
+        for (let i = 0; i < s07Portholes.length; i++) {
+          const p = s07Portholes[i];
+          const b = p.zone === 0 ? glow0 : glow1;
+          if (b <= 0.01) continue;
+          const micro = 0.88 + 0.12 * Math.sin(t * 16 + p.phase);
+          const alpha = Math.min(1, b * micro);
+          const pg = hCtx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, p.halo);
+          if (isEmber) {
+            pg.addColorStop(0, `rgba(255, 130, 58, ${alpha.toFixed(3)})`);
+            pg.addColorStop(1, "rgba(229, 107, 85, 0)");
+          } else {
+            pg.addColorStop(0, `rgba(255, 242, 198, ${alpha.toFixed(3)})`);
+            pg.addColorStop(0.35, `rgba(248, 184, 76, ${(alpha * 0.62).toFixed(3)})`);
+            pg.addColorStop(1, "rgba(248, 184, 76, 0)");
+          }
+          hCtx.fillStyle = pg;
+          hCtx.beginPath();
+          hCtx.arc(p.x, p.y, p.halo, 0, Math.PI * 2);
+          hCtx.fill();
+
+          hCtx.fillStyle = isEmber
+            ? `rgba(255, 150, 75, ${alpha.toFixed(3)})`
+            : `rgba(255, 248, 220, ${alpha.toFixed(3)})`;
+          hCtx.beginPath();
+          hCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          hCtx.fill();
+        }
+      }
+
+      // Structural tension split flash & billowing steam plumes between 2nd & 3rd funnel (t = 3.1s .. 5.0s)
+      if (t >= 3.1 && t <= 5.0) {
+        const dt = t - 3.1;
+        const peak1 = Math.exp(-Math.pow((t - 3.55) / 0.24, 2)) * 0.65;
+        const peak2 = Math.exp(-Math.pow((t - 4.15) / 0.34, 2)) * 0.98;
+        const flashIntensity = Math.min(1, peak1 + peak2);
+
+        if (flashIntensity > 0.02) {
+          // Layered billowing illuminated steam & spray plumes at plunging breakup seam
+          const plumes = [
+            { ox: -18, oy: 12 - dt * 18, rx: 56 + dt * 28, ry: 92 + dt * 40, a: 0.48 },
+            { ox: 14, oy: -10 - dt * 24, rx: 46 + dt * 22, ry: 80 + dt * 34, a: 0.40 },
+            { ox: -4, oy: 36 - dt * 12, rx: 72 + dt * 32, ry: 48 + dt * 20, a: 0.36 }
+          ];
+          for (let i = 0; i < plumes.length; i++) {
+            const pl = plumes[i];
+            const px = 568 + pl.ox;
+            const py = 548 + pl.oy;
+            const pg = hCtx.createRadialGradient(px, py, 4, px, py, Math.max(pl.rx, pl.ry));
+            pg.addColorStop(0, `rgba(255, 225, 185, ${(flashIntensity * pl.a).toFixed(3)})`);
+            pg.addColorStop(0.45, `rgba(229, 128, 92, ${(flashIntensity * pl.a * 0.45).toFixed(3)})`);
+            pg.addColorStop(1, "rgba(140, 175, 205, 0)");
+            hCtx.fillStyle = pg;
+            hCtx.beginPath();
+            hCtx.ellipse(px, py, pl.rx, pl.ry, -0.25, 0, Math.PI * 2);
+            hCtx.fill();
+          }
+
+          // Tapered internal structural snap flash along keel tear
+          const crackLen = Math.min(1, dt / 0.85);
+          const gradLine = hCtx.createLinearGradient(552, 522, 588, 618);
+          gradLine.addColorStop(0, "rgba(255, 240, 205, 0)");
+          gradLine.addColorStop(0.45, `rgba(255, 232, 185, ${(flashIntensity * 0.95).toFixed(3)})`);
+          gradLine.addColorStop(1, "rgba(229, 107, 85, 0)");
+          hCtx.strokeStyle = gradLine;
+          hCtx.lineWidth = 2.6;
+          hCtx.lineCap = "round";
+          hCtx.beginPath();
+          hCtx.moveTo(552, 522);
+          hCtx.lineTo(568, 522 + 34 * crackLen);
+          hCtx.lineTo(558, 522 + 68 * crackLen);
+          hCtx.lineTo(582, 522 + 98 * crackLen);
+          hCtx.stroke();
+        }
+
+        // Steel rivet & tension sparks bursting from hull split
+        for (let i = 0; i < s07BreakSparks.length; i++) {
+          const sp = s07BreakSparks[i];
+          const age = t - sp.spawnT;
+          if (age >= 0 && age <= sp.life) {
+            const k = age / sp.life;
+            const sx = sp.x0 + sp.vx * age;
+            const sy = sp.y0 + sp.vy * age + 160 * age * age;
+            const sa = (1 - k) * 0.94;
+            hCtx.fillStyle = `rgba(255, 224, 152, ${sa.toFixed(3)})`;
+            hCtx.beginPath();
+            hCtx.arc(sx, sy, sp.r * (1 - k * 0.4), 0, Math.PI * 2);
+            hCtx.fill();
+          }
+        }
+      }
+
+      // --- LAYER B: Fixed Atmospheric Sky Stars, Dark Water Mist & Grain ---
+      const aCtx = s07AtmoCtx;
+      aCtx.clearRect(0, 0, 1920, 1080);
+
+      // Faint cold stars (brighten subtly once electric lights die at t=2.0s)
+      const starBoost = 0.55 + powerDim * 0.45;
+      for (let i = 0; i < s07Stars.length; i++) {
+        const st = s07Stars[i];
+        const tw = 0.5 + 0.5 * Math.sin(t * 2.0 + st.phase);
+        aCtx.fillStyle = `rgba(205, 228, 245, ${(st.a * tw * starBoost).toFixed(3)})`;
+        aCtx.beginPath();
+        aCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        aCtx.fill();
+      }
+
+      // Rolling dark ocean swell mist along waterline
+      const mistBoost = t >= 3.1 ? Math.min(1.4, 1 + (t - 3.1) * 0.25) : 1;
+      for (let i = 0; i < s07WaterMist.length; i++) {
+        const m = s07WaterMist[i];
+        const mx = ((m.x + t * m.speed) % 2300 + 2300) % 2300 - 380;
+        const mg = aCtx.createRadialGradient(mx + m.w * 0.5, m.y, 10, mx + m.w * 0.5, m.y, m.w * 0.55);
+        mg.addColorStop(0, `rgba(130, 168, 195, ${(m.a * mistBoost).toFixed(3)})`);
+        mg.addColorStop(1, "rgba(130, 168, 195, 0)");
+        aCtx.fillStyle = mg;
+        aCtx.fillRect(mx, m.y - m.h, m.w, m.h * 2);
+      }
+
+      // Subtle 3% deterministic film grain
+      for (let i = 0; i < s07Grain.length; i++) {
+        const g = s07Grain[i];
+        aCtx.fillStyle = g.light
+          ? `rgba(232, 242, 250, ${g.a.toFixed(3)})`
+          : `rgba(4, 9, 15, ${g.a.toFixed(3)})`;
+        aCtx.fillRect(g.x, g.y, g.r, g.r);
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const s07Dur = 5.771;
+    const s07State = { t: 0 };
+    s07Draw(0);
+
+    tl.to(
+      s07State,
+      {
+        t: s07Dur,
+        duration: s07Dur,
+        ease: "none",
+        onUpdate: () => s07Draw(s07State.t)
+      },
+      0
+    );
+
+    // Slow pan up toward the rising stern
+    tl.fromTo(
+      "#s07-camera",
+      { scale: 1.06, x: 15, y: 25 },
+      { scale: 1.15, x: -15, y: -25, duration: s07Dur, ease: "sine.inOut" },
+      0
+    );
+
+    tl.fromTo(
+      "#s07-time",
+      { opacity: 0.15, y: 10 },
+      { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" },
+      0.04
+    );
+    // Single opacity pulse right at power-out t = 2.0s
+    tl.to("#s07-time", { opacity: 0.30, duration: 0.14, ease: "power2.in" }, 1.96);
+    tl.to("#s07-time", { opacity: 1, duration: 0.28, ease: "power2.out" }, 2.10);
+
+    tl.fromTo(
+      "#s07-rule",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.55, ease: "power3.out" },
+      0.16
+    );
+    tl.fromTo(
+      "#s07-title",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" },
+      0.22
+    );
+    tl.fromTo(
+      "#s07-fact",
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" },
+      0.40
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-07"] = tl;
+  </script>
+</template>

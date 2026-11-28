@@ -1,0 +1,1038 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #020814;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #f8fafc;
+    }
+    .s05-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .s05-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .s05-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 88% 85% at 48% 52%, rgba(2, 8, 20, 0) 54%, rgba(1, 5, 13, 0.68) 100%),
+        linear-gradient(180deg, rgba(2, 8, 20, 0.35) 0%, rgba(2, 8, 20, 0) 14%, rgba(2, 8, 20, 0) 84%, rgba(1, 5, 13, 0.72) 100%);
+    }
+    .s05-sky-header {
+      position: absolute;
+      left: 86px;
+      top: 58px;
+      width: 1626px;
+      height: 78px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      z-index: 4;
+      box-sizing: border-box;
+    }
+    .s05-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .s05-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+    .s05-headline {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.06;
+      color: #f8fafc;
+      letter-spacing: 0.01em;
+    }
+    .s05-top-stat {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 10px 20px;
+      background: rgba(4, 15, 32, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: 10px;
+    }
+    .s05-stat-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: right;
+    }
+    .s05-stat-lbl {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+    }
+    .s05-stat-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #e2e8f0;
+      line-height: 1.05;
+    }
+    .s05-stat-val-gold {
+      color: #fbbf24;
+    }
+    .s05-stat-div {
+      width: 1px;
+      height: 36px;
+      background: rgba(148, 163, 184, 0.24);
+    }
+    .s05-submerge-card {
+      position: absolute;
+      left: 1188px;
+      top: 162px;
+      width: 524px;
+      padding: 12px 20px;
+      background: rgba(3, 12, 28, 0.95);
+      border: 1px solid rgba(251, 191, 36, 0.58);
+      border-left: 5px solid #fbbf24;
+      border-radius: 10px;
+      z-index: 6;
+      box-sizing: border-box;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+    .s05-submerge-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin-bottom: 3px;
+    }
+    .s05-submerge-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .s05-submerge-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1;
+      color: #fbbf24;
+      text-shadow: 0 0 22px rgba(251, 191, 36, 0.45);
+    }
+    .s05-submerge-unit {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .s05-submerge-note {
+      margin-top: 5px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .s05-everest-card {
+      position: absolute;
+      left: 1280px;
+      top: 504px;
+      width: 430px;
+      padding: 18px 22px;
+      background: rgba(4, 15, 32, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-left: 4px solid #38bdf8;
+      border-radius: 10px;
+      z-index: 4;
+      box-sizing: border-box;
+    }
+    .s05-everest-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    .s05-everest-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.02;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .s05-everest-sub {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-05" data-width="1920" data-height="1080" data-duration="7.017">
+    <div id="s05-stage" class="clip s05-stage" data-start="0" data-duration="7.017">
+      <canvas id="s05-canvas" class="s05-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+      <div class="s05-vignette" data-layout-ignore></div>
+
+      <div class="s05-sky-header">
+        <div class="s05-title-group">
+          <div class="s05-kicker">MẶT CẮT ĐỊA CHẤT TỶ LỆ THỰC · 1 : 15.700</div>
+          <h1 class="s05-headline">Everest Trong Vực Challenger</h1>
+        </div>
+        <div class="s05-top-stat">
+          <div class="s05-stat-col">
+            <div class="s05-stat-lbl">ĐỈNH EVEREST</div>
+            <div class="s05-stat-val">8.849 m</div>
+          </div>
+          <div class="s05-stat-div" data-layout-ignore></div>
+          <div class="s05-stat-col">
+            <div class="s05-stat-lbl">VỰC CHALLENGER</div>
+            <div class="s05-stat-val">10.984 m</div>
+          </div>
+          <div class="s05-stat-div" data-layout-ignore></div>
+          <div class="s05-stat-col">
+            <div class="s05-stat-lbl">VẪN CHÌM DƯỚI MẶT BIỂN</div>
+            <div class="s05-stat-val s05-stat-val-gold">+2.135 m</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s05-submerge-card" id="s05-submerge-card">
+        <div class="s05-submerge-kicker">VẪN BỊ NHẤN CHÌM DƯỚI MẶT BIỂN</div>
+        <div class="s05-submerge-row">
+          <div class="s05-submerge-num">+2.135 m</div>
+          <div class="s05-submerge-unit">&gt; 2 KILÔMÉT NƯỚC LẠNH GIÁ</div>
+        </div>
+        <div class="s05-submerge-note">Đỉnh núi cao nhất hành tinh vẫn chìm sâu trong bóng tối đại dương.</div>
+      </div>
+
+      <div class="s05-everest-card" id="s05-everest-card">
+        <div class="s05-everest-kicker">ĐỈNH EVEREST · HIMALAYA</div>
+        <div class="s05-everest-val">8.849 m</div>
+        <div class="s05-everest-sub">Chân núi đặt sát đáy vực -10.984 m · Đỉnh dừng ở mốc -2.135 m</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const DUR = 7.017;
+      const canvas = document.getElementById("s05-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const subCard = document.getElementById("s05-submerge-card");
+      const evCard = document.getElementById("s05-everest-card");
+
+      // Exact proportional geological depth scale
+      const Y_SURFACE = 155;
+      const Y_FLOOR = 855;
+      const MAX_DEPTH = 10984;
+      const EVEREST_H_M = 8849;
+      const GAP_M = MAX_DEPTH - EVEREST_H_M; // 2135 m
+      const PX_PER_M = (Y_FLOOR - Y_SURFACE) / MAX_DEPTH;
+      const Y_EVEREST_PEAK = Y_SURFACE + GAP_M * PX_PER_M; // ~291.1 px
+      const EVEREST_PX_H = Y_FLOOR - Y_EVEREST_PEAK;       // ~563.9 px
+      const CX = 840; // Hero trench center-left, giving generous clean room for right callouts inside x<=1712
+
+      function depthY(meters) {
+        return Y_SURFACE + meters * PX_PER_M;
+      }
+      function clamp(v, a, b) {
+        return Math.max(a, Math.min(b, v));
+      }
+      function lerp(a, b, u) {
+        return a + (b - a) * u;
+      }
+      function smoothstep(a, b, x) {
+        const u = clamp((x - a) / Math.max(0.0001, b - a), 0, 1);
+        return u * u * (3 - 2 * u);
+      }
+      function easeOutCubic(u) {
+        const c = clamp(u, 0, 1);
+        return 1 - Math.pow(1 - c, 3);
+      }
+
+      // Deterministic PRNG
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const rand = mulberry32(5058849);
+      const snowParticles = [];
+      for (let i = 0; i < 150; i++) {
+        snowParticles.push({
+          x: 70 + rand() * 1680,
+          y: Y_SURFACE + 14 + rand() * (Y_FLOOR - Y_SURFACE - 20),
+          r: 0.9 + rand() * 2.1,
+          vy: 8 + rand() * 22,
+          phase: rand() * Math.PI * 2,
+          alpha: 0.14 + rand() * 0.42,
+        });
+      }
+
+      // Pre-computed sediment plume wisps on seafloor touchdown
+      const plumes = [];
+      for (let i = 0; i < 28; i++) {
+        const side = i % 2 === 0 ? -1 : 1;
+        plumes.push({
+          side,
+          offset: 60 + rand() * 230,
+          speed: 35 + rand() * 75,
+          radius: 14 + rand() * 34,
+          lift: 8 + rand() * 32,
+          alpha: 0.18 + rand() * 0.25,
+        });
+      }
+
+      // Pre-computed left & right Mariana Trench rock wall profiles (steep geological crust)
+      const leftWall = [
+        [0, 190],
+        [150, 205],
+        [240, 258],
+        [305, 315],
+        [345, 382],
+        [398, 438],
+        [432, 515],
+        [478, 592],
+        [516, 682],
+        [558, 765],
+        [604, 832],
+        [648, Y_FLOOR],
+        [648, 1080],
+        [0, 1080],
+      ];
+
+      const rightWall = [
+        [1920, 235],
+        [1760, 265],
+        [1640, 318],
+        [1525, 378],
+        [1425, 448],
+        [1342, 522],
+        [1272, 608],
+        [1202, 695],
+        [1146, 780],
+        [1088, 842],
+        [1042, Y_FLOOR],
+        [1042, 1080],
+        [1920, 1080],
+      ];
+
+      function drawSkyAndWater(t) {
+        // Upper dark atmosphere sky above ocean surface (y=0..155)
+        const sky = ctx.createLinearGradient(0, 0, 0, Y_SURFACE);
+        sky.addColorStop(0, "#020612");
+        sky.addColorStop(1, "#061830");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, 1920, Y_SURFACE);
+
+        // Deep stratified abyssal water column
+        const ocean = ctx.createLinearGradient(0, Y_SURFACE, 0, 1080);
+        ocean.addColorStop(0.0, "#0d4a6e");
+        ocean.addColorStop(0.11, "#083052");
+        ocean.addColorStop(0.28, "#051d3a");
+        ocean.addColorStop(0.55, "#031024");
+        ocean.addColorStop(0.84, "#020814");
+        ocean.addColorStop(1.0, "#01040c");
+        ctx.fillStyle = ocean;
+        ctx.fillRect(0, Y_SURFACE, 1920, 1080 - Y_SURFACE);
+
+        // Subtle sunlit volumetric caustic light shafts penetrating top 240px of water
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, Y_SURFACE, 1920, 340);
+        ctx.clip();
+        for (let i = 0; i < 8; i++) {
+          const sx = 240 + i * 195 + Math.sin(t * 0.45 + i * 1.3) * 28;
+          const sw = 48 + (i % 3) * 26;
+          const shaftGrad = ctx.createLinearGradient(sx, Y_SURFACE, sx - 65, Y_SURFACE + 285);
+          shaftGrad.addColorStop(0, "rgba(56, 189, 248, 0.16)");
+          shaftGrad.addColorStop(0.5, "rgba(34, 211, 238, 0.06)");
+          shaftGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+          ctx.fillStyle = shaftGrad;
+          ctx.beginPath();
+          ctx.moveTo(sx, Y_SURFACE);
+          ctx.lineTo(sx + sw, Y_SURFACE);
+          ctx.lineTo(sx + sw - 90, Y_SURFACE + 290);
+          ctx.lineTo(sx - 110, Y_SURFACE + 290);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawDepthGrid(t) {
+        ctx.save();
+        const marks = [
+          { m: 2000, lbl: "-2.000 m" },
+          { m: 4000, lbl: "-4.000 m" },
+          { m: 6000, lbl: "-6.000 m" },
+          { m: 8000, lbl: "-8.000 m" },
+          { m: 10000, lbl: "-10.000 m" },
+        ];
+        ctx.font = "600 13px 'Roboto Mono', monospace";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+
+        for (const mk of marks) {
+          const y = depthY(mk.m);
+          ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+          ctx.lineWidth = 1;
+          ctx.setLineDash([5, 8]);
+          ctx.beginPath();
+          ctx.moveTo(192, y);
+          ctx.lineTo(1712, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Left depth ruler tick + label inside safe zone x >= 86
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.42)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(174, y);
+          ctx.lineTo(186, y);
+          ctx.stroke();
+
+          ctx.fillStyle = "rgba(148, 163, 184, 0.78)";
+          ctx.fillText(mk.lbl, 86, y);
+        }
+
+        // Surface 0 m label
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "700 13px 'Roboto Mono', monospace";
+        ctx.fillText("0 m · MẶT BIỂN", 86, Y_SURFACE - 14);
+        ctx.restore();
+      }
+
+      function drawGeologicalWalls(t) {
+        function paintWall(poly, isLeft) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(poly[0][0], poly[0][1]);
+          for (let i = 1; i < poly.length; i++) {
+            ctx.lineTo(poly[i][0], poly[i][1]);
+          }
+          ctx.closePath();
+
+          const grad = ctx.createLinearGradient(0, 200, 0, 960);
+          grad.addColorStop(0, "#12243b");
+          grad.addColorStop(0.35, "#0c182b");
+          grad.addColorStop(0.75, "#07101f");
+          grad.addColorStop(1, "#030711");
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          // Clip rock interior to paint realistic striated basaltic & sedimentary crust layers
+          ctx.clip();
+
+          // Diagonal geological strata bands
+          const slope = isLeft ? 0.42 : -0.36;
+          for (let b = 0; b < 14; b++) {
+            const by = 210 + b * 64;
+            ctx.fillStyle = b % 2 === 0 ? "rgba(30, 58, 95, 0.24)" : "rgba(7, 15, 29, 0.36)";
+            ctx.beginPath();
+            ctx.moveTo(0, by);
+            ctx.lineTo(1920, by + 1920 * slope);
+            ctx.lineTo(1920, by + 26 + 1920 * slope);
+            ctx.lineTo(0, by + 26);
+            ctx.closePath();
+            ctx.fill();
+          }
+
+          // Subtle fault fracture veins inside crust
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.08)";
+          ctx.lineWidth = 1.4;
+          for (let f = 0; f < 9; f++) {
+            const fx = isLeft ? 80 + f * 62 : 1120 + f * 92;
+            ctx.beginPath();
+            ctx.moveTo(fx, 180);
+            ctx.lineTo(fx + (isLeft ? 95 : -110), 920);
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          // Luminous bathymetry rim highlight along inner canyon escarpment
+          ctx.save();
+          const rimGrad = ctx.createLinearGradient(0, 200, 0, Y_FLOOR);
+          rimGrad.addColorStop(0, "rgba(56, 189, 248, 0.65)");
+          rimGrad.addColorStop(0.5, "rgba(56, 189, 248, 0.28)");
+          rimGrad.addColorStop(1, "rgba(251, 191, 36, 0.32)");
+          ctx.strokeStyle = rimGrad;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.moveTo(poly[0][0], poly[0][1]);
+          const rimEnd = poly.length - 3;
+          for (let i = 1; i <= rimEnd; i++) {
+            ctx.lineTo(poly[i][0], poly[i][1]);
+          }
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        paintWall(leftWall, true);
+        paintWall(rightWall, false);
+
+        // Trench bedrock floor slab below Y_FLOOR
+        const floorGrad = ctx.createLinearGradient(0, Y_FLOOR, 0, 1080);
+        floorGrad.addColorStop(0, "#0a1526");
+        floorGrad.addColorStop(0.25, "#050c18");
+        floorGrad.addColorStop(1, "#02050c");
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, Y_FLOOR, 1920, 1080 - Y_FLOOR);
+
+        // Glowing Challenger Deep floor datum line
+        const lineGrad = ctx.createLinearGradient(440, 0, 1280, 0);
+        lineGrad.addColorStop(0, "rgba(251, 191, 36, 0)");
+        lineGrad.addColorStop(0.2, "rgba(251, 191, 36, 0.72)");
+        lineGrad.addColorStop(0.8, "rgba(251, 191, 36, 0.72)");
+        lineGrad.addColorStop(1, "rgba(251, 191, 36, 0)");
+        ctx.strokeStyle = lineGrad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(440, Y_FLOOR);
+        ctx.lineTo(1280, Y_FLOOR);
+        ctx.stroke();
+
+        // Challenger Deep floor caption (y=882, well above y=915!)
+        ctx.font = "700 15px 'Roboto Mono', monospace";
+        ctx.fillStyle = "#fbbf24";
+        ctx.textAlign = "center";
+        ctx.fillText("-10.984 m  ·  ĐÁY VỰC CHALLENGER (CHALLENGER DEEP)", CX, Y_FLOOR + 26);
+
+        // Plate labels etched subtly onto canyon rock walls
+        ctx.font = "700 12px 'Roboto Mono', monospace";
+        ctx.fillStyle = "rgba(148, 163, 184, 0.56)";
+        ctx.textAlign = "left";
+        ctx.fillText("VỎ ĐẠI DƯƠNG · MẢNG PHILIPPINES", 86, 882);
+        ctx.textAlign = "right";
+        ctx.fillText("VÁCH RÃNH MARIANA · MẢNG THÁI BÌNH DƯƠNG", 1712, 882);
+      }
+
+      function drawEverest(t, offsetY) {
+        // Faceted National Geographic relief silhouette of Mount Everest
+        // Seated base: y = Y_FLOOR + offsetY, Peak: y = Y_EVEREST_PEAK + offsetY
+        const baseY = Y_FLOOR + offsetY;
+        const peakY = Y_EVEREST_PEAK + offsetY;
+        const H = baseY - peakY; // 563.9 px
+
+        // Helper mapping normalized coordinates nx (-1..1), ny (0=base, 1=peak) to screen pixels
+        const W = 285; // half-width at base -> total base width 570px (fits cleanly inside trench walls!)
+        function pt(nx, ny) {
+          return [CX + nx * W, baseY - ny * H];
+        }
+
+        ctx.save();
+        // Clip cleanly at ocean floor so descent never pokes under floor line
+        ctx.beginPath();
+        ctx.rect(0, Y_SURFACE - 60, 1920, Y_FLOOR - (Y_SURFACE - 60) + 1);
+        ctx.clip();
+
+        // Outer subtle cyan rim glow around the mountain
+        ctx.save();
+        ctx.shadowColor = "rgba(56, 189, 248, 0.34)";
+        ctx.shadowBlur = 24;
+        const outline = [
+          pt(-1.0, 0),
+          pt(-0.82, 0.25),
+          pt(-0.68, 0.44),
+          pt(-0.49, 0.56),
+          pt(-0.34, 0.73),
+          pt(-0.18, 0.85),
+          pt(0.0, 1.0),
+          pt(0.14, 0.86),
+          pt(0.28, 0.78),
+          pt(0.42, 0.61),
+          pt(0.58, 0.48),
+          pt(0.76, 0.31),
+          pt(0.95, 0.12),
+          pt(1.0, 0),
+        ];
+        ctx.beginPath();
+        ctx.moveTo(outline[0][0], outline[0][1]);
+        for (let i = 1; i < outline.length; i++) ctx.lineTo(outline[i][0], outline[i][1]);
+        ctx.closePath();
+        ctx.fillStyle = "#0e1d33";
+        ctx.fill();
+        ctx.restore();
+
+        // Helper to draw shaded rock/snow polygon facet
+        function facet(pts, fillStyle) {
+          ctx.fillStyle = fillStyle;
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // 1. Lit Western Rock Flanks (top-left underwater lighting)
+        const westLit = ctx.createLinearGradient(CX - W, peakY, CX, baseY);
+        westLit.addColorStop(0, "#64748b");
+        westLit.addColorStop(0.45, "#334155");
+        westLit.addColorStop(1, "#132036");
+        facet([
+          pt(-1.0, 0),
+          pt(-0.82, 0.25),
+          pt(-0.68, 0.44),
+          pt(-0.49, 0.56),
+          pt(-0.34, 0.73),
+          pt(-0.18, 0.85),
+          pt(0.0, 1.0),
+          pt(-0.04, 0.62),
+          pt(-0.22, 0.36),
+          pt(-0.12, 0),
+        ], westLit);
+
+        // Secondary lit West Shoulder sub-ridge
+        facet([
+          pt(-0.68, 0.44),
+          pt(-0.49, 0.56),
+          pt(-0.34, 0.73),
+          pt(-0.26, 0.50),
+          pt(-0.46, 0.28),
+          pt(-0.82, 0.25),
+        ], "rgba(100, 116, 139, 0.42)");
+
+        // 2. Shadowed Eastern Rock Flanks (deep dramatic contrast)
+        const eastShadow = ctx.createLinearGradient(CX, peakY, CX + W, baseY);
+        eastShadow.addColorStop(0, "#1e293b");
+        eastShadow.addColorStop(0.5, "#0f172a");
+        eastShadow.addColorStop(1, "#060b16");
+        facet([
+          pt(0.0, 1.0),
+          pt(0.14, 0.86),
+          pt(0.28, 0.78),
+          pt(0.42, 0.61),
+          pt(0.58, 0.48),
+          pt(0.76, 0.31),
+          pt(0.95, 0.12),
+          pt(1.0, 0),
+          pt(-0.12, 0),
+          pt(-0.22, 0.36),
+          pt(-0.04, 0.62),
+        ], eastShadow);
+
+        // Central spine counter-facet catching faint cyan water scatter
+        facet([
+          pt(0.0, 1.0),
+          pt(0.14, 0.86),
+          pt(0.08, 0.52),
+          pt(0.26, 0.26),
+          pt(0.15, 0),
+          pt(-0.12, 0),
+          pt(-0.04, 0.62),
+        ], "rgba(30, 58, 95, 0.45)");
+
+        // 3. Glacial Snow & Ice Cap Facets (Lit West Side — Luminous Ice Ivory/Cyan)
+        const snowLit = ctx.createLinearGradient(CX - 90, peakY, CX - 10, peakY + H * 0.42);
+        snowLit.addColorStop(0, "#f8fafc");
+        snowLit.addColorStop(0.5, "#bae6fd");
+        snowLit.addColorStop(1, "rgba(125, 211, 252, 0.65)");
+        facet([
+          pt(0.0, 1.0),
+          pt(-0.18, 0.85),
+          pt(-0.34, 0.73),
+          pt(-0.24, 0.67),
+          pt(-0.13, 0.74),
+          pt(-0.04, 0.63),
+        ], snowLit);
+
+        // Snow tongue descending left shoulder
+        facet([
+          pt(-0.49, 0.56),
+          pt(-0.34, 0.73),
+          pt(-0.29, 0.59),
+          pt(-0.43, 0.49),
+          pt(-0.56, 0.46),
+        ], "rgba(186, 230, 253, 0.55)");
+
+        // Glacial Snow Cap (Shadowed East Side — Cold Sapphire Ice)
+        const snowShad = ctx.createLinearGradient(CX, peakY, CX + 110, peakY + H * 0.42);
+        snowShad.addColorStop(0, "#7dd3fc");
+        snowShad.addColorStop(0.55, "#38bdf8");
+        snowShad.addColorStop(1, "rgba(30, 64, 115, 0.55)");
+        facet([
+          pt(0.0, 1.0),
+          pt(0.14, 0.86),
+          pt(0.28, 0.78),
+          pt(0.21, 0.68),
+          pt(0.11, 0.75),
+          pt(0.05, 0.65),
+          pt(-0.04, 0.63),
+        ], snowShad);
+
+        // Secondary snow cornice on right ridge
+        facet([
+          pt(0.28, 0.78),
+          pt(0.42, 0.61),
+          pt(0.32, 0.56),
+          pt(0.22, 0.66),
+        ], "rgba(56, 189, 248, 0.42)");
+
+        // 4. Crisp topographic elevation contour lines etched subtly on lower mountain
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(outline[0][0], outline[0][1]);
+        for (let i = 1; i < outline.length; i++) ctx.lineTo(outline[i][0], outline[i][1]);
+        ctx.closePath();
+        ctx.clip();
+        ctx.strokeStyle = "rgba(186, 230, 253, 0.14)";
+        ctx.lineWidth = 1;
+        for (let c = 1; c <= 5; c++) {
+          const cyLine = baseY - (c / 6) * H;
+          ctx.beginPath();
+          ctx.moveTo(CX - W, cyLine);
+          ctx.quadraticCurveTo(CX, cyLine - 14, CX + W, cyLine + 6);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // 5. Razor-sharp silhouette rim highlight
+        const edgeGrad = ctx.createLinearGradient(0, peakY, 0, baseY);
+        edgeGrad.addColorStop(0, "rgba(224, 242, 254, 0.95)");
+        edgeGrad.addColorStop(0.38, "rgba(56, 189, 248, 0.65)");
+        edgeGrad.addColorStop(1, "rgba(56, 189, 248, 0.18)");
+        ctx.strokeStyle = edgeGrad;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(outline[0][0], outline[0][1]);
+        for (let i = 1; i < outline.length - 1; i++) ctx.lineTo(outline[i][0], outline[i][1]);
+        ctx.stroke();
+
+        // Subtle summit beacon glint
+        const pPt = pt(0.0, 1.0);
+        const glint = ctx.createRadialGradient(pPt[0], pPt[1], 1, pPt[0], pPt[1], 26);
+        glint.addColorStop(0, "rgba(248, 250, 252, 0.95)");
+        glint.addColorStop(0.35, "rgba(56, 189, 248, 0.5)");
+        glint.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = glint;
+        ctx.beginPath();
+        ctx.arc(pPt[0], pPt[1], 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Internal Everest label softly placed at lower center of silhouette
+        ctx.font = "700 22px 'Oswald', sans-serif";
+        ctx.fillStyle = "rgba(226, 232, 240, 0.78)";
+        ctx.textAlign = "center";
+        ctx.fillText("MOUNT EVEREST", CX, baseY - 64);
+        ctx.font = "600 13px 'Roboto Mono', monospace";
+        ctx.fillStyle = "rgba(125, 211, 252, 0.8)";
+        ctx.fillText("CHOMOLUNGMA · 8.849 m", CX, baseY - 40);
+
+        ctx.restore();
+      }
+
+      function drawTouchdownPlume(t) {
+        const p = smoothstep(2.45, 2.95, t);
+        if (p <= 0.001) return;
+        const fade = 1 - smoothstep(3.1, 6.2, t) * 0.65;
+        const dt = Math.max(0, t - 2.45);
+
+        ctx.save();
+        for (let i = 0; i < plumes.length; i++) {
+          const pl = plumes[i];
+          const px = CX + pl.side * (pl.offset + dt * pl.speed * 0.45);
+          const py = Y_FLOOR - pl.lift * Math.min(1, dt * 0.95);
+          const rad = pl.radius * (0.6 + Math.min(1.2, dt * 0.55));
+          const g = ctx.createRadialGradient(px, py, 2, px, py, rad);
+          g.addColorStop(0, `rgba(148, 163, 184, ${(pl.alpha * p * fade).toFixed(3)})`);
+          g.addColorStop(1, "rgba(148, 163, 184, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(px, py, rad, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawSubmergedGapZone(t, curPeakY) {
+        // Highlight band between ocean surface (Y_SURFACE=155) and Everest's submerged peak (Y_EVEREST_PEAK=291.1)
+        const reveal = smoothstep(2.6, 4.1, t);
+        const pulse = 0.78 + 0.22 * Math.sin(t * 4.5);
+
+        ctx.save();
+        // Shaded translucent gold-cyan water column zone
+        const zoneH = Math.max(20, curPeakY - Y_SURFACE);
+        const zoneGrad = ctx.createLinearGradient(0, Y_SURFACE, 0, curPeakY);
+        zoneGrad.addColorStop(0, `rgba(56, 189, 248, ${(0.18 * reveal).toFixed(3)})`);
+        zoneGrad.addColorStop(0.55, `rgba(251, 191, 36, ${(0.14 * reveal * pulse).toFixed(3)})`);
+        zoneGrad.addColorStop(1, `rgba(251, 191, 36, ${(0.24 * reveal * pulse).toFixed(3)})`);
+        ctx.fillStyle = zoneGrad;
+        ctx.fillRect(230, Y_SURFACE, 1480, zoneH);
+
+        // Diagonal architectural hatching across the +2.135 m gap
+        if (reveal > 0.05) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(230, Y_SURFACE, 1480, zoneH);
+          ctx.clip();
+          ctx.strokeStyle = `rgba(251, 191, 36, ${(0.12 * reveal).toFixed(3)})`;
+          ctx.lineWidth = 1.2;
+          const shift = (t * 22) % 28;
+          for (let hx = 180 + shift; hx < 1760; hx += 28) {
+            ctx.beginPath();
+            ctx.moveTo(hx, Y_SURFACE);
+            ctx.lineTo(hx - zoneH, curPeakY);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Crisp horizontal dashed gold datum line right across Everest's peak (-2.135 m)
+        ctx.strokeStyle = `rgba(251, 191, 36, ${(0.3 + 0.65 * reveal).toFixed(3)})`;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.moveTo(192, curPeakY);
+        ctx.lineTo(1248, curPeakY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Left peak depth tag "-2.135 m"
+        if (reveal > 0.1) {
+          ctx.fillStyle = `rgba(251, 191, 36, ${reveal.toFixed(3)})`;
+          ctx.font = "700 14px 'Roboto Mono', monospace";
+          ctx.textAlign = "left";
+          ctx.fillText("-2.135 m", 86, curPeakY + 4);
+        }
+
+        // Vertical glowing double-arrow caliper directly above Everest's peak (CX, Y_SURFACE -> curPeakY)
+        if (reveal > 0.05) {
+          const ax = CX;
+          const y1 = Y_SURFACE + 6;
+          const y2 = curPeakY - 8;
+          ctx.save();
+          ctx.shadowColor = "rgba(251, 191, 36, 0.7)";
+          ctx.shadowBlur = 14;
+          ctx.strokeStyle = `rgba(251, 191, 36, ${reveal.toFixed(3)})`;
+          ctx.fillStyle = `rgba(251, 191, 36, ${reveal.toFixed(3)})`;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(ax, y1 + 8);
+          ctx.lineTo(ax, y2 - 8);
+          ctx.stroke();
+
+          // Top arrowhead
+          ctx.beginPath();
+          ctx.moveTo(ax, y1);
+          ctx.lineTo(ax - 7, y1 + 12);
+          ctx.lineTo(ax + 7, y1 + 12);
+          ctx.closePath();
+          ctx.fill();
+
+          // Bottom arrowhead
+          ctx.beginPath();
+          ctx.moveTo(ax, y2);
+          ctx.lineTo(ax - 7, y2 - 12);
+          ctx.lineTo(ax + 7, y2 - 12);
+          ctx.closePath();
+          ctx.fill();
+
+          // Pill badge centered on the gap caliper
+          const midY = (y1 + y2) * 0.5;
+          ctx.fillStyle = "rgba(4, 15, 32, 0.92)";
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(ax + 16, midY - 19, 142, 38, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.shadowBlur = 0;
+          ctx.font = "700 20px 'Oswald', sans-serif";
+          ctx.fillStyle = "#fbbf24";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("+2.135 m", ax + 87, midY + 1);
+          ctx.restore();
+        }
+
+        // Right-side Dimension Bracket for Everest height (y = curPeakY .. Y_FLOOR at x = 1236)
+        const brReveal = smoothstep(1.8, 3.2, t);
+        if (brReveal > 0.02) {
+          const bx = 1244;
+          const midY = (curPeakY + Y_FLOOR) * 0.5;
+          const halfSpan = (Y_FLOOR - curPeakY) * 0.5 * brReveal;
+          const topB = midY - halfSpan;
+          const botB = midY + halfSpan;
+
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(0.88 * brReveal).toFixed(3)})`;
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          // Vertical spine
+          ctx.moveTo(bx, topB);
+          ctx.lineTo(bx, botB);
+          // Top tick
+          ctx.moveTo(bx - 16, topB);
+          ctx.lineTo(bx + 12, topB);
+          // Bottom tick
+          ctx.moveTo(bx - 16, botB);
+          ctx.lineTo(bx + 12, botB);
+          // Connector to Everest card
+          ctx.moveTo(bx, midY);
+          ctx.lineTo(bx + 36, midY);
+          ctx.stroke();
+
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.arc(bx, midY, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      function drawOceanSurface(t) {
+        ctx.save();
+        // Multi-harmonic animated ocean surface ribbon
+        ctx.beginPath();
+        ctx.moveTo(0, Y_SURFACE);
+        for (let x = 0; x <= 1920; x += 12) {
+          const wave =
+            Math.sin(x * 0.011 + t * 2.4) * 3.5 +
+            Math.cos(x * 0.026 - t * 1.6) * 1.8;
+          ctx.lineTo(x, Y_SURFACE + wave);
+        }
+        ctx.strokeStyle = "#7dd3fc";
+        ctx.lineWidth = 3;
+        ctx.shadowColor = "rgba(56, 189, 248, 0.85)";
+        ctx.shadowBlur = 14;
+        ctx.stroke();
+
+        // Thin bright specular foam highlight
+        ctx.strokeStyle = "rgba(240, 249, 255, 0.85)";
+        ctx.lineWidth = 1.2;
+        ctx.shadowBlur = 0;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawBathyscaphe(t, curPeakY) {
+        // Tiny deep-sea research submersible gliding near Everest's submerged peak for dramatic scale
+        const sx = lerp(495, 725, smoothstep(0, DUR, t));
+        const sy = lerp(228, curPeakY - 22, smoothstep(0, DUR, t)) + Math.sin(t * 2.1) * 5;
+
+        ctx.save();
+        // Volumetric cyan searchlight cone sweeping across Everest's snow summit
+        const beamAngle = Math.atan2(curPeakY + 12 - sy, CX - sx);
+        ctx.translate(sx, sy);
+        ctx.rotate(beamAngle);
+
+        const coneGrad = ctx.createLinearGradient(14, 0, 225, 0);
+        coneGrad.addColorStop(0, "rgba(125, 211, 252, 0.45)");
+        coneGrad.addColorStop(0.55, "rgba(56, 189, 248, 0.14)");
+        coneGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = coneGrad;
+        ctx.beginPath();
+        ctx.moveTo(14, -2);
+        ctx.lineTo(225, -44);
+        ctx.lineTo(225, 44);
+        ctx.lineTo(14, 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Tiny detailed submersible silhouette (human scale!)
+        ctx.save();
+        ctx.translate(sx, sy);
+        // Hull body
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.roundRect(-16, -6, 28, 12, 6);
+        ctx.fill();
+        // Yellow ballast stripe
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillRect(-10, -2, 16, 4);
+        // Conning fin
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillRect(-4, -11, 8, 5);
+        // Glowing nose headlamp
+        ctx.fillStyle = "#f0f9ff";
+        ctx.shadowColor = "#38bdf8";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(13, 0, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawMarineSnow(t) {
+        ctx.save();
+        for (let i = 0; i < snowParticles.length; i++) {
+          const p = snowParticles[i];
+          const py = Y_SURFACE + 10 + ((p.y - Y_SURFACE + t * p.vy) % (Y_FLOOR - Y_SURFACE - 15));
+          const px = p.x + Math.sin(t * 0.9 + p.phase) * 14;
+          ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function draw(t) {
+        // Everest glides downward smoothly from -120px offset at t=0 -> 0px locked onto Challenger floor at t=2.65s
+        const descentU = easeOutCubic(t / 2.65);
+        const everestOffsetY = lerp(-124, 0, descentU);
+        const curPeakY = Y_EVEREST_PEAK + everestOffsetY;
+
+        // Smooth HTML editorial card reveals synced with narration
+        const evReveal = smoothstep(1.9, 3.2, t);
+        evCard.style.opacity = (0.18 + 0.82 * evReveal).toFixed(3);
+        evCard.style.transform = `translate3d(${lerp(28, 0, evReveal).toFixed(2)}px, 0, 0)`;
+
+        const subReveal = smoothstep(2.7, 3.6, t);
+        subCard.style.opacity = subReveal.toFixed(3);
+        subCard.style.transform = `translate3d(${lerp(24, 0, subReveal).toFixed(2)}px, 0, 0)`;
+
+        ctx.clearRect(0, 0, 1920, 1080);
+        drawSkyAndWater(t);
+        drawDepthGrid(t);
+        drawEverest(t, everestOffsetY);
+        drawGeologicalWalls(t);
+        drawTouchdownPlume(t);
+        drawSubmergedGapZone(t, curPeakY);
+        drawBathyscaphe(t, curPeakY);
+        drawMarineSnow(t);
+        drawOceanSurface(t);
+      }
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(state.t) }, 0);
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-05"] = tl;
+    })();
+  </script>
+</template>

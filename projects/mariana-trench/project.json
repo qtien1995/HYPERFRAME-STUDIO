@@ -1,0 +1,17 @@
+{
+  "id": "mariana-trench",
+  "title": "Rãnh Mariana — Điểm Sâu Nhất Hành Tinh",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "profile": "broadcast",
+  "voice": "Hải Đăng",
+  "ttsSpeed": 1,
+  "fonts": [
+    "be-vietnam-pro",
+    "playfair-display",
+    "oswald",
+    "roboto-mono"
+  ]
+}

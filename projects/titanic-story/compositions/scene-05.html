@@ -1,0 +1,730 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s05-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #s05-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+      background: #08131E;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #F5EDE0;
+    }
+    #s05-bg-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #08131E;
+    }
+    #s05-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 42%;
+      opacity: 0.86;
+      mix-blend-mode: luminosity;
+      display: block;
+    }
+    #s05-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 16, 28, 0.56) 0%,
+        rgba(10, 25, 41, 0.24) 45%,
+        rgba(5, 12, 20, 0.80) 100%
+      );
+      pointer-events: none;
+    }
+    #s05-moon-wash {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 68% 28%, rgba(137, 185, 209, 0.18) 0%, rgba(8, 19, 30, 0) 60%),
+        radial-gradient(ellipse at 20% 18%, rgba(4, 10, 18, 0.56) 0%, rgba(4, 10, 18, 0) 58%),
+        radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 54%, rgba(3, 8, 14, 0.62) 100%);
+      pointer-events: none;
+    }
+    #s05-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    #s05-header {
+      position: absolute;
+      left: 110px;
+      top: 100px;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 4;
+    }
+    #s05-time {
+      margin: 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: 0.06em;
+      color: #89B9D1;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.72);
+    }
+    #s05-rule {
+      width: 240px;
+      height: 3px;
+      background: linear-gradient(90deg, #D8A348 0%, #89B9D1 100%);
+      transform-origin: 0% 50%;
+    }
+    #s05-sub {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      color: #F5EDE0;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+    }
+    #s05-cutaway {
+      position: absolute;
+      left: 1020px;
+      top: 120px;
+      width: 760px;
+      height: 240px;
+      box-sizing: border-box;
+      padding: 18px 24px 16px 24px;
+      background: rgba(9, 20, 34, 0.86);
+      border: 1px solid rgba(137, 185, 209, 0.34);
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 4;
+    }
+    #s05-cutaway-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    #s05-cutaway-label {
+      margin: 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #F5EDE0;
+      white-space: nowrap;
+    }
+    #s05-cutaway-alert {
+      color: #F08070;
+    }
+    #s05-cutaway-dir {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #89B9D1;
+      white-space: nowrap;
+    }
+    #s05-cutaway-svg {
+      width: 712px;
+      height: 156px;
+      display: block;
+    }
+    .s05-water-fill {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+    }
+    .s05-bay-glow {
+      opacity: 0;
+    }
+    #s05-credit {
+      position: absolute;
+      left: 110px;
+      top: 830px;
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(245, 237, 224, 0.58);
+      z-index: 4;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-05" data-width="1920" data-height="1080">
+    <div id="s05-stage" class="clip" data-start="0" data-duration="5.818">
+      <div id="s05-box">
+        <div id="s05-bg-wrap" data-layout-ignore>
+          <img
+            id="s05-bg-img"
+            src="assets/media/archival/titanic-iceberg-clean.jpg"
+            alt="Tảng băng Bắc Đại Tây Dương năm 1912"
+            data-layout-ignore
+          />
+          <div id="s05-scrim" data-layout-ignore></div>
+          <div id="s05-moon-wash" data-layout-ignore></div>
+        </div>
+
+        <canvas id="s05-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+        <div id="s05-header">
+          <p id="s05-time">23:40</p>
+          <div id="s05-rule"></div>
+          <h2 id="s05-sub">14 · 04 · 1912 · VẾT XÉ ÂM THẦM</h2>
+        </div>
+
+        <div id="s05-cutaway">
+          <div id="s05-cutaway-head">
+            <p id="s05-cutaway-label"><span id="s05-cutaway-alert">6 / 16</span> KHOANG TRƯỚC BỊ XÉ</p>
+            <p id="s05-cutaway-dir">MŨI TÀU →</p>
+          </div>
+          <svg id="s05-cutaway-svg" viewBox="0 0 712 156" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <clipPath id="s05-hull-clip">
+                <path d="M 38 78 L 622 76 L 686 68 L 672 118 L 620 132 L 42 132 L 24 114 Z" />
+              </clipPath>
+            </defs>
+
+            <!-- Blueprint grid ticks -->
+            <line x1="20" y1="132" x2="696" y2="132" stroke="rgba(137,185,209,0.28)" stroke-width="1" />
+            <line x1="20" y1="106" x2="696" y2="106" stroke="rgba(137,185,209,0.18)" stroke-dasharray="6 6" stroke-width="1" />
+
+            <!-- Masts & 4 Funnels silhouette -->
+            <line x1="168" y1="64" x2="160" y2="16" stroke="#6E92A8" stroke-width="2" />
+            <line x1="566" y1="64" x2="574" y2="12" stroke="#6E92A8" stroke-width="2" />
+            <path d="M 226 64 L 232 24 L 252 24 L 246 64 Z" fill="rgba(137,185,209,0.22)" stroke="#7EA4BC" stroke-width="1.4" />
+            <path d="M 304 64 L 310 22 L 330 22 L 324 64 Z" fill="rgba(137,185,209,0.22)" stroke="#7EA4BC" stroke-width="1.4" />
+            <path d="M 382 64 L 388 20 L 408 20 L 402 64 Z" fill="rgba(137,185,209,0.22)" stroke="#7EA4BC" stroke-width="1.4" />
+            <path d="M 460 64 L 466 20 L 486 20 L 480 64 Z" fill="rgba(137,185,209,0.22)" stroke="#7EA4BC" stroke-width="1.4" />
+
+            <!-- Superstructure promenade -->
+            <path d="M 186 76 L 194 64 L 538 64 L 548 76 Z" fill="rgba(137,185,209,0.14)" stroke="#89B9D1" stroke-width="1.4" />
+
+            <!-- Hull base interior -->
+            <path d="M 38 78 L 622 76 L 686 68 L 672 118 L 620 132 L 42 132 L 24 114 Z" fill="rgba(14, 32, 52, 0.85)" />
+
+            <!-- Flooded compartments 6 -> 1 (bow at right: x = 442..686) -->
+            <g clip-path="url(#s05-hull-clip)">
+              <!-- Bay 6 (x: 442..480) -->
+              <rect id="s05-bay-6" class="s05-bay-glow" x="442" y="74" width="38" height="58" fill="rgba(200, 67, 51, 0.34)" />
+              <rect id="s05-water-6" class="s05-water-fill" x="442" y="84" width="38" height="48" fill="rgba(200, 67, 51, 0.62)" />
+
+              <!-- Bay 5 (x: 480..518) -->
+              <rect id="s05-bay-5" class="s05-bay-glow" x="480" y="74" width="38" height="58" fill="rgba(200, 67, 51, 0.36)" />
+              <rect id="s05-water-5" class="s05-water-fill" x="480" y="82" width="38" height="50" fill="rgba(200, 67, 51, 0.66)" />
+
+              <!-- Bay 4 (x: 518..556) -->
+              <rect id="s05-bay-4" class="s05-bay-glow" x="518" y="74" width="38" height="58" fill="rgba(200, 67, 51, 0.38)" />
+              <rect id="s05-water-4" class="s05-water-fill" x="518" y="80" width="38" height="52" fill="rgba(200, 67, 51, 0.70)" />
+
+              <!-- Bay 3 (x: 556..594) -->
+              <rect id="s05-bay-3" class="s05-bay-glow" x="556" y="74" width="38" height="58" fill="rgba(200, 67, 51, 0.42)" />
+              <rect id="s05-water-3" class="s05-water-fill" x="556" y="78" width="38" height="54" fill="rgba(200, 67, 51, 0.74)" />
+
+              <!-- Bay 2 (x: 594..632) -->
+              <rect id="s05-bay-2" class="s05-bay-glow" x="594" y="72" width="38" height="60" fill="rgba(200, 67, 51, 0.45)" />
+              <rect id="s05-water-2" class="s05-water-fill" x="594" y="76" width="38" height="56" fill="rgba(200, 67, 51, 0.78)" />
+
+              <!-- Bay 1 (x: 632..688) -->
+              <rect id="s05-bay-1" class="s05-bay-glow" x="632" y="68" width="56" height="64" fill="rgba(200, 67, 51, 0.48)" />
+              <rect id="s05-water-1" class="s05-water-fill" x="632" y="72" width="56" height="60" fill="rgba(200, 67, 51, 0.84)" />
+
+              <!-- 15 interior watertight bulkhead walls (16 bays total) -->
+              <line x1="76" y1="78" x2="76" y2="132" stroke="rgba(137,185,209,0.45)" stroke-width="1.2" />
+              <line x1="112" y1="78" x2="112" y2="132" stroke="rgba(137,185,209,0.45)" stroke-width="1.2" />
+              <line x1="148" y1="78" x2="148" y2="132" stroke="rgba(137,185,209,0.45)" stroke-width="1.2" />
+              <line x1="184" y1="78" x2="184" y2="132" stroke="rgba(137,185,209,0.45)" stroke-width="1.2" />
+              <line x1="220" y1="78" x2="220" y2="132" stroke="rgba(137,185,209,0.45)" stroke-width="1.2" />
+              <line x1="256" y1="77" x2="256" y2="132" stroke="rgba(137,185,209,0.45)" stroke-width="1.2" />
+              <line x1="292" y1="77" x2="292" y2="132" stroke="rgba(137,185,209,0.45)" stroke-width="1.2" />
+              <line x1="328" y1="77" x2="328" y2="132" stroke="rgba(137,185,209,0.45)" stroke-width="1.2" />
+              <line x1="366" y1="77" x2="366" y2="132" stroke="rgba(137,185,209,0.45)" stroke-width="1.2" />
+              <line x1="404" y1="77" x2="404" y2="132" stroke="rgba(137,185,209,0.45)" stroke-width="1.2" />
+              <line x1="442" y1="77" x2="442" y2="132" stroke="#D8A348" stroke-width="1.8" />
+              <line x1="480" y1="76" x2="480" y2="132" stroke="rgba(245,237,224,0.65)" stroke-width="1.4" />
+              <line x1="518" y1="76" x2="518" y2="132" stroke="#D8A348" stroke-dasharray="3 2" stroke-width="1.6" />
+              <line x1="556" y1="76" x2="556" y2="132" stroke="rgba(245,237,224,0.65)" stroke-width="1.4" />
+              <line x1="594" y1="76" x2="594" y2="132" stroke="rgba(245,237,224,0.65)" stroke-width="1.4" />
+              <line x1="632" y1="74" x2="632" y2="132" stroke="rgba(245,237,224,0.65)" stroke-width="1.4" />
+            </g>
+
+            <!-- Hull outline -->
+            <path
+              d="M 38 78 L 622 76 L 686 68 L 672 118 L 620 132 L 42 132 L 24 114 Z"
+              fill="none"
+              stroke="#B5D4E5"
+              stroke-width="2"
+            />
+
+            <!-- Iceberg tear gash along bottom forward 6 compartments -->
+            <path
+              id="s05-gash"
+              d="M 672 119 L 622 128 L 444 129"
+              fill="none"
+              stroke="#FF7864"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-dasharray="235"
+              stroke-dashoffset="235"
+            />
+          </svg>
+        </div>
+
+        <p id="s05-credit" data-layout-ignore>Ảnh tư liệu: Tảng băng Bắc Đại Tây Dương (1912)</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const s05Canvas = document.getElementById("s05-canvas");
+    const s05Ctx = s05Canvas.getContext("2d");
+
+    function s05Rand(seed) {
+      let s = (seed * 1664525 + 1013904223) >>> 0;
+      s ^= s >>> 13;
+      s = Math.imul(s, 0x5bd1e995) >>> 0;
+      s ^= s >>> 15;
+      return (s >>> 0) / 4294967296;
+    }
+
+    const s05Stars = Array.from({ length: 95 }, (_, i) => ({
+      x: s05Rand(i * 7 + 1) * 1920,
+      y: s05Rand(i * 7 + 2) * 410,
+      r: 0.7 + s05Rand(i * 7 + 3) * 1.6,
+      phase: s05Rand(i * 7 + 4) * Math.PI * 2,
+      speed: 1.4 + s05Rand(i * 7 + 5) * 2.2,
+      alpha: 0.35 + s05Rand(i * 7 + 6) * 0.55
+    }));
+
+    const s05MistRibbons = Array.from({ length: 14 }, (_, i) => ({
+      x: s05Rand(i * 11 + 101) * 1920,
+      y: 465 + s05Rand(i * 11 + 102) * 115,
+      w: 340 + s05Rand(i * 11 + 103) * 480,
+      h: 22 + s05Rand(i * 11 + 104) * 34,
+      speed: (i % 2 === 0 ? 1 : -1) * (12 + s05Rand(i * 11 + 105) * 16),
+      alpha: 0.05 + s05Rand(i * 11 + 106) * 0.09
+    }));
+
+    const s05Sprays = Array.from({ length: 72 }, (_, i) => ({
+      spawnOffset: s05Rand(i * 13 + 301) * 1.15,
+      vx: -95 - s05Rand(i * 13 + 302) * 160,
+      vy: -135 - s05Rand(i * 13 + 303) * 185,
+      xOff: s05Rand(i * 13 + 304) * 170,
+      size: 2.0 + s05Rand(i * 13 + 305) * 4.2,
+      life: 0.75 + s05Rand(i * 13 + 306) * 0.65,
+      icy: s05Rand(i * 13 + 307) > 0.3
+    }));
+
+    const s05Bubbles = Array.from({ length: 42 }, (_, i) => ({
+      spawnOffset: s05Rand(i * 17 + 501) * 1.6,
+      xOff: s05Rand(i * 17 + 502) * 260,
+      yDepth: 15 + s05Rand(i * 17 + 503) * 62,
+      rise: 32 + s05Rand(i * 17 + 504) * 45,
+      r: 1.5 + s05Rand(i * 17 + 505) * 3.0
+    }));
+
+    const s05Grain = Array.from({ length: 220 }, (_, i) => ({
+      x: s05Rand(i * 19 + 701) * 1920,
+      y: s05Rand(i * 19 + 702) * 1080,
+      r: 0.8 + s05Rand(i * 19 + 703) * 1.1,
+      a: 0.02 + s05Rand(i * 19 + 704) * 0.025,
+      light: s05Rand(i * 19 + 705) > 0.5
+    }));
+
+    function s05Draw(t) {
+      const ctx = s05Ctx;
+      ctx.clearRect(0, 0, 1920, 1080);
+
+      // 1. Twinkling crisp North Atlantic stars
+      for (let i = 0; i < s05Stars.length; i++) {
+        const st = s05Stars[i];
+        const tw = 0.45 + 0.55 * Math.sin(t * st.speed + st.phase);
+        ctx.fillStyle = `rgba(218, 236, 248, ${(st.alpha * tw).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const waterlineY = 585;
+
+      // 2. Jagged Iceberg & Submerged Razor Spur (right-center)
+      const bergShiftX = -t * 7;
+      ctx.save();
+      ctx.translate(bergShiftX, 0);
+
+      // Submerged translucent ice shelf (below waterline)
+      const subGrad = ctx.createLinearGradient(1100, waterlineY, 1520, 825);
+      subGrad.addColorStop(0, "rgba(155, 208, 232, 0.44)");
+      subGrad.addColorStop(0.5, "rgba(96, 160, 192, 0.28)");
+      subGrad.addColorStop(1, "rgba(18, 46, 70, 0.08)");
+      ctx.fillStyle = subGrad;
+      ctx.beginPath();
+      ctx.moveTo(1230, waterlineY);
+      ctx.lineTo(1055, 652);
+      ctx.lineTo(1110, 708);
+      ctx.lineTo(1205, 756);
+      ctx.lineTo(1320, 800);
+      ctx.lineTo(1480, 762);
+      ctx.lineTo(1590, 682);
+      ctx.lineTo(1615, waterlineY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Submerged crystal facet lines
+      ctx.strokeStyle = "rgba(196, 234, 252, 0.48)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(1055, 652);
+      ctx.lineTo(1285, 634);
+      ctx.lineTo(1320, 800);
+      ctx.moveTo(1285, 634);
+      ctx.lineTo(1495, 608);
+      ctx.stroke();
+
+      // Above-water dark silhouetted peak with cold silver rim facets
+      const peakGrad = ctx.createLinearGradient(1240, 410, 1560, waterlineY);
+      peakGrad.addColorStop(0, "#7AA8C4");
+      peakGrad.addColorStop(0.45, "#234964");
+      peakGrad.addColorStop(1, "#0B1B2B");
+      ctx.fillStyle = peakGrad;
+      ctx.beginPath();
+      ctx.moveTo(1225, waterlineY);
+      ctx.lineTo(1268, 518);
+      ctx.lineTo(1312, 460);
+      ctx.lineTo(1355, 476);
+      ctx.lineTo(1425, 412);
+      ctx.lineTo(1495, 466);
+      ctx.lineTo(1555, 450);
+      ctx.lineTo(1622, waterlineY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Moonlight edge highlight on left face of ice peak
+      ctx.strokeStyle = "rgba(220, 242, 255, 0.82)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(1225, waterlineY);
+      ctx.lineTo(1268, 518);
+      ctx.lineTo(1312, 460);
+      ctx.lineTo(1355, 476);
+      ctx.lineTo(1425, 412);
+      ctx.stroke();
+      ctx.restore();
+
+      // 3. Cold Atlantic Surface & Underwater Deep Tint
+      const waterOverlay = ctx.createLinearGradient(0, waterlineY, 0, 880);
+      waterOverlay.addColorStop(0, "rgba(10, 28, 44, 0.56)");
+      waterOverlay.addColorStop(0.35, "rgba(7, 20, 34, 0.72)");
+      waterOverlay.addColorStop(1, "rgba(4, 10, 18, 0.90)");
+      ctx.fillStyle = waterOverlay;
+      ctx.fillRect(0, waterlineY, 1920, 880 - waterlineY);
+
+      // 4. Stylized Starboard Bow Hull Silhouette sweeping past ice spur (impact 2.8s..4.2s)
+      const bowTipX = 390 + t * 238;
+      let shudderY = 0;
+      let shudderX = 0;
+      if (t >= 2.8 && t <= 4.6) {
+        const dt = t - 2.8;
+        const decay = Math.exp(-dt * 2.9);
+        shudderY = Math.sin(dt * 44) * 3.4 * decay;
+        shudderX = Math.cos(dt * 37) * 2.2 * decay;
+      }
+
+      ctx.save();
+      ctx.translate(bowTipX + shudderX, waterlineY + shudderY);
+
+      // Underwater lower hull + keel
+      ctx.fillStyle = "#161B22";
+      ctx.beginPath();
+      ctx.moveTo(-980, 0);
+      ctx.lineTo(0, 0);
+      ctx.lineTo(-42, 74);
+      ctx.lineTo(-980, 82);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle red-oxide lower hull band
+      ctx.fillStyle = "rgba(148, 54, 48, 0.46)";
+      ctx.beginPath();
+      ctx.moveTo(-980, 18);
+      ctx.lineTo(-10, 16);
+      ctx.lineTo(-34, 62);
+      ctx.lineTo(-980, 66);
+      ctx.closePath();
+      ctx.fill();
+
+      // Upper black hull above waterline
+      const hullGrad = ctx.createLinearGradient(-500, -105, 0, 0);
+      hullGrad.addColorStop(0, "#0A1017");
+      hullGrad.addColorStop(1, "#121D29");
+      ctx.fillStyle = hullGrad;
+      ctx.beginPath();
+      ctx.moveTo(-980, -96);
+      ctx.lineTo(-260, -96);
+      ctx.lineTo(-210, -110);
+      ctx.lineTo(28, -118);
+      ctx.lineTo(0, 0);
+      ctx.lineTo(-980, 0);
+      ctx.closePath();
+      ctx.fill();
+
+      // White superstructure sheer & forecastle deck trim
+      ctx.fillStyle = "#94B0C4";
+      ctx.beginPath();
+      ctx.moveTo(-980, -104);
+      ctx.lineTo(-260, -104);
+      ctx.lineTo(-212, -116);
+      ctx.lineTo(28, -122);
+      ctx.lineTo(25, -115);
+      ctx.lineTo(-210, -109);
+      ctx.lineTo(-260, -95);
+      ctx.lineTo(-980, -95);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bridge deckhouse, bridge wing, 2 forward funnels + forward mast
+      ctx.fillStyle = "#0F1824";
+      ctx.fillRect(-940, -148, 650, 44);
+      ctx.fillStyle = "#8AA5B8";
+      ctx.fillRect(-352, -158, 48, 12); // bridge wing
+      // Funnel 1
+      ctx.fillStyle = "#0F1824";
+      ctx.beginPath();
+      ctx.moveTo(-640, -148);
+      ctx.lineTo(-616, -252);
+      ctx.lineTo(-568, -252);
+      ctx.lineTo(-592, -148);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#080C12";
+      ctx.fillRect(-620, -252, 52, 22);
+      // Funnel 2
+      ctx.fillStyle = "#0F1824";
+      ctx.beginPath();
+      ctx.moveTo(-840, -148);
+      ctx.lineTo(-816, -250);
+      ctx.lineTo(-768, -250);
+      ctx.lineTo(-792, -148);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = "#080C12";
+      ctx.fillRect(-820, -250, 52, 22);
+      // Forward mast & crow's nest
+      ctx.strokeStyle = "#5B7B92";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-360, -112);
+      ctx.lineTo(-342, -280);
+      ctx.moveTo(-210, -115);
+      ctx.lineTo(-342, -268);
+      ctx.moveTo(26, -120);
+      ctx.lineTo(-342, -276);
+      ctx.stroke();
+
+      // Warm golden portholes along bow hull
+      for (let p = 0; p < 22; p++) {
+        const px = -910 + p * 36;
+        const py = -62 - Math.max(0, p - 6) * 0.8;
+        ctx.fillStyle = "rgba(255, 208, 128, 0.72)";
+        ctx.beginPath();
+        ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Bow waterline foam ribbon
+      ctx.strokeStyle = "rgba(205, 235, 248, 0.58)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-110, 6, -380, 3);
+      ctx.stroke();
+
+      // Underwater breach gash glow during/after impact (t >= 2.85s)
+      if (t >= 2.85) {
+        const gashProg = Math.min(1, (t - 2.85) / 1.35);
+        const gashLen = 285 * gashProg;
+        const gashX0 = -45;
+        const gashX1 = gashX0 - gashLen;
+        ctx.strokeStyle = "rgba(229, 107, 85, 0.92)";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(gashX0, 44);
+        ctx.lineTo(gashX1, 52);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(255, 228, 210, 0.85)";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(gashX0, 44);
+        ctx.lineTo(gashX1, 52);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 5. Icy Sea-Spray Burst & Underwater Pressurized Bubbles at Impact (t = 2.8s..4.5s)
+      const contactX = 1140 + bergShiftX;
+      if (t >= 2.8 && t <= 5.4) {
+        for (let i = 0; i < s05Sprays.length; i++) {
+          const sp = s05Sprays[i];
+          const age = t - (2.82 + sp.spawnOffset);
+          if (age >= 0 && age <= sp.life) {
+            const prog = age / sp.life;
+            const px = contactX + sp.xOff + sp.vx * age;
+            const py = waterlineY + sp.vy * age + 185 * age * age;
+            const alpha = (1 - prog) * 0.86;
+            ctx.fillStyle = sp.icy
+              ? `rgba(214, 240, 252, ${alpha.toFixed(3)})`
+              : `rgba(137, 185, 209, ${(alpha * 0.85).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, sp.size * (1 - prog * 0.4), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        for (let i = 0; i < s05Bubbles.length; i++) {
+          const b = s05Bubbles[i];
+          const age = t - (2.9 + b.spawnOffset);
+          if (age >= 0 && age <= 1.35) {
+            const prog = age / 1.35;
+            const px = contactX - 40 + b.xOff - age * 35;
+            const py = waterlineY + b.yDepth - age * b.rise;
+            if (py > waterlineY) {
+              ctx.fillStyle = `rgba(195, 232, 248, ${((1 - prog) * 0.65).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(px, py, b.r, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }
+
+      // 6. Waterline shimmer & cold rolling fog ribbons
+      for (let i = 0; i < s05MistRibbons.length; i++) {
+        const m = s05MistRibbons[i];
+        const mx = ((m.x + t * m.speed) % 2300 + 2300) % 2300 - 380;
+        const mg = ctx.createRadialGradient(mx + m.w * 0.5, m.y, 10, mx + m.w * 0.5, m.y, m.w * 0.55);
+        mg.addColorStop(0, `rgba(155, 198, 222, ${m.alpha.toFixed(3)})`);
+        mg.addColorStop(1, "rgba(155, 198, 222, 0)");
+        ctx.fillStyle = mg;
+        ctx.fillRect(mx, m.y - m.h, m.w, m.h * 2);
+      }
+
+      // Subtle waterline sheen line
+      const lineGrad = ctx.createLinearGradient(0, waterlineY - 2, 1920, waterlineY + 2);
+      lineGrad.addColorStop(0, "rgba(137, 185, 209, 0.05)");
+      lineGrad.addColorStop(0.55, "rgba(165, 212, 235, 0.34)");
+      lineGrad.addColorStop(1, "rgba(137, 185, 209, 0.08)");
+      ctx.fillStyle = lineGrad;
+      ctx.fillRect(0, waterlineY - 1, 1920, 2);
+
+      // 7. Subtle 3% deterministic grain
+      for (let i = 0; i < s05Grain.length; i++) {
+        const g = s05Grain[i];
+        ctx.fillStyle = g.light
+          ? `rgba(235, 245, 255, ${g.a.toFixed(3)})`
+          : `rgba(4, 10, 18, ${g.a.toFixed(3)})`;
+        ctx.fillRect(g.x, g.y, g.r, g.r);
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const s05Dur = 5.818;
+    const s05State = { t: 0 };
+    s05Draw(0);
+
+    tl.to(
+      s05State,
+      {
+        t: s05Dur,
+        duration: s05Dur,
+        ease: "none",
+        onUpdate: () => s05Draw(s05State.t)
+      },
+      0
+    );
+
+    tl.fromTo(
+      "#s05-bg-img",
+      { scale: 1.05, x: 20, y: 0 },
+      { scale: 1.13, x: -25, y: -8, duration: s05Dur, ease: "sine.inOut" },
+      0
+    );
+
+    tl.fromTo(
+      "#s05-time",
+      { opacity: 0.15, y: 12 },
+      { opacity: 1, y: 0, duration: 0.52, ease: "power4.out" },
+      0.04
+    );
+    tl.fromTo(
+      "#s05-rule",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.58, ease: "power3.out" },
+      0.16
+    );
+    tl.fromTo(
+      "#s05-sub",
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" },
+      0.24
+    );
+
+    tl.fromTo(
+      "#s05-cutaway",
+      { opacity: 0, y: -12 },
+      { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" },
+      0.38
+    );
+
+    // Gash hairline sweeps across forward keel during impact
+    tl.fromTo(
+      "#s05-gash",
+      { strokeDashoffset: 235, opacity: 0.2 },
+      { strokeDashoffset: 0, opacity: 1, duration: 2.1, ease: "power2.inOut" },
+      2.85
+    );
+
+    // Sequential 1st..6th compartment flooding from t=2.9s to t=5.2s
+    const s05FloodStarts = [2.90, 3.28, 3.66, 4.04, 4.42, 4.80];
+    for (let idx = 1; idx <= 6; idx++) {
+      const startAt = s05FloodStarts[idx - 1];
+      tl.fromTo(
+        `#s05-bay-${idx}`,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.35, ease: "power2.out" },
+        startAt
+      );
+      tl.fromTo(
+        `#s05-water-${idx}`,
+        { scaleY: 0, opacity: 0.4 },
+        { scaleY: 1, opacity: 1, duration: 0.42, ease: "power2.out" },
+        startAt
+      );
+    }
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-05"] = tl;
+  </script>
+</template>

@@ -1,0 +1,437 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #1d140e;
+      color: #f5ede0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+    #s09-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #s09-bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+    #s09-header {
+      position: absolute;
+      left: 112px;
+      top: 76px;
+      width: 980px;
+      pointer-events: none;
+    }
+    #s09-kicker {
+      margin: 0 0 8px 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #d8a348;
+    }
+    #s09-title {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.12;
+      color: #f5ede0;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Polaroid / Sepia Photograph of riding free by the ocean */
+    #s09-photo-card {
+      position: absolute;
+      left: 130px;
+      top: 235px;
+      width: 560px;
+      padding: 20px 20px 30px 20px;
+      background: #efe3cc;
+      color: #1a1410;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.58);
+      border: 2px solid #c9b594;
+      box-sizing: border-box;
+    }
+    #s09-horse-canvas {
+      width: 516px;
+      height: 360px;
+      display: block;
+      border: 1px solid rgba(26, 20, 16, 0.25);
+    }
+    #s09-photo-cap {
+      margin: 16px 0 0 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      font-style: italic;
+      color: #2b2018;
+      text-align: center;
+    }
+
+    /* Surviving Charcoal Portrait from Scene 01 */
+    #s09-sketch-card {
+      position: absolute;
+      left: 735px;
+      top: 205px;
+      width: 510px;
+      padding: 24px 24px 28px 24px;
+      background: #f2e6cf;
+      color: #1a1410;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.62);
+      border: 2px solid #cbb692;
+      box-sizing: border-box;
+    }
+    #s09-sketch-wrap {
+      width: 458px;
+      height: 416px;
+      overflow: hidden;
+      border: 1px solid rgba(60, 44, 28, 0.25);
+      background: #e6d5b8;
+    }
+    #s09-sketch-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #s09-sketch-cap {
+      margin: 14px 0 0 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #4f3a27;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Brass Pocket Watch stopped at 02:20 */
+    #s09-watch-wrap {
+      position: absolute;
+      left: 1325px;
+      top: 270px;
+      width: 450px;
+      height: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #s09-watch-cap {
+      margin: 16px 0 0 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #d8a348;
+      text-align: center;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-09" data-width="1920" data-height="1080">
+    <div id="s09-stage" class="clip" data-start="0" data-duration="6.327">
+      <canvas id="s09-bg-canvas" width="1920" height="1080"></canvas>
+
+      <div id="s09-header">
+        <p id="s09-kicker">NHIỀU THẬP KỶ SAU · KÝ ỨC CÒN MÃI</p>
+        <h2 id="s09-title">MỘT CUỘC ĐỜI <span style="color:#d8a348">RỰC RỠ VÀ TỰ DO</span></h2>
+      </div>
+
+      <div id="s09-photo-card">
+        <canvas id="s09-horse-canvas" width="516" height="360"></canvas>
+        <p id="s09-photo-cap">Bờ biển Santa Monica — tự do như đã hứa</p>
+      </div>
+
+      <div id="s09-sketch-card">
+        <div id="s09-sketch-wrap">
+          <img id="s09-sketch-img" src="assets/media/plates/charcoal-portrait-crop.jpg" alt="Chân dung ký họa than chì của Clara" />
+        </div>
+        <p id="s09-sketch-cap">KÝ HỌA GỐC · 1912</p>
+      </div>
+
+      <div id="s09-watch-wrap">
+        <svg id="s09-watch-svg" width="320" height="350" viewBox="0 0 320 350" aria-hidden="true">
+          <defs>
+            <radialGradient id="s09-brass" cx="38%" cy="32%" r="70%">
+              <stop offset="0%" stop-color="#f6db96" />
+              <stop offset="48%" stop-color="#c9933c" />
+              <stop offset="100%" stop-color="#6b4618" />
+            </radialGradient>
+            <radialGradient id="s09-dial" cx="46%" cy="42%" r="65%">
+              <stop offset="0%" stop-color="#faf3e4" />
+              <stop offset="75%" stop-color="#e8d8ba" />
+              <stop offset="100%" stop-color="#cbb48d" />
+            </radialGradient>
+          </defs>
+          <!-- Crown & bow ring -->
+          <circle cx="160" cy="36" r="22" fill="none" stroke="url(#s09-brass)" stroke-width="8" />
+          <rect x="145" y="48" width="30" height="22" rx="4" fill="url(#s09-brass)" />
+          <!-- Outer brass case -->
+          <circle cx="160" cy="200" r="134" fill="url(#s09-brass)" stroke="#3e270b" stroke-width="4" />
+          <circle cx="160" cy="200" r="118" fill="none" stroke="#6f4a19" stroke-width="2" />
+          <!-- Ivory dial -->
+          <circle cx="160" cy="200" r="108" fill="url(#s09-dial)" stroke="#7c5624" stroke-width="2.5" />
+          <!-- Hour tick marks -->
+          <g stroke="#2a1d12" stroke-linecap="round">
+            <line x1="160" y1="100" x2="160" y2="112" stroke-width="4" />
+            <line x1="210" y1="113" x2="204" y2="123" stroke-width="2.5" />
+            <line x1="247" y1="150" x2="237" y2="156" stroke-width="2.5" />
+            <line x1="260" y1="200" x2="248" y2="200" stroke-width="4" />
+            <line x1="247" y1="250" x2="237" y2="244" stroke-width="2.5" />
+            <line x1="210" y1="287" x2="204" y2="277" stroke-width="2.5" />
+            <line x1="160" y1="300" x2="160" y2="288" stroke-width="4" />
+            <line x1="110" y1="287" x2="116" y2="277" stroke-width="2.5" />
+            <line x1="73" y1="250" x2="83" y2="244" stroke-width="2.5" />
+            <line x1="60" y1="200" x2="72" y2="200" stroke-width="4" />
+            <line x1="73" y1="150" x2="83" y2="156" stroke-width="2.5" />
+            <line x1="110" y1="113" x2="116" y2="123" stroke-width="2.5" />
+          </g>
+          <!-- Clock hands stopped at 02:20 -->
+          <line x1="160" y1="200" x2="210" y2="168" stroke="#1a120b" stroke-width="6.5" stroke-linecap="round" />
+          <line x1="160" y1="200" x2="226" y2="238" stroke="#1a120b" stroke-width="4.2" stroke-linecap="round" />
+          <circle cx="160" cy="200" r="8" fill="#8b5a1e" />
+          <!-- Glass highlight -->
+          <path d="M 86 142 A 96 96 0 0 1 220 120" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="8" stroke-linecap="round" />
+        </svg>
+        <p id="s09-watch-cap">ĐỒNG HỒ DỪNG LÚC 02:20</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    const DUR = 6.327;
+    const bgCanvas = document.getElementById("s09-bg-canvas");
+    const bgCtx = bgCanvas.getContext("2d");
+    const horseCanvas = document.getElementById("s09-horse-canvas");
+    const hCtx = horseCanvas.getContext("2d");
+
+    function hash(n) {
+      const s = Math.sin(n * 91.345 + 17.13) * 43758.5453;
+      return s - Math.floor(s);
+    }
+
+    const dust = Array.from({ length: 55 }, (_, i) => ({
+      x: hash(i * 4 + 1) * 1920,
+      y: hash(i * 4 + 2) * 1080,
+      r: 1.5 + hash(i * 4 + 3) * 3.2,
+      vx: 14 + hash(i * 4 + 4) * 18,
+      vy: 6 + hash(i * 4 + 5) * 10,
+      alpha: 0.14 + hash(i * 4 + 6) * 0.34,
+    }));
+
+    function drawSepiaBeachHorse(t) {
+      const w = 516, h = 360;
+      // Sepia coastal sky
+      const sky = hCtx.createLinearGradient(0, 0, 0, 225);
+      sky.addColorStop(0, "#d7be96");
+      sky.addColorStop(0.55, "#ead4ae");
+      sky.addColorStop(1, "#f4e5c8");
+      hCtx.fillStyle = sky;
+      hCtx.fillRect(0, 0, w, 225);
+
+      // Warm morning sun glow
+      const sun = hCtx.createRadialGradient(385, 130, 8, 385, 130, 145);
+      sun.addColorStop(0, "rgba(255, 246, 220, 0.95)");
+      sun.addColorStop(0.4, "rgba(240, 200, 135, 0.45)");
+      sun.addColorStop(1, "rgba(240, 200, 135, 0)");
+      hCtx.fillStyle = sun;
+      hCtx.fillRect(200, 0, 316, 240);
+
+      // Ocean & sunlit waves
+      const sea = hCtx.createLinearGradient(0, 205, 0, 285);
+      sea.addColorStop(0, "#9c8262");
+      sea.addColorStop(1, "#7b6246");
+      hCtx.fillStyle = sea;
+      hCtx.fillRect(0, 205, w, 82);
+
+      // Wet sand shore
+      const sand = hCtx.createLinearGradient(0, 268, 0, 360);
+      sand.addColorStop(0, "#c8ae86");
+      sand.addColorStop(1, "#9a7d58");
+      hCtx.fillStyle = sand;
+      hCtx.fillRect(0, 268, w, 92);
+
+      // White sea foam line
+      const waveShift = Math.sin(t * 1.8) * 4;
+      hCtx.strokeStyle = "rgba(248, 236, 212, 0.78)";
+      hCtx.lineWidth = 3;
+      hCtx.beginPath();
+      hCtx.moveTo(0, 268 + waveShift);
+      hCtx.bezierCurveTo(160, 261 - waveShift, 340, 274 + waveShift, 516, 266);
+      hCtx.stroke();
+
+      // Silhouetted horse & free-spirited rider galloping along the shore
+      const hx = 210 + (t / DUR) * 28;
+      const gallop = Math.sin(t * 7.5) * 4;
+      hCtx.save();
+      hCtx.translate(hx, 238 + gallop * 0.4);
+      hCtx.fillStyle = "#332216";
+
+      // Horse body
+      hCtx.beginPath();
+      hCtx.ellipse(0, 0, 42, 18, -0.05, 0, Math.PI * 2);
+      hCtx.fill();
+      // Neck & head
+      hCtx.beginPath();
+      hCtx.moveTo(24, -10);
+      hCtx.lineTo(44, -38);
+      hCtx.lineTo(62, -32);
+      hCtx.lineTo(54, -22);
+      hCtx.lineTo(36, 4);
+      hCtx.closePath();
+      hCtx.fill();
+      // Legs in motion
+      hCtx.lineWidth = 5;
+      hCtx.strokeStyle = "#332216";
+      hCtx.lineCap = "round";
+      hCtx.beginPath();
+      hCtx.moveTo(24, 10);
+      hCtx.lineTo(42 + gallop, 42);
+      hCtx.moveTo(16, 12);
+      hCtx.lineTo(24 - gallop, 45);
+      hCtx.moveTo(-24, 10);
+      hCtx.lineTo(-42 - gallop, 43);
+      hCtx.moveTo(-30, 8);
+      hCtx.lineTo(-22 + gallop, 45);
+      hCtx.stroke();
+      // Flowing tail
+      hCtx.lineWidth = 4;
+      hCtx.beginPath();
+      hCtx.moveTo(-40, -6);
+      hCtx.quadraticCurveTo(-66, -12 + gallop, -74, 8);
+      hCtx.stroke();
+
+      // Rider Clara with wind-swept hair
+      hCtx.beginPath();
+      hCtx.ellipse(-2, -26, 9, 16, 0.18, 0, Math.PI * 2);
+      hCtx.fill();
+      hCtx.beginPath();
+      hCtx.arc(4, -46, 7.5, 0, Math.PI * 2);
+      hCtx.fill();
+      // Scarf / hair streaming behind
+      hCtx.lineWidth = 3;
+      hCtx.beginPath();
+      hCtx.moveTo(-2, -45);
+      hCtx.quadraticCurveTo(-24, -48 - gallop * 0.5, -36, -40);
+      hCtx.stroke();
+      hCtx.restore();
+
+      // Distant seagulls
+      hCtx.strokeStyle = "#4c3926";
+      hCtx.lineWidth = 2;
+      for (let b = 0; b < 3; b++) {
+        const bx = 110 + b * 48 + t * 5;
+        const by = 92 + b * 18 + Math.sin(t * 3 + b) * 3;
+        hCtx.beginPath();
+        hCtx.moveTo(bx - 10, by + 3);
+        hCtx.quadraticCurveTo(bx - 4, by - 4, bx, by + 1);
+        hCtx.quadraticCurveTo(bx + 4, by - 4, bx + 10, by + 3);
+        hCtx.stroke();
+      }
+
+      // Vintage photo sepia grain vignette
+      const vig = hCtx.createRadialGradient(w * 0.5, h * 0.5, w * 0.25, w * 0.5, h * 0.5, w * 0.72);
+      vig.addColorStop(0, "rgba(0,0,0,0)");
+      vig.addColorStop(1, "rgba(42,28,14,0.42)");
+      hCtx.fillStyle = vig;
+      hCtx.fillRect(0, 0, w, h);
+    }
+
+    function drawBackground(t) {
+      // Warm sunlit oak tabletop
+      const bg = bgCtx.createRadialGradient(420, 220, 80, 960, 540, 1280);
+      bg.addColorStop(0, "#462e1c");
+      bg.addColorStop(0.5, "#281910");
+      bg.addColorStop(1, "#140d09");
+      bgCtx.fillStyle = bg;
+      bgCtx.fillRect(0, 0, 1920, 1080);
+
+      // Subtle oak wood grain lines
+      bgCtx.strokeStyle = "rgba(18, 10, 5, 0.35)";
+      bgCtx.lineWidth = 2;
+      for (let y = 20; y < 1080; y += 34) {
+        bgCtx.beginPath();
+        bgCtx.moveTo(0, y);
+        bgCtx.bezierCurveTo(640, y + Math.sin(y) * 8, 1280, y - Math.cos(y) * 8, 1920, y);
+        bgCtx.stroke();
+      }
+
+      // Warm diagonal morning sunbeams from upper-left window
+      bgCtx.save();
+      const beam = bgCtx.createLinearGradient(0, 0, 1300, 900);
+      beam.addColorStop(0, "rgba(246, 206, 136, 0.22)");
+      beam.addColorStop(0.55, "rgba(216, 163, 72, 0.07)");
+      beam.addColorStop(1, "rgba(216, 163, 72, 0)");
+      bgCtx.fillStyle = beam;
+      bgCtx.beginPath();
+      bgCtx.moveTo(0, 0);
+      bgCtx.lineTo(780, 0);
+      bgCtx.lineTo(1740, 1080);
+      bgCtx.lineTo(520, 1080);
+      bgCtx.closePath();
+      bgCtx.fill();
+      bgCtx.restore();
+
+      // Golden floating dust motes in the sunbeam
+      for (const d of dust) {
+        const px = (d.x + d.vx * t) % 1920;
+        const py = (d.y + d.vy * t) % 1080;
+        bgCtx.fillStyle = `rgba(248, 214, 148, ${d.alpha.toFixed(3)})`;
+        bgCtx.beginPath();
+        bgCtx.arc(px, py, d.r, 0, Math.PI * 2);
+        bgCtx.fill();
+      }
+
+      drawSepiaBeachHorse(t);
+    }
+
+    drawBackground(0);
+
+    const state = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => drawBackground(state.t) }, 0);
+
+    tl.fromTo(
+      "#s09-header",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.5, ease: "power3.out" },
+      0.1
+    );
+
+    tl.fromTo(
+      "#s09-photo-card",
+      { opacity: 0.25, y: 20, rotation: -3.2 },
+      { opacity: 1, y: 0, rotation: -1.8, duration: 0.65, ease: "power4.out" },
+      0.12
+    );
+
+    tl.fromTo(
+      "#s09-sketch-card",
+      { opacity: 0, y: 20, rotation: 2.2 },
+      { opacity: 1, y: 0, rotation: 1.2, duration: 0.7, ease: "power4.out" },
+      0.55
+    );
+
+    tl.fromTo(
+      "#s09-watch-wrap",
+      { opacity: 0, scale: 0.92 },
+      { opacity: 1, scale: 1, duration: 0.65, ease: "power3.out" },
+      1.05
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-09"] = tl;
+  })();
+  </script>
+</template>

@@ -1,0 +1,68 @@
+{
+  "voice": "Thiện Minh",
+  "speed": 1.03,
+  "defaultPrePad": 0.18,
+  "defaultPostPad": 0.30,
+  "scenes": [
+    {
+      "id": "scene-01",
+      "prePad": 0.25,
+      "postPad": 0.35,
+      "text": "Giữa lòng Thái Bình Dương xanh thẳm, ẩn giấu một vết nứt sâu gần mười một kilômét: rãnh Mariana — điểm sâu nhất trên Trái Đất."
+    },
+    {
+      "id": "scene-02",
+      "prePad": 0.15,
+      "postPad": 0.30,
+      "text": "Bắt đầu hành trình lặn xuống. Hai trăm mét đầu tiên tràn ngập nắng và sự sống. Nhưng chạm mốc một nghìn mét, tia sáng cuối cùng tắt lịm hoàn toàn."
+    },
+    {
+      "id": "scene-03",
+      "prePad": 0.18,
+      "postPad": 0.32,
+      "text": "Ở độ sâu ba nghìn tám trăm mét, xác con tàu Titanic huyền thoại đang yên nghỉ trong bóng tối. Vậy mà ta mới đi được một phần ba chặng đường."
+    },
+    {
+      "id": "scene-04",
+      "prePad": 0.18,
+      "postPad": 0.32,
+      "text": "Càng xuống sâu, áp suất càng khủng khiếp. Dưới đáy rãnh, áp lực gấp hơn một nghìn lần mặt biển — tương đương hơn một tấn đè lên từng centimet vuông."
+    },
+    {
+      "id": "scene-05",
+      "prePad": 0.18,
+      "postPad": 0.35,
+      "text": "Nếu đặt ngược đỉnh Everest xuống vực thẳm này, ngọn núi cao nhất hành tinh vẫn bị nhấn chìm dưới hơn hai kilômét nước biển lạnh giá."
+    },
+    {
+      "id": "scene-06",
+      "prePad": 0.18,
+      "postPad": 0.32,
+      "text": "Đây là vùng Hadal, đặt theo tên thần địa ngục Hades — nơi mảng Thái Bình Dương lao xuống dưới mảng Philippines, xé toạc vỏ Trái Đất suốt hàng triệu năm."
+    },
+    {
+      "id": "scene-07",
+      "prePad": 0.18,
+      "postPad": 0.32,
+      "text": "Không ánh nắng, nhiệt độ sát mức đóng băng, vậy mà sự sống vẫn trỗi dậy: từ cá sên trong suốt, sinh vật phát quang, đến hệ sinh thái quanh các miệng phun thủy nhiệt."
+    },
+    {
+      "id": "scene-08",
+      "prePad": 0.18,
+      "postPad": 0.32,
+      "text": "Năm một nghìn chín trăm sáu mươi, tàu lặn Trieste đưa hai nhà thám hiểm chạm đáy vực Challenger — mở ra hành trình chinh phục nơi khắc nghiệt nhất hành tinh."
+    },
+    {
+      "id": "scene-09",
+      "prePad": 0.22,
+      "postPad": 0.38,
+      "text": "Thế nhưng, trong chuyến lặn năm hai nghìn mười chín, các nhà khoa học đã lặng người khi nhìn thấy một thứ không nên tồn tại ở đây: một chiếc túi nylon."
+    },
+    {
+      "id": "scene-10",
+      "prePad": 0.20,
+      "postPad": 0.65,
+      "text": "Hơn sáu trăm người đã bay vào vũ trụ, nhưng mới chỉ vài chục người từng chạm tới đáy rãnh Mariana. Bí ẩn lớn nhất của hành tinh vẫn nằm ngay dưới lòng đại dương."
+    }
+  ]
+}

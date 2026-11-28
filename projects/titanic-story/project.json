@@ -1,0 +1,16 @@
+{
+  "id": "titanic-story",
+  "title": "titanic story",
+  "format": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "profile": "broadcast",
+  "voice": "Thiện Minh",
+  "ttsSpeed": 1,
+  "fonts": [
+    "playfair-display",
+    "be-vietnam-pro",
+    "roboto-mono"
+  ]
+}

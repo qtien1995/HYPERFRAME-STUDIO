@@ -1,0 +1,1222 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #020814;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #f8fafc;
+    }
+    .s04-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .s04-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .s04-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 78% at 32% 45%, rgba(2, 8, 20, 0) 42%, rgba(1, 5, 14, 0.72) 100%),
+        linear-gradient(180deg, rgba(1, 5, 14, 0.45) 0%, rgba(1, 5, 14, 0) 14%, rgba(1, 5, 14, 0) 82%, rgba(1, 5, 14, 0.68) 100%);
+    }
+    .s04-top-header {
+      position: absolute;
+      left: 86px;
+      top: 62px;
+      width: 820px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 4;
+    }
+    .s04-live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 12px #38bdf8;
+      flex-shrink: 0;
+    }
+    .s04-header-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+    .s04-header-sep {
+      width: 36px;
+      height: 1px;
+      background: rgba(56, 189, 248, 0.4);
+    }
+    .s04-header-status {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+    .s04-right-panel {
+      position: absolute;
+      left: 1006px;
+      top: 104px;
+      width: 704px;
+      height: 786px;
+      display: flex;
+      flex-direction: column;
+      z-index: 4;
+      box-sizing: border-box;
+    }
+    .s04-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .s04-kicker-bar {
+      width: 28px;
+      height: 3px;
+      background: #38bdf8;
+      border-radius: 2px;
+    }
+    .s04-kicker-text {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #38bdf8;
+    }
+    .s04-counter-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      line-height: 0.96;
+      margin-bottom: 12px;
+    }
+    .s04-counter-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 112px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #38bdf8;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 32px rgba(56, 189, 248, 0.35);
+    }
+    .s04-counter-unit {
+      font-family: 'Oswald', sans-serif;
+      font-size: 46px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #e2e8f0;
+    }
+    .s04-counter-sub {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 0.01em;
+      margin: 0 0 6px 0;
+    }
+    .s04-counter-meta {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
+    .s04-analogy-spacer {
+      height: 416px;
+      width: 100%;
+      position: relative;
+      margin-top: 22px;
+      pointer-events: none;
+    }
+    .s04-analogy-tag {
+      position: absolute;
+      left: 22px;
+      top: 18px;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #cbd5e1;
+    }
+    .s04-analogy-callout {
+      position: absolute;
+      right: 22px;
+      bottom: 26px;
+      width: 248px;
+      padding: 14px 16px;
+      background: rgba(6, 16, 34, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      border-left: 4px solid #fbbf24;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .s04-analogy-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #fbbf24;
+      margin-bottom: 4px;
+    }
+    .s04-analogy-desc {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: #e2e8f0;
+    }
+    .s04-pills-row {
+      margin-top: 18px;
+      display: flex;
+      gap: 18px;
+      width: 100%;
+    }
+    .s04-pill {
+      flex: 1;
+      padding: 14px 20px;
+      background: rgba(4, 15, 32, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-sizing: border-box;
+    }
+    .s04-pill-gold {
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .s04-pill-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+    .s04-pill-value {
+      font-family: 'Oswald', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #38bdf8;
+      line-height: 1.1;
+    }
+    .s04-pill-value-gold {
+      color: #fbbf24;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-04" data-width="1920" data-height="1080" data-duration="7.936">
+    <div id="s04-stage" class="clip s04-stage" data-start="0" data-duration="7.936">
+      <canvas id="s04-canvas" class="s04-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+      <div class="s04-vignette" data-layout-ignore></div>
+
+      <div class="s04-top-header">
+        <div class="s04-live-dot" id="s04-dot" data-layout-ignore></div>
+        <div class="s04-header-kicker">PHÒNG THÍ NGHIỆM ÁP LỰC · ĐÁY RÃNH MARIANA</div>
+        <div class="s04-header-sep" data-layout-ignore></div>
+        <div class="s04-header-status" id="s04-status">TRẠNG THÁI: TĂNG ÁP</div>
+      </div>
+
+      <div class="s04-right-panel">
+        <div class="s04-kicker-row">
+          <div class="s04-kicker-bar" id="s04-kbar" data-layout-ignore></div>
+          <div class="s04-kicker-text" id="s04-ktext">ÁP SUẤT THỦY TĨNH CỰC ĐẠI</div>
+        </div>
+        <div class="s04-counter-row">
+          <div class="s04-counter-num" id="s04-atm-num">1</div>
+          <div class="s04-counter-unit">ATM</div>
+        </div>
+        <p class="s04-counter-sub">Gấp hơn 1.000 lần áp suất mặt biển</p>
+        <p class="s04-counter-meta" id="s04-mpa-meta">0,1 MPa · CỘT NƯỚC 0 M</p>
+
+        <div class="s04-analogy-spacer">
+          <div class="s04-analogy-tag">QUY ĐỔI ÁP LỰC TRÊN 1 CM²</div>
+          <div class="s04-analogy-callout" id="s04-callout">
+            <div class="s04-analogy-val">≈ 1,1 TẤN / cm²</div>
+            <div class="s04-analogy-desc">1.100 kg đè nén trực diện lên một ô vuông bằng đầu ngón tay</div>
+          </div>
+        </div>
+
+        <div class="s04-pills-row">
+          <div class="s04-pill">
+            <div class="s04-pill-label">NHIỆT ĐỘ ĐÁY RÃNH</div>
+            <div class="s04-pill-value">1°C – 4°C</div>
+          </div>
+          <div class="s04-pill s04-pill-gold">
+            <div class="s04-pill-label">VỎ TITANIUM DÀY</div>
+            <div class="s04-pill-value s04-pill-value-gold">90 mm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const DUR = 7.936;
+      const canvas = document.getElementById("s04-canvas");
+      const ctx = canvas.getContext("2d");
+
+      const atmEl = document.getElementById("s04-atm-num");
+      const mpaEl = document.getElementById("s04-mpa-meta");
+      const statusEl = document.getElementById("s04-status");
+      const dotEl = document.getElementById("s04-dot");
+      const kbarEl = document.getElementById("s04-kbar");
+      const ktextEl = document.getElementById("s04-ktext");
+      const calloutEl = document.getElementById("s04-callout");
+
+      // Deterministic PRNG (Mulberry32)
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      const rand = mulberry32(4041086);
+      const particles = [];
+      for (let i = 0; i < 120; i++) {
+        particles.push({
+          angle: rand() * Math.PI * 2,
+          radius: 170 + rand() * 520,
+          speed: 18 + rand() * 52,
+          size: 1.0 + rand() * 2.2,
+          alpha: 0.16 + rand() * 0.45,
+          phase: rand() * Math.PI * 2,
+          isAmbient: rand() > 0.55,
+          x0: rand() * 1920,
+          y0: rand() * 1080,
+        });
+      }
+
+      function clamp(v, a, b) {
+        return Math.max(a, Math.min(b, v));
+      }
+      function lerp(a, b, u) {
+        return a + (b - a) * u;
+      }
+      function smoothstep(a, b, x) {
+        const u = clamp((x - a) / Math.max(0.0001, b - a), 0, 1);
+        return u * u * (3 - 2 * u);
+      }
+      function easeOutCubic(u) {
+        const c = clamp(u, 0, 1);
+        return 1 - Math.pow(1 - c, 3);
+      }
+      function fmtInt(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+      function lerpColor(c1, c2, u) {
+        const t = clamp(u, 0, 1);
+        return [
+          Math.round(lerp(c1[0], c2[0], t)),
+          Math.round(lerp(c1[1], c2[1], t)),
+          Math.round(lerp(c1[2], c2[2], t)),
+        ];
+      }
+      function rgba(c, a) {
+        return `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+      }
+
+      const C_CYAN = [56, 189, 248];
+      const C_AMBER = [251, 191, 36];
+      const C_CRIMSON = [239, 68, 68];
+      const C_ORANGE = [249, 115, 22];
+
+      function pressureAt(t) {
+        // t=0: 1 atm -> t=2.5: 500 atm -> t=4.2: 1086 atm (locked with micro tremor)
+        if (t <= 2.5) {
+          const u = smoothstep(0, 2.5, t);
+          return 1 + 499 * Math.pow(u, 1.12);
+        }
+        if (t <= 4.2) {
+          const u = smoothstep(2.5, 4.2, t);
+          return 500 + 586 * u;
+        }
+        return 1086;
+      }
+
+      function pressureColor(atm) {
+        if (atm <= 500) {
+          return lerpColor(C_CYAN, C_AMBER, clamp((atm - 1) / 499, 0, 1));
+        }
+        return lerpColor(C_AMBER, C_CRIMSON, clamp((atm - 500) / 586, 0, 1));
+      }
+
+      function drawBlueprintGrid(t, pCol, stress) {
+        // Deep abyssal background
+        const bg = ctx.createRadialGradient(535, 390, 40, 680, 460, 1380);
+        bg.addColorStop(0, rgba(lerpColor([10, 32, 62], pCol, 0.16 + stress * 0.16), 1));
+        bg.addColorStop(0.45, "#041124");
+        bg.addColorStop(1, "#020814");
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1920, 1080);
+
+        // Subtle engineering blueprint grid
+        ctx.save();
+        ctx.strokeStyle = rgba(C_CYAN, 0.05);
+        ctx.lineWidth = 1;
+        for (let x = 80; x <= 1760; x += 80) {
+          ctx.beginPath();
+          ctx.moveTo(x, 40);
+          ctx.lineTo(x, 1040);
+          ctx.stroke();
+        }
+        for (let y = 80; y <= 1000; y += 80) {
+          ctx.beginPath();
+          ctx.moveTo(40, y);
+          ctx.lineTo(1760, y);
+          ctx.stroke();
+        }
+
+        // Major crosshair ticks
+        ctx.strokeStyle = rgba(C_CYAN, 0.14);
+        ctx.lineWidth = 1.2;
+        for (let x = 160; x <= 1680; x += 240) {
+          for (let y = 160; y <= 920; y += 240) {
+            ctx.beginPath();
+            ctx.moveTo(x - 6, y);
+            ctx.lineTo(x + 6, y);
+            ctx.moveTo(x, y - 6);
+            ctx.lineTo(x, y + 6);
+            ctx.stroke();
+          }
+        }
+
+        // Vertical separator between left physics sphere and right comparison panel
+        const sepGrad = ctx.createLinearGradient(0, 100, 0, 890);
+        sepGrad.addColorStop(0, "rgba(56, 189, 248, 0)");
+        sepGrad.addColorStop(0.2, "rgba(56, 189, 248, 0.24)");
+        sepGrad.addColorStop(0.8, "rgba(56, 189, 248, 0.24)");
+        sepGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.strokeStyle = sepGrad;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(962, 100);
+        ctx.lineTo(962, 890);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawParticles(t, cx, cy, pCol, stress) {
+        ctx.save();
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (p.isAmbient) {
+            const px = (p.x0 + Math.sin(t * 0.45 + p.phase) * 24 + 1920) % 1920;
+            const py = (p.y0 + t * (10 + p.speed * 0.25)) % 1080;
+            ctx.fillStyle = rgba(C_CYAN, p.alpha * 0.45);
+            ctx.beginPath();
+            ctx.arc(px, py, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            // Inward-pulled hydrostatic micro-specks converging toward sphere
+            const cycle = ((p.radius - t * p.speed * (0.7 + stress * 1.15)) % 420 + 420) % 420;
+            const r = 152 + cycle;
+            const a = p.angle + Math.sin(t * 0.4 + p.phase) * 0.08;
+            const px = cx + Math.cos(a) * r;
+            const py = cy + Math.sin(a) * r;
+            const edgeFade = clamp((420 - cycle) / 90, 0, 1) * clamp(cycle / 40, 0, 1);
+            ctx.fillStyle = rgba(pCol, p.alpha * edgeFade * 0.72);
+            ctx.beginPath();
+            ctx.arc(px, py, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      function drawPressureSphere(t, cx, cy, atm, pCol, stress) {
+        // Subtle deterministic micro-vibration at peak pressure (>4.0s)
+        const vibAmp = smoothstep(3.6, 4.5, t) * 2.1;
+        const vx = Math.sin(t * 53.0) * vibAmp + Math.cos(t * 89.0) * vibAmp * 0.45;
+        const vy = Math.cos(t * 61.0) * vibAmp + Math.sin(t * 77.0) * vibAmp * 0.45;
+        const sx = cx + vx;
+        const sy = cy + vy;
+
+        // 1. Converging pressure shockwave rings (moving INWARD)
+        ctx.save();
+        const ringCount = 6;
+        const ringSpeed = 0.34 + stress * 0.38;
+        for (let i = 0; i < ringCount; i++) {
+          const phase = ((1 - ((t * ringSpeed + i / ringCount) % 1)) + 1) % 1;
+          const r = 148 + phase * 235;
+          const alpha = Math.sin(phase * Math.PI) * (0.2 + stress * 0.34);
+          ctx.strokeStyle = rgba(pCol, alpha);
+          ctx.lineWidth = 1.2 + (1 - phase) * 2.2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // 2. Ambient radial tension aura behind sphere
+        const auraR = 230 + Math.sin(t * 6.5) * (8 + stress * 10);
+        const aura = ctx.createRadialGradient(sx, sy, 110, sx, sy, auraR);
+        aura.addColorStop(0, rgba(pCol, 0.32 + stress * 0.28));
+        aura.addColorStop(0.55, rgba(pCol, 0.12 + stress * 0.12));
+        aura.addColorStop(1, rgba(pCol, 0));
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(sx, sy, auraR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3. Technical degree reticle ring around sphere
+        ctx.strokeStyle = rgba(C_CYAN, 0.22);
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([5, 7]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, 186, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Rotating strain-gauge outer arcs
+        const arcRot = t * (0.28 + stress * 0.45);
+        ctx.strokeStyle = rgba(pCol, 0.45 + stress * 0.35);
+        ctx.lineWidth = 2.6;
+        for (let k = 0; k < 4; k++) {
+          const a0 = arcRot + (k * Math.PI) / 2 + 0.18;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 158, a0, a0 + 0.65);
+          ctx.stroke();
+        }
+
+        // 4. 16 Animated Radial Hydrostatic Compression Arrows pushing inward (360°)
+        const numArrows = 16;
+        const baseOuter = lerp(286, 254, stress);
+        const baseInner = lerp(206, 159, stress);
+        const arrowThick = lerp(3.4, 5.4, stress);
+        const headLen = lerp(16, 22, stress);
+        const headHalfW = lerp(8.5, 12.5, stress);
+
+        for (let i = 0; i < numArrows; i++) {
+          const ang = (i / numArrows) * Math.PI * 2;
+          const wave = ((t * (1.05 + stress * 1.1) + (i % 2) * 0.5) % 1);
+          const push = Math.sin(wave * Math.PI); // smooth inward thrust
+          const tipR = baseInner - push * (12 + stress * 9);
+          const tailR = baseOuter - push * (18 + stress * 10);
+
+          const xTail = cx + Math.cos(ang) * tailR;
+          const yTail = cy + Math.sin(ang) * tailR;
+          const xTip = cx + Math.cos(ang) * tipR;
+          const yTip = cy + Math.sin(ang) * tipR;
+          const xNeck = cx + Math.cos(ang) * (tipR + headLen);
+          const yNeck = cy + Math.sin(ang) * (tipR + headLen);
+
+          // Glowing arrow shaft gradient
+          const grad = ctx.createLinearGradient(xTail, yTail, xTip, yTip);
+          grad.addColorStop(0, rgba(pCol, 0.14));
+          grad.addColorStop(0.55, rgba(pCol, 0.72 + stress * 0.2));
+          grad.addColorStop(1, rgba(lerpColor(pCol, [255, 245, 235], 0.45), 0.96));
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = arrowThick;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(xTail, yTail);
+          ctx.lineTo(xNeck, yNeck);
+          ctx.stroke();
+
+          // Arrowhead triangle
+          const px = -Math.sin(ang);
+          const py = Math.cos(ang);
+          ctx.fillStyle = rgba(lerpColor(pCol, [255, 240, 225], 0.35), 0.95);
+          ctx.beginPath();
+          ctx.moveTo(xTip, yTip);
+          ctx.lineTo(xNeck + px * headHalfW, yNeck + py * headHalfW);
+          ctx.lineTo(xNeck - px * headHalfW, yNeck - py * headHalfW);
+          ctx.closePath();
+          ctx.fill();
+
+          // Impact compression spark arc at high pressure
+          if (stress > 0.45) {
+            const sparkA = (stress - 0.45) / 0.55;
+            ctx.strokeStyle = rgba(lerpColor(C_ORANGE, [255, 255, 255], 0.35), sparkA * (0.35 + push * 0.55));
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 142, ang - 0.085, ang + 0.085);
+            ctx.stroke();
+          }
+        }
+
+        // 5. Reinforced Titanium Submersible Pressure Sphere
+        const R = 134 - stress * 3.5; // slight elastic hydrostatic compression
+
+        // Outer metallic casing drop shadow
+        ctx.save();
+        ctx.shadowColor = rgba(pCol, 0.38 + stress * 0.35);
+        ctx.shadowBlur = 28;
+
+        const hullGrad = ctx.createRadialGradient(sx - R * 0.34, sy - R * 0.36, R * 0.08, sx, sy, R);
+        hullGrad.addColorStop(0, "#94a3b8");
+        hullGrad.addColorStop(0.24, "#475569");
+        hullGrad.addColorStop(0.58, "#1e293b");
+        hullGrad.addColorStop(0.84, "#0d1626");
+        hullGrad.addColorStop(1, "#060b16");
+        ctx.fillStyle = hullGrad;
+        ctx.beginPath();
+        ctx.arc(sx, sy, R, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Fresnel specular rim light tinted by pressure state
+        const rimGrad = ctx.createRadialGradient(sx, sy, R * 0.72, sx, sy, R);
+        rimGrad.addColorStop(0, "rgba(255,255,255,0)");
+        rimGrad.addColorStop(0.76, rgba(pCol, 0.14 + stress * 0.16));
+        rimGrad.addColorStop(0.95, rgba(lerpColor(pCol, [248, 250, 252], 0.35), 0.72 + stress * 0.2));
+        rimGrad.addColorStop(1, rgba(pCol, 0.92));
+        ctx.fillStyle = rimGrad;
+        ctx.beginPath();
+        ctx.arc(sx, sy, R, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Outer structural seam ring & inner machined groove
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.38)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(sx, sy, R - 11, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Equatorial titanium flange seam across hull
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(sx, sy, R - 2, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.75)";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.ellipse(sx, sy, R * 1.02, R * 0.22, -0.14, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(203, 213, 225, 0.24)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(sx, sy - 2, R * 1.02, R * 0.22, -0.14, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // 24 Forged Perimeter Rivets
+        for (let rIdx = 0; rIdx < 24; rIdx++) {
+          const ra = (rIdx / 24) * Math.PI * 2;
+          const rx = sx + Math.cos(ra) * (R - 17);
+          const ry = sy + Math.sin(ra) * (R - 17);
+          ctx.fillStyle = "#0b1322";
+          ctx.beginPath();
+          ctx.arc(rx, ry, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(203, 213, 225, 0.65)";
+          ctx.beginPath();
+          ctx.arc(rx - 0.8, ry - 0.8, 1.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Recessed Central Acrylic Viewport Window
+        const vpR = 54;
+        const bezelGrad = ctx.createLinearGradient(sx - vpR, sy - vpR, sx + vpR, sy + vpR);
+        bezelGrad.addColorStop(0, "#64748b");
+        bezelGrad.addColorStop(0.5, "#1e293b");
+        bezelGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = bezelGrad;
+        ctx.beginPath();
+        ctx.arc(sx, sy, vpR + 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = rgba(pCol, 0.45);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(sx, sy, vpR + 14, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 12 Viewport Flange Bolts
+        for (let b = 0; b < 12; b++) {
+          const ba = (b / 12) * Math.PI * 2;
+          const bx = sx + Math.cos(ba) * (vpR + 7);
+          const by = sy + Math.sin(ba) * (vpR + 7);
+          ctx.fillStyle = "#cbd5e1";
+          ctx.beginPath();
+          ctx.arc(bx, by, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Deep Glass Interior + Warm Internal Cabin Telemetry Glow
+        const glassGrad = ctx.createRadialGradient(sx - 12, sy - 14, 6, sx, sy, vpR);
+        glassGrad.addColorStop(0, "#1e3a5f");
+        glassGrad.addColorStop(0.42, "#081931");
+        glassGrad.addColorStop(0.85, "#030a17");
+        glassGrad.addColorStop(1, "#01040b");
+        ctx.fillStyle = glassGrad;
+        ctx.beginPath();
+        ctx.arc(sx, sy, vpR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Faint instrument light bars inside cockpit
+        ctx.fillStyle = rgba(C_AMBER, 0.22 + Math.sin(t * 4) * 0.05);
+        ctx.fillRect(sx - 24, sy + 14, 16, 4);
+        ctx.fillStyle = rgba(C_CYAN, 0.34);
+        ctx.fillRect(sx - 2, sy + 14, 24, 4);
+        ctx.fillStyle = rgba(pCol, 0.55);
+        ctx.fillRect(sx - 18, sy + 22, 34, 3);
+
+        // Curved Glass Specular Reflection Arc
+        ctx.strokeStyle = "rgba(224, 242, 254, 0.52)";
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(sx, sy, vpR - 9, -Math.PI * 0.82, -Math.PI * 0.38);
+        ctx.stroke();
+
+        // Hull wall callout tag ("TI-6AL-4V · 90 mm") top-left of sphere
+        ctx.strokeStyle = rgba(C_CYAN, 0.6);
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(sx - 96, sy - 96);
+        ctx.lineTo(sx - 165, sy - 165);
+        ctx.lineTo(sx - 292, sy - 165);
+        ctx.stroke();
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(sx - 96, sy - 96, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = "700 13px 'Roboto Mono', monospace";
+        ctx.fillStyle = "#e2e8f0";
+        ctx.textAlign = "left";
+        ctx.fillText("CẦU ÁP LỰC TITANIUM", sx - 292, sy - 174);
+        ctx.font = "500 12px 'Roboto Mono', monospace";
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText("TI-6AL-4V · CHỊU TẢI 110 MPa", sx - 292, sy - 148);
+
+        ctx.restore();
+      }
+
+      function drawBarometerGauge(t, cx, cy, atm, pCol, stress) {
+        ctx.save();
+        const R = 154;
+        const startA = Math.PI * 1.06; // slightly below left horizontal
+        const endA = Math.PI * 1.94;   // slightly below right horizontal
+        const spanA = endA - startA;
+        const norm = clamp(atm / 1100, 0, 1);
+        const curA = startA + norm * spanA;
+
+        // Backing dark semicircular plate
+        const bgGrad = ctx.createRadialGradient(cx, cy, 18, cx, cy, R + 22);
+        bgGrad.addColorStop(0, "rgba(7, 22, 46, 0.82)");
+        bgGrad.addColorStop(1, "rgba(2, 10, 24, 0.35)");
+        ctx.fillStyle = bgGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R + 16, Math.PI, Math.PI * 2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Base track arc
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+        ctx.lineWidth = 14;
+        ctx.lineCap = "butt";
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, startA, endA);
+        ctx.stroke();
+
+        // Colored zone reference arcs (outer thin track)
+        const z1End = startA + spanA * (350 / 1100);
+        const z2End = startA + spanA * (750 / 1100);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, R + 12, startA, z1End);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, R + 12, z1End + 0.02, z2End);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(239, 68, 68, 0.78)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, R + 12, z2End + 0.02, endA);
+        ctx.stroke();
+
+        // Active glowing progress fill
+        ctx.save();
+        ctx.shadowColor = rgba(pCol, 0.75);
+        ctx.shadowBlur = 16;
+        ctx.strokeStyle = rgba(pCol, 0.94);
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, startA, Math.max(startA + 0.015, curA));
+        ctx.stroke();
+        ctx.restore();
+
+        // Precision ticks + labels
+        const majorVals = [0, 250, 500, 750, 1086];
+        for (let step = 0; step <= 44; step++) {
+          const f = step / 44;
+          const a = startA + f * spanA;
+          const isMajor = step % 11 === 0;
+          const rIn = isMajor ? R - 20 : R - 11;
+          const rOut = R - 3;
+          ctx.strokeStyle = f <= norm ? rgba(pCol, 0.9) : "rgba(148, 163, 184, 0.35)";
+          ctx.lineWidth = isMajor ? 2.2 : 1;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * rIn, cy + Math.sin(a) * rIn);
+          ctx.lineTo(cx + Math.cos(a) * rOut, cy + Math.sin(a) * rOut);
+          ctx.stroke();
+        }
+
+        ctx.font = "700 12px 'Roboto Mono', monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        for (let i = 0; i < majorVals.length; i++) {
+          const val = majorVals[i];
+          const f = val / 1100;
+          const a = startA + f * spanA;
+          const tx = cx + Math.cos(a) * (R - 34);
+          const ty = cy + Math.sin(a) * (R - 34);
+          ctx.fillStyle = val === 1086 ? "#f87171" : "#94a3b8";
+          ctx.fillText(val === 1086 ? "1.086" : String(val), tx, ty);
+        }
+
+        // Precision Sweeping Needle (with tiny deterministic jitter at redline)
+        const needleJitter = smoothstep(4.0, 4.5, t) * Math.sin(t * 48) * 0.012;
+        const na = curA + needleJitter;
+        const nx = cx + Math.cos(na) * (R - 14);
+        const ny = cy + Math.sin(na) * (R - 14);
+        const px = -Math.sin(na) * 4.5;
+        const py = Math.cos(na) * 4.5;
+
+        ctx.save();
+        ctx.shadowColor = rgba(pCol, 0.85);
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.moveTo(nx, ny);
+        ctx.lineTo(cx + px, cy + py);
+        ctx.lineTo(cx - px, cy - py);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // Center hub pivot
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = rgba(pCol, 0.9);
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Digital dial readout below pivot
+        const mpa = (atm * 0.101325).toFixed(1).replace(".", ",");
+        ctx.font = "700 18px 'Roboto Mono', monospace";
+        ctx.fillStyle = rgba(lerpColor(pCol, [248, 250, 252], 0.3), 1);
+        ctx.textAlign = "center";
+        ctx.fillText(`${fmtInt(atm)} ATM  ·  ${mpa} MPa`, cx, cy - 52);
+
+        ctx.font = "700 12px 'Roboto Mono', monospace";
+        ctx.fillStyle = "#64748b";
+        ctx.fillText("ÁP KẾ THỦY TĨNH · BAROMETER", cx, cy + 28);
+        ctx.restore();
+      }
+
+      function drawIsoBox(cx, baseY, w, d, h, topCol, leftCol, rightCol, strokeCol) {
+        // Isometric projection vectors (dx, dy)
+        const hw = w * 0.5;
+        const hd = d * 0.34;
+        // Bottom diamond vertices: front, right, back, left
+        const bF = [cx, baseY];
+        const bR = [cx + hw, baseY - hd];
+        const bB = [cx, baseY - hd * 2];
+        const bL = [cx - hw, baseY - hd];
+        // Top diamond vertices
+        const tF = [bF[0], bF[1] - h];
+        const tR = [bR[0], bR[1] - h];
+        const tB = [bB[0], bB[1] - h];
+        const tL = [bL[0], bL[1] - h];
+
+        // Left face
+        ctx.fillStyle = leftCol;
+        ctx.beginPath();
+        ctx.moveTo(bF[0], bF[1]);
+        ctx.lineTo(bL[0], bL[1]);
+        ctx.lineTo(tL[0], tL[1]);
+        ctx.lineTo(tF[0], tF[1]);
+        ctx.closePath();
+        ctx.fill();
+
+        // Right face
+        ctx.fillStyle = rightCol;
+        ctx.beginPath();
+        ctx.moveTo(bF[0], bF[1]);
+        ctx.lineTo(bR[0], bR[1]);
+        ctx.lineTo(tR[0], tR[1]);
+        ctx.lineTo(tF[0], tF[1]);
+        ctx.closePath();
+        ctx.fill();
+
+        // Top face
+        ctx.fillStyle = topCol;
+        ctx.beginPath();
+        ctx.moveTo(tF[0], tF[1]);
+        ctx.lineTo(tR[0], tR[1]);
+        ctx.lineTo(tB[0], tB[1]);
+        ctx.lineTo(tL[0], tL[1]);
+        ctx.closePath();
+        ctx.fill();
+
+        if (strokeCol) {
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(tL[0], tL[1]);
+          ctx.lineTo(tB[0], tB[1]);
+          ctx.lineTo(tR[0], tR[1]);
+          ctx.lineTo(tF[0], tF[1]);
+          ctx.closePath();
+          ctx.moveTo(tF[0], tF[1]);
+          ctx.lineTo(bF[0], bF[1]);
+          ctx.lineTo(bL[0], bL[1]);
+          ctx.lineTo(tL[0], tL[1]);
+          ctx.moveTo(bF[0], bF[1]);
+          ctx.lineTo(bR[0], bR[1]);
+          ctx.lineTo(tR[0], tR[1]);
+          ctx.stroke();
+        }
+        return { bF, bR, bB, bL, tF, tR, tB, tL };
+      }
+
+      function drawAnalogyDiagram(t, pCol, stress) {
+        // Right analogy viewport box: x=1006..1710 (w=704), y=362..778 (h=416)
+        const vx = 1006;
+        const vy = 362;
+        const vw = 704;
+        const vh = 416;
+
+        ctx.save();
+        // Frosted dark engineering card backdrop
+        ctx.fillStyle = "rgba(4, 15, 32, 0.82)";
+        ctx.strokeStyle = rgba(lerpColor(C_CYAN, C_AMBER, smoothstep(3.2, 5.2, t)), 0.34);
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(vx, vy, vw, vh, 12);
+        ctx.fill();
+        ctx.stroke();
+
+        // Corner registration L-brackets
+        const bk = 16;
+        ctx.strokeStyle = rgba(C_CYAN, 0.72);
+        ctx.lineWidth = 2.4;
+        const corners = [
+          [vx, vy, 1, 1],
+          [vx + vw, vy, -1, 1],
+          [vx, vy + vh, 1, -1],
+          [vx + vw, vy + vh, -1, -1],
+        ];
+        for (const [x, y, sx, sy] of corners) {
+          ctx.beginPath();
+          ctx.moveTo(x + sx * bk, y);
+          ctx.lineTo(x, y);
+          ctx.lineTo(x, y + sy * bk);
+          ctx.stroke();
+        }
+
+        // Subtle inner engineering grid
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(vx + 2, vy + 2, vw - 4, vh - 4, 10);
+        ctx.clip();
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
+        ctx.lineWidth = 1;
+        for (let gx = vx + 40; gx < vx + vw; gx += 40) {
+          ctx.beginPath();
+          ctx.moveTo(gx, vy);
+          ctx.lineTo(gx, vy + vh);
+          ctx.stroke();
+        }
+        for (let gy = vy + 40; gy < vy + vh; gy += 40) {
+          ctx.beginPath();
+          ctx.moveTo(vx, gy);
+          ctx.lineTo(vx + vw, gy);
+          ctx.stroke();
+        }
+
+        // Center of the isometric pedestal on left-center of the card
+        const px = vx + 225;
+        const padBaseY = vy + 362;
+
+        // Impact activation timeline:
+        // t=0..3.0s: weight hovers poised above pad; t=3.2..4.8s: heavy slam down onto 1cm x 1cm pad!
+        const slamProgress = easeOutCubic((t - 3.0) / 1.75);
+        const engaged = smoothstep(4.2, 4.9, t);
+        const weightHover = lerp(74, 0, slamProgress);
+
+        // Glowing stress shockwaves beneath the 1cm x 1cm tile once engaged
+        if (engaged > 0.02) {
+          for (let r = 0; r < 3; r++) {
+            const ph = ((t * 1.15 + r / 3) % 1);
+            const rx = 56 + ph * 115;
+            const ry = rx * 0.34;
+            ctx.strokeStyle = rgba(lerpColor(C_AMBER, C_CRIMSON, engaged), (1 - ph) * engaged * 0.58);
+            ctx.lineWidth = 2.2;
+            ctx.beginPath();
+            ctx.ellipse(px, padBaseY - 14, rx, ry, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        // Glowing 1 cm x 1 cm precision target square tile (isometric cube)
+        const padTopCol = rgba(lerpColor(C_CYAN, C_AMBER, engaged * 0.55), 0.72);
+        const padLeftCol = rgba(lerpColor([14, 116, 144], C_ORANGE, engaged * 0.5), 0.85);
+        const padRightCol = rgba(lerpColor([8, 72, 102], [180, 60, 20], engaged * 0.5), 0.9);
+        const padStroke = rgba(lerpColor(C_CYAN, [254, 240, 138], engaged * 0.6), 0.98);
+
+        ctx.save();
+        ctx.shadowColor = rgba(lerpColor(C_CYAN, C_AMBER, engaged), 0.7);
+        ctx.shadowBlur = 18;
+        const pad = drawIsoBox(px, padBaseY, 110, 110, 18, padTopCol, padLeftCol, padRightCol, padStroke);
+        ctx.restore();
+
+        // Dimension caliper ticks for "1 cm × 1 cm"
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 1.6;
+        // Left-front edge caliper
+        ctx.beginPath();
+        ctx.moveTo(pad.bL[0] - 8, pad.bL[1] + 10);
+        ctx.lineTo(pad.bF[0] - 8, pad.bF[1] + 10);
+        ctx.stroke();
+        // Right-front edge caliper
+        ctx.beginPath();
+        ctx.moveTo(pad.bF[0] + 8, pad.bF[1] + 10);
+        ctx.lineTo(pad.bR[0] + 8, pad.bR[1] + 10);
+        ctx.stroke();
+
+        ctx.font = "700 14px 'Roboto Mono', monospace";
+        ctx.fillStyle = "#38bdf8";
+        ctx.textAlign = "right";
+        ctx.fillText("1 cm", pad.bL[0] - 12, pad.bL[1] + 24);
+        ctx.textAlign = "left";
+        ctx.fillText("1 cm", pad.bR[0] + 12, pad.bR[1] + 24);
+
+        ctx.font = "600 13px 'Be Vietnam Pro', sans-serif";
+        ctx.fillStyle = "#94a3b8";
+        ctx.textAlign = "center";
+        ctx.fillText("DIỆN TÍCH 1 CM² (≈ ĐẦU NGÓN TAY)", px, padBaseY + 34);
+
+        // Downward hydraulic compression beam between heavy weight and 1cm² pad
+        const blockBaseY = padBaseY - 34 - weightHover;
+        const beamGlow = ctx.createLinearGradient(px, blockBaseY - 20, px, padBaseY - 22);
+        beamGlow.addColorStop(0, rgba(C_AMBER, 0.25 + engaged * 0.45));
+        beamGlow.addColorStop(1, rgba(C_CRIMSON, 0.35 + engaged * 0.55));
+        ctx.fillStyle = beamGlow;
+        ctx.beginPath();
+        ctx.moveTo(px - 26, blockBaseY - 12);
+        ctx.lineTo(px + 26, blockBaseY - 12);
+        ctx.lineTo(px + 18, padBaseY - 26);
+        ctx.lineTo(px - 18, padBaseY - 26);
+        ctx.closePath();
+        ctx.fill();
+
+        // Stacked Monumental Forged Counterweight Mass ("≈ 1,1 TẤN")
+        // Subtle impact micro-shudder when locked
+        const blockJitter = engaged * Math.sin(t * 58) * 1.1;
+        const bx = px + blockJitter;
+
+        // Bottom contact pressure flange
+        drawIsoBox(
+          bx,
+          blockBaseY,
+          172,
+          164,
+          24,
+          "#475569",
+          "#1e293b",
+          "#0f172a",
+          rgba(C_AMBER, 0.75)
+        );
+
+        // Main heavy iron/titanium mass block
+        const mainTop = ctx.createLinearGradient(bx - 120, blockBaseY - 190, bx + 120, blockBaseY - 100);
+        mainTop.addColorStop(0, "#64748b");
+        mainTop.addColorStop(0.5, "#334155");
+        mainTop.addColorStop(1, "#1e293b");
+
+        const mainLeft = ctx.createLinearGradient(bx - 110, blockBaseY - 165, bx, blockBaseY - 24);
+        mainLeft.addColorStop(0, "#334155");
+        mainLeft.addColorStop(1, "#172033");
+
+        const mainRight = ctx.createLinearGradient(bx, blockBaseY - 165, bx + 110, blockBaseY - 24);
+        mainRight.addColorStop(0, "#1e293b");
+        mainRight.addColorStop(1, "#0b1220");
+
+        const blk = drawIsoBox(
+          bx,
+          blockBaseY - 24,
+          224,
+          208,
+          122,
+          mainTop,
+          mainLeft,
+          mainRight,
+          rgba(lerpColor(C_CYAN, C_AMBER, 0.35 + engaged * 0.65), 0.78)
+        );
+
+        // Amber calibration stripe band wrapped along the lower rim of the heavy mass block
+        ctx.fillStyle = rgba(lerpColor(C_AMBER, C_ORANGE, engaged * 0.45), 0.9);
+        ctx.beginPath();
+        ctx.moveTo(blk.bF[0], blk.bF[1] - 10);
+        ctx.lineTo(blk.bL[0], blk.bL[1] - 10);
+        ctx.lineTo(blk.bL[0], blk.bL[1] - 24);
+        ctx.lineTo(blk.bF[0], blk.bF[1] - 24);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = rgba(lerpColor([217, 119, 6], C_CRIMSON, engaged * 0.35), 0.9);
+        ctx.beginPath();
+        ctx.moveTo(blk.bF[0], blk.bF[1] - 10);
+        ctx.lineTo(blk.bR[0], blk.bR[1] - 10);
+        ctx.lineTo(blk.bR[0], blk.bR[1] - 24);
+        ctx.lineTo(blk.bF[0], blk.bF[1] - 24);
+        ctx.closePath();
+        ctx.fill();
+
+        // Top industrial lifting shackle ring on counterweight
+        const topCx = bx;
+        const topCy = blk.tF[1] - 71;
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(topCx, topCy - 12, 16, Math.PI, Math.PI * 2);
+        ctx.stroke();
+
+        // Stenciled glowing weight label directly on the block face
+        ctx.save();
+        ctx.font = "700 32px 'Oswald', sans-serif";
+        ctx.fillStyle = "#fef08a";
+        ctx.textAlign = "center";
+        ctx.shadowColor = "rgba(251, 191, 36, 0.55)";
+        ctx.shadowBlur = 12;
+        ctx.fillText("1.100 KG", bx, blk.tF[1] + 54);
+        ctx.font = "700 13px 'Roboto Mono', monospace";
+        ctx.fillStyle = "#cbd5e1";
+        ctx.shadowBlur = 0;
+        ctx.fillText("KHỐI LƯỢNG ÁP ĐÈ", bx, blk.tF[1] + 76);
+        ctx.restore();
+
+        // 3 Animated Downward Force Vector Arrows above the block
+        for (let aIdx = -1; aIdx <= 1; aIdx++) {
+          const ax = bx + aIdx * 48;
+          const phase = ((t * 1.8 + (aIdx + 1) * 0.25) % 1);
+          const ayTop = vy + 52 + phase * 18;
+          const ayBot = ayTop + 34;
+          const aCol = lerpColor(C_AMBER, C_CRIMSON, engaged);
+          ctx.strokeStyle = rgba(aCol, 0.85);
+          ctx.lineWidth = 3.5;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(ax, ayTop);
+          ctx.lineTo(ax, ayBot - 8);
+          ctx.stroke();
+          ctx.fillStyle = rgba(aCol, 0.95);
+          ctx.beginPath();
+          ctx.moveTo(ax, ayBot);
+          ctx.lineTo(ax - 7, ayBot - 11);
+          ctx.lineTo(ax + 7, ayBot - 11);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Leader line from glowing 1cm² contact zone to right editorial callout card
+        const leaderAlpha = smoothstep(3.1, 4.3, t);
+        ctx.strokeStyle = rgba(C_AMBER, 0.45 + leaderAlpha * 0.5);
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(px + 66, padBaseY - 24);
+        ctx.lineTo(vx + 434, padBaseY - 24);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.arc(px + 66, padBaseY - 24, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore(); // end clip
+        ctx.restore();
+      }
+
+      function draw(t) {
+        const atm = pressureAt(t);
+        const stress = clamp((atm - 1) / 1085, 0, 1);
+        const pCol = pressureColor(atm);
+
+        // Update HTML telemetry cleanly (zero reflow conflicts)
+        const hexCss = `rgb(${pCol[0]}, ${pCol[1]}, ${pCol[2]})`;
+        atmEl.textContent = fmtInt(atm);
+        atmEl.style.color = hexCss;
+        atmEl.style.textShadow = `0 0 34px rgba(${pCol[0]}, ${pCol[1]}, ${pCol[2]}, 0.45)`;
+
+        const mpa = (atm * 0.101325).toFixed(1).replace(".", ",");
+        const depthM = Math.round(stress * 10984);
+        mpaEl.textContent = `${mpa} MPa · CỘT NƯỚC ${fmtInt(depthM)} M`;
+
+        dotEl.style.background = hexCss;
+        dotEl.style.boxShadow = `0 0 14px ${hexCss}`;
+        kbarEl.style.background = hexCss;
+        ktextEl.style.color = hexCss;
+
+        if (atm < 450) {
+          statusEl.textContent = "TRẠNG THÁI: TĂNG ÁP NHANH";
+          statusEl.style.color = "#38bdf8";
+        } else if (atm < 950) {
+          statusEl.textContent = "CẢNH BÁO: ÁP SUẤT NGHIỀN NÁT";
+          statusEl.style.color = "#fbbf24";
+        } else {
+          statusEl.textContent = "BÁO ĐỘNG ĐỎ: CỰC HẠN HADAL";
+          statusEl.style.color = "#f87171";
+        }
+
+        // Smooth highlight emphasis on right callout card synced with "hơn một tấn đè lên từng centimet vuông"
+        const calloutFocus = 0.62 + 0.38 * smoothstep(3.2, 4.8, t);
+        calloutEl.style.opacity = calloutFocus.toFixed(3);
+        const pulseBorder = smoothstep(4.2, 5.2, t);
+        calloutEl.style.borderLeftColor = pulseBorder > 0.5 ? "#f97316" : "#fbbf24";
+
+        ctx.clearRect(0, 0, 1920, 1080);
+        drawBlueprintGrid(t, pCol, stress);
+        drawParticles(t, 535, 385, pCol, stress);
+        drawPressureSphere(t, 535, 385, atm, pCol, stress);
+        drawBarometerGauge(t, 535, 842, atm, pCol, stress);
+        drawAnalogyDiagram(t, pCol, stress);
+      }
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(state.t) }, 0);
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-04"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Scene 03 — Tự Do Giữa Đại Dương</title>
+</head>
+<body>
+  <template>
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #s03-stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: #1A140F;
+      }
+      #s03-plate {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        transform-origin: 64% 46%;
+      }
+      #s03-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 56% 58% at 22% 32%, rgba(18, 13, 10, 0.72) 0%, rgba(18, 13, 10, 0.40) 52%, rgba(18, 13, 10, 0) 88%),
+          radial-gradient(ellipse 100% 100% at 52% 50%, rgba(18, 13, 10, 0) 60%, rgba(12, 9, 7, 0.42) 100%);
+        pointer-events: none;
+      }
+      #s03-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #s03-copy {
+        position: absolute;
+        left: 120px;
+        top: 180px;
+        max-width: 720px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        pointer-events: none;
+      }
+      #s03-eyebrow {
+        font-family: 'Roboto Mono', monospace;
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 1.25;
+        letter-spacing: 0.10em;
+        color: #F4D28A;
+        text-shadow: 0 2px 14px rgba(10, 8, 6, 0.85);
+        white-space: nowrap;
+      }
+      #s03-divider {
+        display: block;
+        width: 220px;
+        height: 3px;
+        margin-top: 18px;
+        margin-bottom: 22px;
+        background: linear-gradient(90deg, #F0C46B 0%, rgba(240, 196, 107, 0.12) 100%);
+        transform-origin: left center;
+      }
+      #s03-headline {
+        font-family: 'Playfair Display', serif;
+        font-weight: 800;
+        font-size: 68px;
+        line-height: 1.12;
+        letter-spacing: -0.01em;
+        color: #FBF4E8;
+        padding: 4px 10px 10px 0;
+        text-shadow: 0 5px 24px rgba(10, 8, 6, 0.78);
+      }
+      .s03-h-line {
+        display: block;
+      }
+      .s03-accent {
+        color: #F0C46B;
+      }
+    </style>
+
+    <div id="root" data-composition-id="scene-03" data-width="1920" data-height="1080">
+      <div id="s03-stage" class="clip" data-start="0" data-duration="6.078">
+        <img id="s03-plate" src="assets/media/plates/scene-03-bow.jpg" alt="Clara và Arthur tại mũi tàu Titanic lúc hoàng hôn" />
+        <div id="s03-scrim"></div>
+        <canvas id="s03-canvas" width="1920" height="1080"></canvas>
+
+        <div id="s03-copy">
+          <div id="s03-eyebrow">BẮC ĐẠI TÂY DƯƠNG · HOÀNG HÔN</div>
+          <div id="s03-divider"></div>
+          <div id="s03-headline">
+            <span class="s03-h-line s03-accent">TỰ DO</span>
+            <span class="s03-h-line">GIỮA ĐẠI DƯƠNG</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const DUR = 6.078;
+        const canvas = document.getElementById("s03-canvas");
+        const ctx = canvas.getContext("2d");
+
+        function makeRng(seed) {
+          let s = seed >>> 0;
+          return function () {
+            s = (s * 1664525 + 1013904223) >>> 0;
+            return s / 4294967296;
+          };
+        }
+
+        const rng = makeRng(191203);
+
+        // Ocean spray mist droplets sweeping past the bow toward the left
+        const sprays = [];
+        for (let i = 0; i < 84; i++) {
+          sprays.push({
+            x0: 880 + rng() * 290,
+            y0: 470 + rng() * 540,
+            vx: -(48 + rng() * 95),
+            vy: -(12 + rng() * 44),
+            r: 1.2 + rng() * 2.8,
+            life: 2.0 + rng() * 2.2,
+            offset: rng(),
+            alpha: 0.16 + rng() * 0.28,
+            arc: 12 + rng() * 22
+          });
+        }
+
+        // Delicate golden light motes dancing in sunset air
+        const motes = [];
+        for (let i = 0; i < 48; i++) {
+          motes.push({
+            x0: 120 + rng() * 1650,
+            y0: 60 + rng() * 760,
+            vx: -(12 + rng() * 26),
+            vy: (rng() - 0.5) * 14,
+            r: 1.4 + rng() * 2.6,
+            phase: rng() * Math.PI * 2,
+            freq: 0.9 + rng() * 1.4,
+            alpha: 0.16 + rng() * 0.34
+          });
+        }
+
+        // Horizon sunlit shimmer streaks
+        const shimmers = [];
+        for (let i = 0; i < 24; i++) {
+          shimmers.push({
+            x: 40 + rng() * 880,
+            y: 356 + rng() * 240,
+            w: 44 + rng() * 120,
+            h: 2.0 + rng() * 3.2,
+            phase: rng() * Math.PI * 2,
+            speed: 1.1 + rng() * 1.5,
+            alpha: 0.08 + rng() * 0.16
+          });
+        }
+
+        function draw(t) {
+          ctx.clearRect(0, 0, 1920, 1080);
+
+          // Horizon sunlit water shimmer
+          for (let i = 0; i < shimmers.length; i++) {
+            const sh = shimmers[i];
+            const wave = 0.45 + 0.55 * Math.sin(t * sh.speed + sh.phase);
+            const a = sh.alpha * wave;
+            const g = ctx.createLinearGradient(sh.x, sh.y, sh.x + sh.w, sh.y);
+            g.addColorStop(0, "rgba(255, 224, 152, 0)");
+            g.addColorStop(0.5, "rgba(255, 224, 152, " + a.toFixed(4) + ")");
+            g.addColorStop(1, "rgba(255, 224, 152, 0)");
+            ctx.fillStyle = g;
+            ctx.fillRect(sh.x, sh.y, sh.w, sh.h);
+          }
+
+          // Sunlit ocean spray mist droplets sweeping past the bow leftward
+          for (let i = 0; i < sprays.length; i++) {
+            const sp = sprays[i];
+            const p = (t / sp.life + sp.offset) % 1;
+            const x = sp.x0 + sp.vx * p * 1.8;
+            const y = sp.y0 + sp.vy * p * 1.4 + sp.arc * p * p;
+            const fade = Math.sin(p * Math.PI);
+            const a = sp.alpha * fade;
+            if (a < 0.008) continue;
+
+            const g = ctx.createRadialGradient(x, y, 0, x, y, sp.r * 2.6);
+            g.addColorStop(0, "rgba(255, 244, 224, " + a.toFixed(4) + ")");
+            g.addColorStop(0.55, "rgba(246, 214, 158, " + (a * 0.4).toFixed(4) + ")");
+            g.addColorStop(1, "rgba(246, 214, 158, 0)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(x, y, sp.r * 2.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Delicate golden air motes
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            const x = m.x0 + m.vx * t;
+            const y = m.y0 + m.vy * t + Math.sin(t * m.freq + m.phase) * 12;
+            const pulse = 0.55 + 0.45 * Math.sin(t * m.freq * 1.5 + m.phase);
+            const a = m.alpha * pulse;
+            const g = ctx.createRadialGradient(x, y, 0, x, y, m.r * 3.0);
+            g.addColorStop(0, "rgba(255, 226, 154, " + a.toFixed(4) + ")");
+            g.addColorStop(0.5, "rgba(240, 196, 107, " + (a * 0.35).toFixed(4) + ")");
+            g.addColorStop(1, "rgba(240, 196, 107, 0)");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(x, y, m.r * 3.0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        const tl = gsap.timeline({ paused: true });
+        const state = { t: 0 };
+        draw(0);
+
+        tl.to(state, {
+          t: DUR,
+          duration: DUR,
+          ease: "none",
+          onUpdate: function () {
+            draw(state.t);
+          }
+        }, 0);
+
+        tl.fromTo(
+          "#s03-plate",
+          { scale: 1.02, x: 0, y: 0 },
+          { scale: 1.12, x: -40, y: -15, duration: DUR, ease: "sine.inOut" },
+          0
+        );
+
+        tl.fromTo(
+          "#s03-eyebrow",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.55, ease: "power2.out" },
+          0.32
+        );
+
+        tl.fromTo(
+          "#s03-divider",
+          { scaleX: 0, opacity: 0.3 },
+          { scaleX: 1, opacity: 1, duration: 0.62, ease: "power4.out" },
+          0.45
+        );
+
+        tl.fromTo(
+          "#s03-headline",
+          { clipPath: "inset(0 100% 0 0)", opacity: 0.2 },
+          { clipPath: "inset(0 0% 0 0)", opacity: 1, duration: 0.78, ease: "power3.out" },
+          0.45
+        );
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-03"] = tl;
+      })();
+    </script>
+  </template>
+</body>
+</html>

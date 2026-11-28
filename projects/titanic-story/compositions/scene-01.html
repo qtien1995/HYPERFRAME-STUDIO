@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Scene 01 — Bức Ký Họa Không Chìm</title>
+</head>
+<body>
+  <template>
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #s01-stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: #110E0C;
+      }
+      #s01-plate-wrap {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #s01-plate {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+        transform-origin: 62% 45%;
+      }
+      #s01-lantern-glow {
+        position: absolute;
+        top: -90px;
+        right: 210px;
+        width: 780px;
+        height: 620px;
+        background: radial-gradient(ellipse at 54% 24%, rgba(242, 188, 92, 0.24) 0%, rgba(216, 163, 72, 0.08) 46%, rgba(17, 14, 12, 0) 76%);
+        pointer-events: none;
+      }
+      #s01-vignette {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(ellipse 68% 60% at 18% 24%, rgba(17, 14, 12, 0.80) 0%, rgba(17, 14, 12, 0.42) 52%, rgba(17, 14, 12, 0) 86%),
+          radial-gradient(ellipse 105% 105% at 52% 50%, rgba(17, 14, 12, 0) 56%, rgba(12, 10, 8, 0.56) 100%);
+        pointer-events: none;
+      }
+      #s01-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #s01-copy {
+        position: absolute;
+        left: 120px;
+        top: 120px;
+        max-width: 660px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        pointer-events: none;
+      }
+      #s01-kicker {
+        font-family: 'Roboto Mono', monospace;
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 1.3;
+        letter-spacing: 0.10em;
+        color: #E3B662;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+        white-space: nowrap;
+      }
+      #s01-rule {
+        display: block;
+        width: 240px;
+        height: 2px;
+        margin-top: 18px;
+        margin-bottom: 22px;
+        background: linear-gradient(90deg, #D8A348 0%, rgba(216, 163, 72, 0.16) 100%);
+        transform-origin: left center;
+      }
+      #s01-headline {
+        font-family: 'Playfair Display', serif;
+        font-weight: 800;
+        font-size: 64px;
+        line-height: 1.14;
+        letter-spacing: -0.01em;
+        color: #F5EDE0;
+        text-shadow: 0 6px 28px rgba(0, 0, 0, 0.78);
+      }
+      .s01-h-line {
+        display: block;
+      }
+      .s01-accent {
+        color: #D8A348;
+      }
+    </style>
+
+    <div id="root" data-composition-id="scene-01" data-width="1920" data-height="1080">
+      <div id="s01-stage" class="clip" data-start="0" data-duration="5.312">
+        <div id="s01-plate-wrap">
+          <img id="s01-plate" src="assets/media/plates/scene-01-safe.jpg" alt="Két sắt tàu Titanic và bức ký họa" />
+        </div>
+        <div id="s01-lantern-glow"></div>
+        <div id="s01-vignette"></div>
+        <canvas id="s01-canvas" width="1920" height="1080"></canvas>
+
+        <div id="s01-copy">
+          <div id="s01-kicker">1912 · BẮC ĐẠI TÂY DƯƠNG · -3.800 M</div>
+          <div id="s01-rule"></div>
+          <div id="s01-headline">
+            <span class="s01-h-line">BỨC KÝ HỌA</span>
+            <span class="s01-h-line s01-accent">KHÔNG CHÌM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const DUR = 5.312;
+        const canvas = document.getElementById("s01-canvas");
+        const ctx = canvas.getContext("2d");
+
+        function makeRng(seed) {
+          let s = seed >>> 0;
+          return function () {
+            s = (s * 1664525 + 1013904223) >>> 0;
+            return s / 4294967296;
+          };
+        }
+
+        const rng = makeRng(191201);
+        const motes = [];
+        for (let i = 0; i < 64; i++) {
+          const nearLamp = i < 42;
+          motes.push({
+            x0: nearLamp ? 980 + rng() * 880 : 140 + rng() * 1680,
+            y0: nearLamp ? 40 + rng() * 720 : 100 + rng() * 820,
+            vx: (rng() - 0.35) * 14,
+            vy: -(6 + rng() * 16),
+            r: nearLamp ? 1.4 + rng() * 2.8 : 1.0 + rng() * 1.9,
+            phase: rng() * Math.PI * 2,
+            freq: 0.7 + rng() * 1.3,
+            baseAlpha: nearLamp ? 0.22 + rng() * 0.42 : 0.10 + rng() * 0.22,
+            warm: rng() > 0.3
+          });
+        }
+
+        const sparkles = [];
+        for (let i = 0; i < 18; i++) {
+          sparkles.push({
+            x: 1120 + rng() * 700,
+            y: 30 + rng() * 640,
+            r: 2.2 + rng() * 2.8,
+            phase: rng() * Math.PI * 2,
+            speed: 0.9 + rng() * 1.1
+          });
+        }
+
+        function draw(t) {
+          ctx.clearRect(0, 0, 1920, 1080);
+
+          // Soft lamp beam scatter across oil lamp & sketchbook
+          const beamPulse = 0.88 + 0.12 * Math.sin(t * 1.4);
+          const beam = ctx.createRadialGradient(1305, 42, 18, 1360, 260, 680);
+          beam.addColorStop(0, "rgba(255, 214, 138, " + (0.14 * beamPulse).toFixed(4) + ")");
+          beam.addColorStop(0.42, "rgba(216, 163, 72, " + (0.06 * beamPulse).toFixed(4) + ")");
+          beam.addColorStop(1, "rgba(216, 163, 72, 0)");
+          ctx.fillStyle = beam;
+          ctx.fillRect(680, 0, 1240, 960);
+
+          // Floating warm dust motes
+          for (let i = 0; i < motes.length; i++) {
+            const m = motes[i];
+            const driftX = Math.sin(t * m.freq + m.phase) * 10;
+            const x = m.x0 + m.vx * t + driftX;
+            const y = m.y0 + m.vy * t;
+            const twinkle = 0.55 + 0.45 * Math.sin(t * (m.freq * 1.8) + m.phase);
+            const alpha = m.baseAlpha * twinkle;
+
+            const g = ctx.createRadialGradient(x, y, 0, x, y, m.r * 3.2);
+            if (m.warm) {
+              g.addColorStop(0, "rgba(255, 224, 160, " + alpha.toFixed(4) + ")");
+              g.addColorStop(0.45, "rgba(216, 163, 72, " + (alpha * 0.45).toFixed(4) + ")");
+              g.addColorStop(1, "rgba(216, 163, 72, 0)");
+            } else {
+              g.addColorStop(0, "rgba(245, 237, 224, " + (alpha * 0.85).toFixed(4) + ")");
+              g.addColorStop(1, "rgba(245, 237, 224, 0)");
+            }
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(x, y, m.r * 3.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Subtle film vignette sparkle glint inside lamp halo
+          ctx.save();
+          for (let i = 0; i < sparkles.length; i++) {
+            const sp = sparkles[i];
+            const s = Math.max(0, Math.sin(t * sp.speed + sp.phase));
+            const a = 0.22 * s * s;
+            if (a < 0.01) continue;
+            ctx.fillStyle = "rgba(255, 232, 184, " + a.toFixed(4) + ")";
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r * 0.55, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        const tl = gsap.timeline({ paused: true });
+        const state = { t: 0 };
+        draw(0);
+
+        tl.to(state, {
+          t: DUR,
+          duration: DUR,
+          ease: "none",
+          onUpdate: function () {
+            draw(state.t);
+          }
+        }, 0);
+
+        tl.fromTo(
+          "#s01-plate",
+          { scale: 1.03, x: 0, y: 0 },
+          { scale: 1.11, x: -18, y: -10, duration: DUR, ease: "sine.inOut" },
+          0
+        );
+
+        tl.fromTo(
+          "#s01-lantern-glow",
+          { opacity: 0.72 },
+          { opacity: 1, duration: DUR, ease: "sine.inOut" },
+          0
+        );
+
+        tl.fromTo(
+          "#s01-kicker",
+          { opacity: 0.72, x: -12 },
+          { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" },
+          0
+        );
+
+        tl.fromTo(
+          "#s01-rule",
+          { scaleX: 0.2, opacity: 0.6 },
+          { scaleX: 1, opacity: 1, duration: 0.65, ease: "power4.out" },
+          0.08
+        );
+
+        tl.fromTo(
+          "#s01-headline",
+          { opacity: 0.18, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.75, ease: "power3.out" },
+          0.06
+        );
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-01"] = tl;
+      })();
+    </script>
+  </template>
+</body>
+</html>

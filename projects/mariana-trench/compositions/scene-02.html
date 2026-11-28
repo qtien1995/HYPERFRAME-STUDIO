@@ -1,0 +1,999 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #020814;
+      color: #f8fafc;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    #s02-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #020814;
+    }
+
+    .s02-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Left-side sleek light-penetration telemetry card: x=84..524, y=76..372 */
+    .s02-meter-card {
+      position: absolute;
+      left: 84px;
+      top: 76px;
+      width: 444px;
+      z-index: 4;
+      padding: 24px 28px 26px 28px;
+      background: rgba(2, 10, 24, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-left: 4px solid #38bdf8;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .s02-meter-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin: 0;
+    }
+
+    .s02-meter-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .s02-light-pct {
+      font-family: 'Oswald', sans-serif;
+      font-size: 70px;
+      font-weight: 700;
+      line-height: 0.95;
+      color: #fbbf24;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 24px rgba(251, 191, 36, 0.35);
+    }
+
+    .s02-depth-chip {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s02-bar-track {
+      width: 100%;
+      height: 10px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .s02-bar-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-origin: 0% 50%;
+      background: linear-gradient(90deg, #38bdf8 0%, #fbbf24 100%);
+    }
+
+    .s02-zone-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .s02-zone-title {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #f8fafc;
+      text-transform: uppercase;
+    }
+
+    .s02-zone-latin {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #38bdf8;
+    }
+
+    /* Bottom-left secondary oceanographic telemetry strip (strictly above y=915) */
+    .s02-bio-card {
+      position: absolute;
+      left: 84px;
+      top: 782px;
+      width: 444px;
+      z-index: 4;
+      padding: 16px 22px;
+      background: rgba(2, 10, 24, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-sizing: border-box;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .s02-bio-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .s02-bio-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .s02-bio-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s02-bio-status {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #38bdf8;
+      text-align: right;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-02" data-width="1920" data-height="1080" data-duration="8.164">
+    <div id="s02-stage" class="clip" data-start="0" data-duration="8.164">
+      <canvas id="s02-canvas" class="s02-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <div id="s02-meter-card" class="s02-meter-card">
+        <p class="s02-meter-kicker">ÁNH SÁNG MẶT TRỜI XUYÊN NƯỚC</p>
+        <div class="s02-meter-row">
+          <span id="s02-light-pct" class="s02-light-pct">100%</span>
+          <span id="s02-depth-chip" class="s02-depth-chip">0 m</span>
+        </div>
+        <div class="s02-bar-track" data-layout-ignore>
+          <div id="s02-bar-fill" class="s02-bar-fill" data-layout-ignore></div>
+        </div>
+        <div class="s02-zone-badge">
+          <span id="s02-zone-title" class="s02-zone-title">TẦNG ÁNH SÁNG</span>
+          <span id="s02-zone-latin" class="s02-zone-latin">EPIPELAGIC</span>
+        </div>
+      </div>
+
+      <div id="s02-bio-card" class="s02-bio-card">
+        <div class="s02-bio-col">
+          <span class="s02-bio-label">NHIỆT ĐỘ NƯỚC</span>
+          <span id="s02-temp-val" class="s02-bio-val">26,0°C</span>
+        </div>
+        <div class="s02-bio-col">
+          <span class="s02-bio-label">TRẠNG THÁI SINH THÁI</span>
+          <span id="s02-bio-status" class="s02-bio-status">Quang hợp & Cá nổi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const DUR = 8.164;
+      const canvas = document.getElementById("s02-canvas");
+      const ctx = canvas.getContext("2d");
+      const lightPctEl = document.getElementById("s02-light-pct");
+      const depthChipEl = document.getElementById("s02-depth-chip");
+      const barFillEl = document.getElementById("s02-bar-fill");
+      const zoneTitleEl = document.getElementById("s02-zone-title");
+      const zoneLatinEl = document.getElementById("s02-zone-latin");
+      const tempValEl = document.getElementById("s02-temp-val");
+      const bioStatusEl = document.getElementById("s02-bio-status");
+      const meterCardEl = document.getElementById("s02-meter-card");
+
+      // Deterministic seeded PRNG
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return () => {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(20260202);
+
+      function clamp01(v) {
+        return v < 0 ? 0 : v > 1 ? 1 : v;
+      }
+
+      function lerp(a, b, u) {
+        return a + (b - a) * u;
+      }
+
+      function smoothstep(u) {
+        const c = clamp01(u);
+        return c * c * (3 - 2 * c);
+      }
+
+      function lerpRGB(c1, c2, u) {
+        const t = clamp01(u);
+        return [
+          Math.round(lerp(c1[0], c2[0], t)),
+          Math.round(lerp(c1[1], c2[1], t)),
+          Math.round(lerp(c1[2], c2[2], t)),
+        ];
+      }
+
+      function rgbStr(c, a = 1) {
+        return a >= 0.999 ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`;
+      }
+
+      function fmtDots(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      // Depth timeline aligned with narration & persistent right-side HUD:
+      // 0.00s -> 0m | 2.76s -> 200m | 6.20s -> 1000m | 8.164s -> 1095m (deep pitch dark hold)
+      function sampleDepthM(t) {
+        if (t <= 2.76) {
+          return 200 * smoothstep(t / 2.76);
+        }
+        if (t <= 6.20) {
+          const u = (t - 2.76) / (6.20 - 2.76);
+          return 200 + 800 * smoothstep(u);
+        }
+        const u = clamp01((t - 6.20) / (DUR - 6.20));
+        return 1000 + 95 * smoothstep(u);
+      }
+
+      // Convert depth in meters to world vertical pixel position
+      function depthToWorldY(d) {
+        if (d <= 200) return d * 4.4; // 0..880px
+        return 880 + (d - 200) * 2.25; // 200m=880, 1000m=2680, 1095m=2893
+      }
+
+      // Pre-generate volumetric sun god-rays
+      const rays = [];
+      for (let i = 0; i < 12; i++) {
+        rays.push({
+          xTop: 220 + i * 145 + (rand() - 0.5) * 65,
+          widthTop: 36 + rand() * 72,
+          spread: 180 + rand() * 240,
+          tilt: 210 + rand() * 210,
+          length: 1380 + rand() * 750,
+          phase: rand() * Math.PI * 2,
+          speed: 0.7 + rand() * 0.9,
+          intensity: 0.11 + rand() * 0.14,
+        });
+      }
+
+      // Pre-generate pelagic fish schools in sunlit zone (worldY: 160..840)
+      const fishes = [];
+      const schoolCenters = [
+        { cx: 920, cy: 360, dir: 1, count: 16, scale: 1.0, speed: 68 },
+        { cx: 1380, cy: 560, dir: -1, count: 14, scale: 0.78, speed: 54 },
+        { cx: 680, cy: 710, dir: 1, count: 12, scale: 0.58, speed: 42 },
+      ];
+      for (const sc of schoolCenters) {
+        for (let i = 0; i < sc.count; i++) {
+          fishes.push({
+            x0: sc.cx + (rand() - 0.5) * 460,
+            y0: sc.cy + (rand() - 0.5) * 185,
+            dir: sc.dir,
+            size: (18 + rand() * 16) * sc.scale,
+            speed: sc.speed * (0.82 + rand() * 0.36),
+            phase: rand() * Math.PI * 2,
+            alpha: (0.34 + rand() * 0.36) * sc.scale,
+          });
+        }
+      }
+
+      // Pre-generate rising sunlit bubbles (worldY: 50..1050)
+      const bubbles = [];
+      for (let i = 0; i < 95; i++) {
+        bubbles.push({
+          x: 120 + rand() * 1620,
+          y0: 80 + rand() * 1020,
+          r: 1.4 + rand() * 5.2,
+          vy: 28 + rand() * 62,
+          wobbleAmp: 4 + rand() * 12,
+          phase: rand() * Math.PI * 2,
+          alpha: 0.18 + rand() * 0.45,
+        });
+      }
+
+      // Pre-generate drifting marine snow particles across entire descent
+      const snow = [];
+      for (let i = 0; i < 210; i++) {
+        snow.push({
+          x: rand() * 1800,
+          y: rand() * 3400,
+          r: 0.9 + rand() * 2.5,
+          parallax: 0.45 + rand() * 0.75,
+          vx: (rand() - 0.5) * 14,
+          vy: 8 + rand() * 22,
+          phase: rand() * Math.PI * 2,
+          alpha: 0.14 + rand() * 0.42,
+        });
+      }
+
+      // Pre-generate twilight & bathypelagic bioluminescent organisms (worldY: 1250..3200)
+      const biolum = [];
+      for (let i = 0; i < 64; i++) {
+        biolum.push({
+          x: 160 + rand() * 1540,
+          y: 1280 + rand() * 1950,
+          r: 1.8 + rand() * 4.4,
+          phase: rand() * Math.PI * 2,
+          speed: 1.5 + rand() * 2.5,
+          vx: (rand() - 0.5) * 16,
+          vy: (rand() - 0.5) * 10,
+          hueCyan: rand() > 0.32,
+        });
+      }
+
+      // Deep jellyfish silhouettes in Twilight zone
+      const jellies = [
+        { x: 1460, y: 1740, scale: 1.0, phase: 0.4, color: [56, 189, 248] },
+        { x: 340, y: 2180, scale: 0.75, phase: 2.1, color: [167, 139, 250] },
+        { x: 1520, y: 2480, scale: 0.62, phase: 4.3, color: [34, 211, 238] },
+      ];
+
+      // Multi-stop water color lookup by depth (m)
+      const WATER_STOPS = [
+        { d: 0,    top: [14, 152, 214],  mid: [5, 96, 154],   bot: [3, 54, 102] },
+        { d: 180,  top: [6, 92, 148],    mid: [5, 50, 96],    bot: [4, 27, 62] },
+        { d: 450,  top: [6, 36, 78],     mid: [5, 22, 54],    bot: [3, 12, 32] },
+        { d: 800,  top: [4, 16, 40],     mid: [3, 10, 26],    bot: [2, 6, 16] },
+        { d: 1000, top: [2, 7, 18],      mid: [2, 5, 14],     bot: [1, 3, 9] },
+        { d: 1200, top: [1, 4, 12],      mid: [1, 3, 9],      bot: [1, 2, 7] },
+      ];
+
+      function sampleWaterPalette(d) {
+        if (d <= WATER_STOPS[0].d) return WATER_STOPS[0];
+        for (let i = 0; i < WATER_STOPS.length - 1; i++) {
+          const a = WATER_STOPS[i];
+          const b = WATER_STOPS[i + 1];
+          if (d >= a.d && d <= b.d) {
+            const u = (d - a.d) / (b.d - a.d);
+            return {
+              top: lerpRGB(a.top, b.top, u),
+              mid: lerpRGB(a.mid, b.mid, u),
+              bot: lerpRGB(a.bot, b.bot, u),
+            };
+          }
+        }
+        return WATER_STOPS[WATER_STOPS.length - 1];
+      }
+
+      // Draw sleek pelagic fish silhouette
+      function drawFish(x, y, size, dir, swimPhase, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(dir, 1);
+        const tailWag = Math.sin(swimPhase) * size * 0.16;
+
+        ctx.fillStyle = `rgba(3, 28, 56, ${alpha.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(size, 0);
+        ctx.bezierCurveTo(size * 0.55, -size * 0.34, -size * 0.25, -size * 0.30, -size * 0.72, tailWag * 0.45);
+        ctx.lineTo(-size * 1.15, -size * 0.34 + tailWag);
+        ctx.lineTo(-size * 0.92, tailWag * 0.6);
+        ctx.lineTo(-size * 1.15, size * 0.34 + tailWag);
+        ctx.lineTo(-size * 0.72, tailWag * 0.45);
+        ctx.bezierCurveTo(-size * 0.25, size * 0.28, size * 0.55, size * 0.32, size, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Subtle sunlit dorsal rim highlight
+        ctx.strokeStyle = `rgba(125, 211, 252, ${(alpha * 0.55).toFixed(3)})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(size * 0.88, -size * 0.04);
+        ctx.quadraticCurveTo(size * 0.15, -size * 0.28, -size * 0.45, -size * 0.12);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Draw majestic detailed Sperm Whale (Physeter macrocephalus) gliding through twilight
+      function drawSpermWhale(x, y, scale, angle, t, alpha) {
+        if (alpha <= 0.01) return;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+
+        const flukeWave = Math.sin(t * 2.15) * 20;
+        const bodyFlex = Math.sin(t * 2.15 - 0.6) * 6;
+
+        // Backlit halo behind whale silhouette
+        const backGlow = ctx.createRadialGradient(40, -18, 20, 10, 0, 290);
+        backGlow.addColorStop(0, `rgba(14, 116, 144, ${(alpha * 0.24).toFixed(3)})`);
+        backGlow.addColorStop(1, "rgba(6, 28, 60, 0)");
+        ctx.fillStyle = backGlow;
+        ctx.beginPath();
+        ctx.ellipse(10, 0, 280, 110, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Main silhouette body (facing right: nose at +240, tail fluke at -270)
+        const bodyGrad = ctx.createLinearGradient(0, -85, 0, 80);
+        bodyGrad.addColorStop(0, `rgba(18, 52, 94, ${alpha.toFixed(3)})`);
+        bodyGrad.addColorStop(0.35, `rgba(6, 22, 46, ${alpha.toFixed(3)})`);
+        bodyGrad.addColorStop(1, `rgba(2, 8, 22, ${alpha.toFixed(3)})`);
+        ctx.fillStyle = bodyGrad;
+
+        ctx.beginPath();
+        // Squared-off spermaceti forehead & blunt nose
+        ctx.moveTo(238, -28);
+        ctx.bezierCurveTo(246, -8, 244, 18, 228, 30);
+        // Distinct recessed slender lower jaw
+        ctx.lineTo(156, 34);
+        ctx.quadraticCurveTo(188, 44, 212, 42);
+        ctx.bezierCurveTo(192, 54, 142, 56, 104, 52);
+        // Belly & tapering peduncle
+        ctx.bezierCurveTo(30, 56, -65, 42 + bodyFlex * 0.5, -165, 22 + bodyFlex);
+        ctx.quadraticCurveTo(-208, 14 + bodyFlex, -238, 12 + flukeWave * 0.7);
+        // Broad notched tail flukes
+        ctx.bezierCurveTo(-252, 34 + flukeWave, -276, 54 + flukeWave, -294, 56 + flukeWave);
+        ctx.bezierCurveTo(-278, 30 + flukeWave, -270, 12 + flukeWave * 0.85, -264, 4 + flukeWave * 0.8);
+        ctx.lineTo(-273, 0 + flukeWave * 0.8);
+        ctx.lineTo(-264, -5 + flukeWave * 0.8);
+        ctx.bezierCurveTo(-270, -16 + flukeWave * 0.85, -280, -34 + flukeWave, -296, -54 + flukeWave);
+        ctx.bezierCurveTo(-274, -50 + flukeWave, -252, -30 + flukeWave, -236, -9 + flukeWave * 0.7);
+        // Upper tail stock with subtle scalloped knuckles & rounded dorsal hump
+        ctx.quadraticCurveTo(-195, -12 + bodyFlex, -155, -22 + bodyFlex);
+        ctx.bezierCurveTo(-125, -30 + bodyFlex, -96, -42 + bodyFlex * 0.5, -66, -44);
+        ctx.bezierCurveTo(-50, -56, -28, -56, -12, -48);
+        // Massive dome back to forehead
+        ctx.bezierCurveTo(46, -66, 148, -72, 212, -58);
+        ctx.bezierCurveTo(232, -54, 238, -42, 238, -28);
+        ctx.closePath();
+        ctx.fill();
+
+        // Sweeping pectoral fin
+        ctx.fillStyle = `rgba(4, 14, 34, ${(alpha * 0.95).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.moveTo(86, 36);
+        ctx.bezierCurveTo(68, 68, 34, 82, 16, 74);
+        ctx.bezierCurveTo(28, 56, 42, 42, 54, 32);
+        ctx.closePath();
+        ctx.fill();
+
+        // Delicate twilight rim-light along dorsal crest & forehead
+        ctx.strokeStyle = `rgba(96, 205, 250, ${(alpha * 0.55).toFixed(3)})`;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(236, -34);
+        ctx.bezierCurveTo(230, -52, 195, -61, 130, -64);
+        ctx.bezierCurveTo(62, -66, 12, -56, -35, -52);
+        ctx.bezierCurveTo(-75, -44, -125, -28, -195, -14 + bodyFlex);
+        ctx.stroke();
+
+        // Faint eye glint
+        ctx.fillStyle = `rgba(186, 230, 253, ${(alpha * 0.45).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(146, 16, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // Draw translucent bioluminescent deep-sea jellyfish
+      function drawJellyfish(x, y, scale, t, phase, rgb, alpha) {
+        if (alpha <= 0.02) return;
+        ctx.save();
+        ctx.translate(x, y);
+        const pulse = Math.sin(t * 2.6 + phase);
+        const sx = scale * (1 + pulse * 0.08);
+        const sy = scale * (1 - pulse * 0.06);
+        ctx.scale(sx, sy);
+
+        const glow = ctx.createRadialGradient(0, -10, 4, 0, 0, 68);
+        glow.addColorStop(0, rgbStr(rgb, alpha * 0.55));
+        glow.addColorStop(0.5, rgbStr(rgb, alpha * 0.18));
+        glow.addColorStop(1, rgbStr(rgb, 0));
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(0, 0, 68, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bell dome
+        ctx.fillStyle = rgbStr(rgb, alpha * 0.34);
+        ctx.strokeStyle = rgbStr(rgb, alpha * 0.85);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(0, 0, 28, Math.PI, 0, false);
+        ctx.quadraticCurveTo(18, 10, 0, 6);
+        ctx.quadraticCurveTo(-18, 10, -28, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Trailing delicate bioluminescent tentacles
+        ctx.strokeStyle = rgbStr(rgb, alpha * 0.5);
+        ctx.lineWidth = 1.2;
+        for (let k = -2; k <= 2; k++) {
+          ctx.beginPath();
+          const tx = k * 8;
+          ctx.moveTo(tx, 6);
+          const w1 = Math.sin(t * 3.1 + phase + k) * 9;
+          const w2 = Math.cos(t * 2.4 + phase + k * 0.7) * 14;
+          ctx.bezierCurveTo(tx + w1, 34, tx - w2, 68, tx + w2 * 0.8, 98 + Math.abs(k) * 8);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // Draw horizontal glowing depth zone boundary line
+      function drawZoneBoundary(screenY, badgeText, subText, accentRgb, alpha) {
+        if (screenY < -100 || screenY > 1180 || alpha <= 0.01) return;
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Soft glowing band along line
+        const band = ctx.createLinearGradient(0, screenY - 26, 0, screenY + 26);
+        band.addColorStop(0, rgbStr(accentRgb, 0));
+        band.addColorStop(0.5, rgbStr(accentRgb, 0.14));
+        band.addColorStop(1, rgbStr(accentRgb, 0));
+        ctx.fillStyle = band;
+        ctx.fillRect(76, screenY - 26, 1650, 52);
+
+        // Crisp dashed horizontal rule (stays inside x=80..1726)
+        ctx.setLineDash([12, 8]);
+        ctx.strokeStyle = rgbStr(accentRgb, 0.85);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(84, screenY);
+        ctx.lineTo(1724, screenY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Left & right diamond nodes
+        ctx.fillStyle = rgbStr(accentRgb, 1);
+        for (const nx of [84, 1724]) {
+          ctx.beginPath();
+          ctx.moveTo(nx, screenY - 5);
+          ctx.lineTo(nx + 5, screenY);
+          ctx.lineTo(nx, screenY + 5);
+          ctx.lineTo(nx - 5, screenY);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Right-aligned crisp documentary zone pill (inside x=1040..1710)
+        ctx.font = "800 18px 'Be Vietnam Pro', sans-serif";
+        const tw = ctx.measureText(badgeText).width;
+        const boxW = Math.max(tw + 44, 380);
+        const boxH = 56;
+        const bx = 1712 - boxW;
+        const by = screenY - boxH - 12;
+
+        ctx.fillStyle = "rgba(2, 10, 24, 0.9)";
+        ctx.fillRect(bx, by, boxW, boxH);
+        ctx.strokeStyle = rgbStr(accentRgb, 0.72);
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(bx, by, boxW, boxH);
+        ctx.fillStyle = rgbStr(accentRgb, 1);
+        ctx.fillRect(bx, by, 5, boxH);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.textAlign = "left";
+        ctx.fillText(badgeText, bx + 20, by + 26);
+        ctx.font = "700 12px 'Roboto Mono', monospace";
+        ctx.fillStyle = rgbStr(accentRgb, 0.95);
+        ctx.fillText(subText, bx + 20, by + 45);
+
+        ctx.restore();
+      }
+
+      // Draw sleek descending deep-sea submersible with volumetric twin headlamp cone
+      function drawSubmersible(x, y, beamPower, t) {
+        if (beamPower <= 0.01) return;
+        ctx.save();
+        ctx.translate(x, y);
+
+        // Twin volumetric LED headlamp cones slicing diagonally down-left into pitch darkness
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        const beamSway = Math.sin(t * 1.4) * 0.035;
+        ctx.rotate(beamSway);
+
+        // Main wide cone
+        const coneGrad = ctx.createLinearGradient(-44, 18, -560, 440);
+        coneGrad.addColorStop(0, `rgba(224, 242, 254, ${(0.52 * beamPower).toFixed(3)})`);
+        coneGrad.addColorStop(0.28, `rgba(56, 189, 248, ${(0.24 * beamPower).toFixed(3)})`);
+        coneGrad.addColorStop(0.75, `rgba(14, 116, 144, ${(0.07 * beamPower).toFixed(3)})`);
+        coneGrad.addColorStop(1, "rgba(2, 8, 20, 0)");
+
+        ctx.fillStyle = coneGrad;
+        ctx.beginPath();
+        ctx.moveTo(-46, 10);
+        ctx.lineTo(-680, 230);
+        ctx.lineTo(-420, 560);
+        ctx.lineTo(-30, 26);
+        ctx.closePath();
+        ctx.fill();
+
+        // Tighter warm-white secondary spot
+        const spotGrad = ctx.createLinearGradient(-44, 16, -420, 310);
+        spotGrad.addColorStop(0, `rgba(254, 243, 199, ${(0.44 * beamPower).toFixed(3)})`);
+        spotGrad.addColorStop(0.45, `rgba(186, 230, 253, ${(0.12 * beamPower).toFixed(3)})`);
+        spotGrad.addColorStop(1, "rgba(2, 8, 20, 0)");
+        ctx.fillStyle = spotGrad;
+        ctx.beginPath();
+        ctx.moveTo(-46, 14);
+        ctx.lineTo(-470, 245);
+        ctx.lineTo(-340, 395);
+        ctx.lineTo(-38, 22);
+        ctx.closePath();
+        ctx.fill();
+
+        // Headlamp flare at lens
+        const flare = ctx.createRadialGradient(-46, 16, 1, -46, 16, 32);
+        flare.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * beamPower).toFixed(3)})`);
+        flare.addColorStop(0.35, `rgba(56, 189, 248, ${(0.55 * beamPower).toFixed(3)})`);
+        flare.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = flare;
+        ctx.beginPath();
+        ctx.arc(-46, 16, 32, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Sleek silhouetted research submersible hull (Triton / Alvin inspired)
+        ctx.globalAlpha = clamp01(beamPower * 1.25);
+        ctx.fillStyle = "#0b172a";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+        ctx.lineWidth = 1.6;
+
+        // Upper buoyancy fairing
+        ctx.beginPath();
+        ctx.moveTo(-58, -4);
+        ctx.bezierCurveTo(-50, -34, 24, -38, 66, -24);
+        ctx.lineTo(84, -8);
+        ctx.lineTo(84, 16);
+        ctx.lineTo(48, 28);
+        ctx.lineTo(-38, 28);
+        ctx.bezierCurveTo(-58, 24, -64, 12, -58, -4);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Front acrylic viewport sphere
+        const domeGrad = ctx.createRadialGradient(-44, 6, 2, -40, 8, 22);
+        domeGrad.addColorStop(0, "rgba(186, 230, 253, 0.72)");
+        domeGrad.addColorStop(0.6, "rgba(14, 116, 144, 0.35)");
+        domeGrad.addColorStop(1, "rgba(2, 10, 24, 0.9)");
+        ctx.fillStyle = domeGrad;
+        ctx.beginPath();
+        ctx.arc(-40, 8, 17, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.85)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // Lower landing skids & thruster tail
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.7)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-42, 36);
+        ctx.lineTo(52, 36);
+        ctx.moveTo(-24, 28);
+        ctx.lineTo(-28, 36);
+        ctx.moveTo(30, 28);
+        ctx.lineTo(34, 36);
+        ctx.stroke();
+
+        // Beacon strobe on sail fin
+        const beacon = 0.55 + 0.45 * Math.sin(t * 7.5);
+        ctx.fillStyle = `rgba(251, 191, 36, ${beacon.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(8, -36, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function draw(t) {
+        const depthM = sampleDepthM(t);
+        // Camera top Y so surface is near top at t=0 and descends continuously
+        const camY = depthToWorldY(depthM) - 180;
+
+        // Optical sunlight penetration (Beer-Lambert curve: 100% at 0m -> ~1% at 200m -> 0% at 1000m)
+        let lightPct = 0;
+        if (depthM <= 200) {
+          const u = depthM / 200;
+          lightPct = 100 * Math.pow(0.012, Math.pow(u, 0.88));
+        } else if (depthM < 1000) {
+          const u = (depthM - 200) / 800;
+          lightPct = 1.2 * Math.pow(1 - u, 2.2);
+        } else {
+          lightPct = 0;
+        }
+        if (depthM >= 985) lightPct = 0;
+
+        // Visual normalized bar fraction (log-scaled so both 0..200m and 200..1000m are vividly felt)
+        const barFrac = depthM >= 985
+          ? 0
+          : depthM <= 200
+            ? lerp(1.0, 0.24, depthM / 200)
+            : lerp(0.24, 0, (depthM - 200) / 785);
+
+        // Update DOM light telemetry readouts
+        if (lightPct >= 10) {
+          lightPctEl.textContent = `${Math.round(lightPct)}%`;
+          lightPctEl.style.color = "#fbbf24";
+        } else if (lightPct > 0.05) {
+          lightPctEl.textContent = `${lightPct.toFixed(1).replace(".", ",")}%`;
+          lightPctEl.style.color = "#38bdf8";
+        } else {
+          lightPctEl.textContent = "0,0%";
+          lightPctEl.style.color = "#94a3b8";
+        }
+        depthChipEl.textContent = depthM < 2 ? "0 m" : `-${fmtDots(depthM)} m`;
+        barFillEl.style.transform = `scaleX(${Math.max(0.002, barFrac).toFixed(4)})`;
+
+        if (depthM < 200) {
+          zoneTitleEl.textContent = "TẦNG ÁNH SÁNG";
+          zoneLatinEl.textContent = "EPIPELAGIC";
+          meterCardEl.style.borderLeftColor = "#fbbf24";
+          bioStatusEl.textContent = "Quang hợp & Đàn cá nổi";
+        } else if (depthM < 985) {
+          zoneTitleEl.textContent = "TẦNG CHẠNG VẠNG";
+          zoneLatinEl.textContent = "MESOPELAGIC";
+          meterCardEl.style.borderLeftColor = "#38bdf8";
+          bioStatusEl.textContent = "Cá nhà táng & Sinh vật phát quang";
+        } else {
+          zoneTitleEl.textContent = "BÓNG TỐI TUYỆT ĐỐI";
+          zoneLatinEl.textContent = "BATHYPELAGIC · 0% SUN";
+          meterCardEl.style.borderLeftColor = "#6366f1";
+          bioStatusEl.textContent = "Hoàn toàn không có ánh nắng";
+        }
+
+        // Thermocline temperature drop: 26°C at 0m -> 15°C at 200m -> 4°C at 1000m
+        const tempC = depthM <= 200
+          ? lerp(26.0, 14.5, depthM / 200)
+          : lerp(14.5, 4.0, clamp01((depthM - 200) / 800));
+        tempValEl.textContent = `${tempC.toFixed(1).replace(".", ",")}°C`;
+
+        // 1. Dynamic Ocean Water Column Gradient
+        const pal = sampleWaterPalette(depthM);
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, 1080);
+        bgGrad.addColorStop(0, rgbStr(pal.top));
+        bgGrad.addColorStop(0.48, rgbStr(pal.mid));
+        bgGrad.addColorStop(1, rgbStr(pal.bot));
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1920, 1080);
+
+        // 2. Volumetric Sunlight God-Rays (fade completely to 0 by 1000m)
+        const sunIntensity = depthM >= 980 ? 0 : Math.pow(1 - clamp01(depthM / 980), 1.85);
+        if (sunIntensity > 0.004) {
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          const surfY = 0 - camY;
+          for (let i = 0; i < rays.length; i++) {
+            const r = rays[i];
+            const shimmer = 0.72 + 0.28 * Math.sin(t * r.speed + r.phase);
+            const alpha = r.intensity * sunIntensity * shimmer;
+            const y0 = Math.min(-40, surfY - 40);
+            const y1 = surfY + r.length;
+            if (y1 < 0) continue;
+
+            const g = ctx.createLinearGradient(r.xTop, y0, r.xTop + r.tilt, y1);
+            g.addColorStop(0, `rgba(186, 230, 253, ${(alpha * 1.35).toFixed(3)})`);
+            g.addColorStop(0.42, `rgba(56, 189, 248, ${(alpha * 0.7).toFixed(3)})`);
+            g.addColorStop(1, "rgba(14, 116, 144, 0)");
+
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(r.xTop - r.widthTop * 0.5, y0);
+            ctx.lineTo(r.xTop + r.widthTop * 0.5, y0);
+            ctx.lineTo(r.xTop + r.tilt + r.spread * 0.5, y1);
+            ctx.lineTo(r.xTop + r.tilt - r.spread * 0.5, y1);
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // 3. Shimmering Ocean Surface Seen From Below (worldY ~ 0, visible early in descent)
+        const surfaceScreenY = 26 - camY;
+        if (surfaceScreenY > -240 && surfaceScreenY < 600) {
+          ctx.save();
+          // Bright Snell's window glow at surface center
+          const snell = ctx.createRadialGradient(980, surfaceScreenY - 30, 30, 980, surfaceScreenY + 20, 760);
+          snell.addColorStop(0, "rgba(224, 242, 254, 0.75)");
+          snell.addColorStop(0.38, "rgba(56, 189, 248, 0.34)");
+          snell.addColorStop(1, "rgba(14, 116, 144, 0)");
+          ctx.fillStyle = snell;
+          ctx.fillRect(0, Math.max(0, surfaceScreenY - 220), 1920, 360);
+
+          // Layered translucent under-surface waves
+          for (let w = 0; w < 3; w++) {
+            ctx.beginPath();
+            const baseY = surfaceScreenY + w * 22;
+            ctx.moveTo(0, baseY - 220);
+            for (let x = 0; x <= 1920; x += 24) {
+              const wy =
+                baseY +
+                Math.sin(x * 0.0085 + t * (1.8 + w * 0.45) + w * 1.4) * (15 - w * 3) +
+                Math.cos(x * 0.019 - t * 1.2 + w) * 6;
+              ctx.lineTo(x, wy);
+            }
+            ctx.lineTo(1920, baseY - 220);
+            ctx.closePath();
+            ctx.fillStyle = w === 0
+              ? "rgba(224, 242, 254, 0.44)"
+              : w === 1
+                ? "rgba(125, 211, 252, 0.25)"
+                : "rgba(56, 189, 248, 0.14)";
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // 4. Pelagic Schooling Fish Silhouettes (0..200m sunlit zone)
+        for (let i = 0; i < fishes.length; i++) {
+          const f = fishes[i];
+          const sy = f.y0 - camY;
+          if (sy < -80 || sy > 1160) continue;
+          const sx = ((f.x0 + f.dir * f.speed * t) % 2100 + 2100) % 2100 - 100;
+          drawFish(sx, sy, f.size, f.dir, t * 7.2 + f.phase, f.alpha * clamp01(0.35 + sunIntensity));
+        }
+
+        // 5. Rising Silver Sunlit Micro-Bubbles
+        for (let i = 0; i < bubbles.length; i++) {
+          const b = bubbles[i];
+          const wy = b.y0 - b.vy * t;
+          const sy = wy - camY;
+          if (sy < -20 || sy > 1100) continue;
+          const sx = b.x + Math.sin(t * 2.1 + b.phase) * b.wobbleAmp;
+          const visAlpha = b.alpha * clamp01(0.18 + sunIntensity * 0.9);
+          ctx.strokeStyle = `rgba(224, 242, 254, ${visAlpha.toFixed(3)})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.arc(sx, sy, b.r, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(248, 250, 252, ${(visAlpha * 0.85).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sx - b.r * 0.3, sy - b.r * 0.3, Math.max(0.7, b.r * 0.28), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 6. Hero Fauna: Majestic Sperm Whale gliding diagonally through Twilight Zone (~280..880m)
+        {
+          // Stays cleanly in open water column (x=660..1400, screenY=440..620) away from left cards & right HUD
+          const whaleProgress = (t - 2.9) / 3.4;
+          const whaleWorldX = lerp(660, 1410, whaleProgress);
+          const whaleWorldY = lerp(1360, 2660, whaleProgress);
+          const whaleScreenY = whaleWorldY - camY;
+          if (whaleProgress > -0.15 && whaleProgress < 1.15 && whaleScreenY > -240 && whaleScreenY < 1300) {
+            const fadeIn = smoothstep((t - 2.95) / 0.75);
+            const fadeOut = 1 - smoothstep((t - 5.45) / 0.85);
+            drawSpermWhale(whaleWorldX, whaleScreenY, 1.08, 0.22, t, fadeIn * fadeOut * 0.94);
+          }
+        }
+
+        // 7. Deep Twilight Bioluminescent Jellyfish & Lantern Dots
+        const bioWake = smoothstep((depthM - 320) / 380);
+        if (bioWake > 0.01) {
+          for (let i = 0; i < jellies.length; i++) {
+            const j = jellies[i];
+            const sy = j.y - camY + Math.sin(t * 1.1 + j.phase) * 18;
+            if (sy < -140 || sy > 1220) continue;
+            drawJellyfish(j.x, sy, j.scale, t, j.phase, j.color, bioWake * 0.88);
+          }
+
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          for (let i = 0; i < biolum.length; i++) {
+            const p = biolum[i];
+            const sy = p.y - camY + p.vy * t;
+            if (sy < -30 || sy > 1110) continue;
+            const sx = p.x + p.vx * t;
+            const pulse = 0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(t * p.speed + p.phase), 2);
+            const alpha = bioWake * pulse * 0.85;
+            const col = p.hueCyan ? [34, 211, 238] : [167, 139, 250];
+
+            const g = ctx.createRadialGradient(sx, sy, 0.5, sx, sy, p.r * 5.2);
+            g.addColorStop(0, rgbStr([248, 250, 252], alpha));
+            g.addColorStop(0.35, rgbStr(col, alpha * 0.75));
+            g.addColorStop(1, rgbStr(col, 0));
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(sx, sy, p.r * 5.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        // 8. Drifting Vertical Marine Snow across 3 parallax layers
+        for (let i = 0; i < snow.length; i++) {
+          const s = snow[i];
+          const sy = ((s.y - camY * s.parallax + s.vy * t) % 1160 + 1160) % 1160 - 40;
+          const sx = ((s.x + s.vx * t + Math.sin(t * 0.9 + s.phase) * 8) % 1800 + 1800) % 1800;
+          const dimFactor = lerp(0.55, 0.28, clamp01(depthM / 1000));
+          ctx.fillStyle = `rgba(203, 213, 225, ${(s.alpha * dimFactor).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 9. Zone Boundary Lines sliding upward across viewport
+        // -200m line (worldY = 880)
+        const y200 = depthToWorldY(200) - camY + 360;
+        drawZoneBoundary(
+          y200,
+          "-200 m · HẾT TẦNG ÁNH SÁNG (EPIPELAGIC)",
+          "ÁNH NẮNG GIẢM CÒN ~1% · KẾT THÚC VÙNG QUANG HỢP",
+          [56, 189, 248],
+          1
+        );
+
+        // -1.000m line (worldY = 2680)
+        const y1000 = depthToWorldY(1000) - camY + 360;
+        drawZoneBoundary(
+          y1000,
+          "-1.000 m · BÓNG TỐI TUYỆT ĐỐI (0% ÁNH SÁNG)",
+          "TIA SÁNG CUỐI CÙNG TẮT LỊM · TIẾN VÀO TẦNG TỐI ĐEN",
+          [251, 191, 36],
+          1
+        );
+
+        // 10. Descending Submersible with Headlamp Beam waking up as sunlight dies (-850m -> -1095m)
+        const subAppear = smoothstep((t - 5.55) / 1.25);
+        if (subAppear > 0.01) {
+          const subT = smoothstep((t - 5.55) / (DUR - 5.55));
+          const subX = lerp(1150, 1030, subT);
+          const subY = lerp(460, 565, subT);
+          drawSubmersible(subX, subY, subAppear, t);
+        }
+
+        // 11. Subtle abyssal edge vignette for cinematic framing
+        const vig = ctx.createRadialGradient(900, 520, 420, 900, 520, 1180);
+        vig.addColorStop(0, "rgba(2, 6, 18, 0)");
+        vig.addColorStop(1, `rgba(2, 6, 18, ${(0.34 + 0.36 * clamp01(depthM / 1000)).toFixed(3)})`);
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 0, 1920, 1080);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
+      tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(state.t) }, 0);
+
+      tl.fromTo("#s02-meter-card", { opacity: 0.7, y: -14 }, { opacity: 1, y: 0, duration: 0.65, ease: "power3.out" }, 0);
+      tl.fromTo("#s02-bio-card", { opacity: 0.55, y: 14 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 0.12);
+
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-02"] = tl;
+    })();
+  </script>
+</template>

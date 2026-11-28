@@ -1,0 +1,901 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #s06-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #s06-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+      background: #091420;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #F5EDE0;
+    }
+    #s06-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+    #s06-text-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 24% 22%, rgba(5, 11, 18, 0.72) 0%, rgba(5, 11, 18, 0.25) 42%, rgba(5, 11, 18, 0) 68%),
+        radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 56%, rgba(4, 9, 15, 0.56) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    #s06-header {
+      position: absolute;
+      left: 110px;
+      top: 100px;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 4;
+    }
+    #s06-kicker {
+      margin: 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+      color: #D8A348;
+      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85);
+    }
+    #s06-rule {
+      width: 210px;
+      height: 2px;
+      background: linear-gradient(90deg, #D8A348 0%, rgba(216, 163, 72, 0.15) 100%);
+      transform-origin: 0% 50%;
+    }
+    #s06-quote {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 60px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: #F5EDE0;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9);
+    }
+    .s06-qw {
+      display: inline-block;
+      margin-right: 16px;
+      opacity: 0;
+    }
+    #s06-qw-4 {
+      margin-right: 0;
+    }
+    #s06-archival-badge {
+      position: absolute;
+      right: 120px;
+      top: 100px;
+      box-sizing: border-box;
+      padding: 12px 14px 14px 14px;
+      background: rgba(9, 17, 27, 0.90);
+      border: 1px solid rgba(216, 163, 72, 0.48);
+      border-radius: 4px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      z-index: 4;
+    }
+    #s06-archival-img {
+      width: 340px;
+      height: 210px;
+      object-fit: cover;
+      object-position: 50% 48%;
+      display: block;
+      border: 1px solid rgba(245, 237, 224, 0.18);
+    }
+    #s06-archival-label {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      color: #D8A348;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-06" data-width="1920" data-height="1080">
+    <div id="s06-stage" class="clip" data-start="0" data-duration="6.009">
+      <div id="s06-box">
+        <canvas id="s06-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+        <div id="s06-text-scrim" data-layout-ignore></div>
+
+        <div id="s06-header">
+          <p id="s06-kicker">00:20 · BOONG XUỒNG CỨU SINH</p>
+          <div id="s06-rule"></div>
+          <h1 id="s06-quote">
+            <span id="s06-qw-0" class="s06-qw">“ANH</span><span id="s06-qw-1" class="s06-qw">NHẢY,</span><span id="s06-qw-2" class="s06-qw">EM</span><span id="s06-qw-3" class="s06-qw">CŨNG</span><span id="s06-qw-4" class="s06-qw">NHẢY”</span>
+          </h1>
+        </div>
+
+        <div id="s06-archival-badge">
+          <img
+            id="s06-archival-img"
+            src="assets/media/archival/titanic-lifeboat-1912.jpg"
+            alt="Xuồng cứu sinh Titanic năm 1912"
+          />
+          <p id="s06-archival-label">XUỒNG CỨU SINH · 1912</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const s06Canvas = document.getElementById("s06-canvas");
+    const s06Ctx = s06Canvas.getContext("2d");
+
+    function s06Rand(seed) {
+      let s = (seed * 1664525 + 1013904223) >>> 0;
+      s ^= s >>> 13;
+      s = Math.imul(s, 0x5bd1e995) >>> 0;
+      s ^= s >>> 15;
+      return (s >>> 0) / 4294967296;
+    }
+
+    const s06Stars = Array.from({ length: 110 }, (_, i) => ({
+      x: s06Rand(i * 7 + 11) * 1920,
+      y: s06Rand(i * 7 + 12) * 520,
+      r: 0.7 + s06Rand(i * 7 + 13) * 1.5,
+      phase: s06Rand(i * 7 + 14) * Math.PI * 2,
+      speed: 1.2 + s06Rand(i * 7 + 15) * 2.1,
+      a: 0.35 + s06Rand(i * 7 + 16) * 0.55
+    }));
+
+    const s06FlareSparks = Array.from({ length: 40 }, (_, i) => {
+      const ang = (i / 40) * Math.PI * 2 + (s06Rand(i * 9 + 201) - 0.5) * 0.25;
+      const spd = 65 + s06Rand(i * 9 + 202) * 155;
+      return {
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 35,
+        r: 1.6 + s06Rand(i * 9 + 203) * 2.8,
+        drag: 0.75 + s06Rand(i * 9 + 204) * 0.5,
+        gravity: 34 + s06Rand(i * 9 + 205) * 26,
+        warm: s06Rand(i * 9 + 206) > 0.25,
+        flickerPhase: s06Rand(i * 9 + 207) * 6.28
+      };
+    });
+
+    const s06SeaMist = Array.from({ length: 12 }, (_, i) => ({
+      x: s06Rand(i * 11 + 401) * 1650,
+      y: 720 + s06Rand(i * 11 + 402) * 170,
+      w: 280 + s06Rand(i * 11 + 403) * 420,
+      h: 28 + s06Rand(i * 11 + 404) * 40,
+      speed: 14 + s06Rand(i * 11 + 405) * 18,
+      a: 0.06 + s06Rand(i * 11 + 406) * 0.09
+    }));
+
+    const s06Grain = Array.from({ length: 240 }, (_, i) => ({
+      x: s06Rand(i * 13 + 601) * 1920,
+      y: s06Rand(i * 13 + 602) * 1080,
+      r: 0.8 + s06Rand(i * 13 + 603) * 1.1,
+      a: 0.02 + s06Rand(i * 13 + 604) * 0.025,
+      light: s06Rand(i * 13 + 605) > 0.5
+    }));
+
+    function s06DrawFlare(ctx, t) {
+      const launchT = 0.8;
+      const burstT = 1.9;
+      const sx = 980;
+      const sy = 540;
+      const bx = 1045;
+      const by = 185;
+
+      // Ambient sky reflection from flare burst
+      let burstGlow = 0;
+      if (t >= burstT) {
+        const dt = t - burstT;
+        burstGlow = Math.exp(-dt * 1.45) * 0.42 + Math.exp(-dt * 8.0) * 0.45;
+      } else if (t >= launchT) {
+        burstGlow = 0.08;
+      }
+
+      if (burstGlow > 0.01) {
+        const skyBloom = ctx.createRadialGradient(bx, by, 10, bx, by, 760);
+        skyBloom.addColorStop(0, `rgba(255, 232, 165, ${(burstGlow * 0.65).toFixed(3)})`);
+        skyBloom.addColorStop(0.32, `rgba(216, 152, 64, ${(burstGlow * 0.28).toFixed(3)})`);
+        skyBloom.addColorStop(1, "rgba(216, 152, 64, 0)");
+        ctx.fillStyle = skyBloom;
+        ctx.fillRect(0, 0, 1920, 920);
+      }
+
+      // Rocket ascent trail (t = 0.8 .. 1.9)
+      if (t >= launchT && t < burstT + 1.4) {
+        const u = Math.min(1, (t - launchT) / (burstT - launchT));
+        const easeU = 1 - Math.pow(1 - u, 1.4);
+        const rx = sx + (bx - sx) * easeU + Math.sin(easeU * Math.PI) * 28;
+        const ry = sy + (by - sy) * easeU;
+        const trailAlpha = t < burstT ? 0.78 : Math.max(0, 0.78 * (1 - (t - burstT) / 1.4));
+
+        // Wispy smoke ribbon behind rocket
+        ctx.strokeStyle = `rgba(210, 222, 235, ${(trailAlpha * 0.42).toFixed(3)})`;
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.quadraticCurveTo(sx + 52, (sy + by) * 0.52, rx, ry);
+        ctx.stroke();
+
+        if (t < burstT) {
+          const tipG = ctx.createRadialGradient(rx, ry, 1, rx, ry, 28);
+          tipG.addColorStop(0, "rgba(255, 250, 230, 1)");
+          tipG.addColorStop(0.4, "rgba(248, 186, 84, 0.7)");
+          tipG.addColorStop(1, "rgba(248, 186, 84, 0)");
+          ctx.fillStyle = tipG;
+          ctx.beginPath();
+          ctx.arc(rx, ry, 28, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Burst starburst + falling sparks with smoke trails (t >= 1.9)
+      if (t >= burstT) {
+        const dt = t - burstT;
+        const coreR = 24 + Math.exp(-dt * 4.5) * 85;
+        const coreA = Math.exp(-dt * 0.9);
+        const coreG = ctx.createRadialGradient(bx, by, 2, bx, by, coreR);
+        coreG.addColorStop(0, `rgba(255, 252, 238, ${coreA.toFixed(3)})`);
+        coreG.addColorStop(0.35, `rgba(245, 195, 92, ${(coreA * 0.7).toFixed(3)})`);
+        coreG.addColorStop(1, "rgba(245, 195, 92, 0)");
+        ctx.fillStyle = coreG;
+        ctx.beginPath();
+        ctx.arc(bx, by, coreR, 0, Math.PI * 2);
+        ctx.fill();
+
+        for (let i = 0; i < s06FlareSparks.length; i++) {
+          const sp = s06FlareSparks[i];
+          const life = 4.2;
+          if (dt <= life) {
+            const k = dt / life;
+            const dragFactor = (1 - Math.exp(-sp.drag * dt)) / sp.drag;
+            const px = bx + sp.vx * dragFactor;
+            const py = by + sp.vy * dragFactor + 0.5 * sp.gravity * dt * dt;
+
+            // Previous point for delicate smoke/ember tail
+            const dtPrev = Math.max(0, dt - 0.18);
+            const dragPrev = (1 - Math.exp(-sp.drag * dtPrev)) / sp.drag;
+            const px0 = bx + sp.vx * dragPrev;
+            const py0 = by + sp.vy * dragPrev + 0.5 * sp.gravity * dtPrev * dtPrev;
+
+            const flicker = 0.72 + 0.28 * Math.sin(t * 14 + sp.flickerPhase);
+            const alpha = Math.max(0, (1 - Math.pow(k, 1.35)) * flicker);
+
+            ctx.strokeStyle = `rgba(215, 210, 200, ${(alpha * 0.36).toFixed(3)})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(px0, py0);
+            ctx.lineTo(px, py);
+            ctx.stroke();
+
+            ctx.fillStyle = sp.warm
+              ? `rgba(255, 216, 128, ${alpha.toFixed(3)})`
+              : `rgba(255, 248, 228, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(px, py, sp.r * (1 - k * 0.35), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+      return burstGlow;
+    }
+
+    function s06DrawFigures(ctx, t, flareGlow) {
+      // Backlit golden pool behind Clara & Arthur (around x=1160..1310, y=560..750 in deck coords)
+      const embraceProgress = Math.max(0, Math.min(1, (t - 2.2) / 2.4));
+      const easeEmbrace = 1 - Math.pow(1 - embraceProgress, 2.5);
+      const windWave = Math.sin(t * 2.5);
+      const windWave2 = Math.cos(t * 3.1);
+
+      // Warm backlit halo behind the couple on the railing
+      const coupleHalo = ctx.createRadialGradient(1235, 635, 16, 1235, 635, 210);
+      coupleHalo.addColorStop(0, "rgba(255, 212, 130, 0.56)");
+      coupleHalo.addColorStop(0.42, "rgba(216, 163, 72, 0.24)");
+      coupleHalo.addColorStop(1, "rgba(216, 163, 72, 0)");
+      ctx.fillStyle = coupleHalo;
+      ctx.beginPath();
+      ctx.arc(1235, 635, 210, 0, Math.PI * 2);
+      ctx.fill();
+
+      // --- ARTHUR (Right side on teak deck, leaning forward with outstretched arms) ---
+      ctx.save();
+      ctx.translate(1262 - easeEmbrace * 12, 748);
+      ctx.scale(1.18, 1.18);
+
+      // Ground shadow
+      ctx.fillStyle = "rgba(4, 6, 10, 0.65)";
+      ctx.beginPath();
+      ctx.ellipse(-6, 4, 42, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Trousers & boots planted solidly on deck
+      ctx.fillStyle = "#090B0F";
+      ctx.beginPath();
+      ctx.moveTo(-14, -90);
+      ctx.lineTo(-26, -2);
+      ctx.lineTo(-8, 0);
+      ctx.lineTo(4, -75);
+      ctx.lineTo(22, 0);
+      ctx.lineTo(40, -2);
+      ctx.lineTo(22, -92);
+      ctx.closePath();
+      ctx.fill();
+
+      // Dark tweed/wool overcoat torso leaning left
+      const arthurCoat = ctx.createLinearGradient(-35, -185, 38, -50);
+      arthurCoat.addColorStop(0, "#1D1B1C");
+      arthurCoat.addColorStop(1, "#090B0F");
+      ctx.fillStyle = arthurCoat;
+      ctx.beginPath();
+      ctx.moveTo(-28, -172);
+      ctx.quadraticCurveTo(-8, -184, 24, -170);
+      ctx.quadraticCurveTo(38, -130, 34, -58);
+      ctx.lineTo(-24, -64);
+      ctx.quadraticCurveTo(-30, -120, -28, -172);
+      ctx.closePath();
+      ctx.fill();
+
+      // Golden rim highlight on Arthur's back & collar
+      ctx.strokeStyle = `rgba(246, 190, 96, ${(0.62 + flareGlow * 0.25).toFixed(3)})`;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(22, -172);
+      ctx.quadraticCurveTo(36, -135, 33, -64);
+      ctx.stroke();
+
+      // Arthur's head & tousled hair in profile looking left
+      ctx.fillStyle = "#0B0C10";
+      ctx.beginPath();
+      ctx.ellipse(-8, -192, 17, 20, -0.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-22, -200);
+      ctx.quadraticCurveTo(-10, -220, 12, -208);
+      ctx.quadraticCurveTo(20, -195, 10, -182);
+      ctx.closePath();
+      ctx.fill();
+      // Warm rim on brow & hair (subtle chiaroscuro facing golden lantern)
+      ctx.strokeStyle = "rgba(255, 212, 134, 0.45)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(-6, -194, 16.5, -0.55, 0.48);
+      ctx.stroke();
+
+      // Arthur's outstretched arms reaching across rail to Clara
+      ctx.fillStyle = "#0B0C10";
+      ctx.beginPath();
+      ctx.moveTo(-22, -162);
+      ctx.quadraticCurveTo(-56, -150, -88, -136);
+      ctx.lineTo(-84, -122);
+      ctx.quadraticCurveTo(-50, -134, -18, -142);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-14, -148);
+      ctx.quadraticCurveTo(-52, -124, -78, -110);
+      ctx.lineTo(-72, -98);
+      ctx.quadraticCurveTo(-42, -112, -8, -130);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // --- CLARA (Stepping back over the open boarding gate into Arthur's arms) ---
+      ctx.save();
+      const claraX = 1148 + easeEmbrace * 24;
+      const claraY = 744 - (1 - easeEmbrace) * 14;
+      ctx.translate(claraX, claraY);
+      ctx.scale(1.18, 1.18);
+
+      // Soft foot shadow
+      ctx.fillStyle = "rgba(4, 6, 10, 0.62)";
+      ctx.beginPath();
+      ctx.ellipse(6, 6, 46, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Flowing Edwardian dark navy wool coat & trailing dress hem
+      const hemFlutter = windWave * 11;
+      const hemFlutter2 = windWave2 * 7;
+      const claraCoat = ctx.createLinearGradient(-48, -172, 34, -10);
+      claraCoat.addColorStop(0, "#122336");
+      claraCoat.addColorStop(0.65, "#0B1420");
+      claraCoat.addColorStop(1, "#070B12");
+      ctx.fillStyle = claraCoat;
+      ctx.beginPath();
+      // Waist & flared long Edwardian coat skirt stepping right
+      ctx.moveTo(-12, -164);
+      ctx.quadraticCurveTo(10, -172, 22, -158);
+      ctx.quadraticCurveTo(18, -128, 12, -118); // slender Edwardian waist
+      ctx.quadraticCurveTo(30, -80, 34, -12);
+      ctx.lineTo(-22, -8);
+      ctx.quadraticCurveTo(-54 + hemFlutter, -38, -58 + hemFlutter, -72 + hemFlutter2 * 0.4);
+      ctx.quadraticCurveTo(-36, -104, -14, -124);
+      ctx.quadraticCurveTo(-22, -142, -12, -164);
+      ctx.closePath();
+      ctx.fill();
+
+      // Left leg stepping forward onto deck, right trailing foot over lower rail
+      ctx.fillStyle = "#080A0E";
+      ctx.beginPath();
+      ctx.moveTo(4, -22);
+      ctx.lineTo(14, 2);
+      ctx.lineTo(28, 2);
+      ctx.lineTo(18, -22);
+      ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(-26, -34);
+      ctx.lineTo(-42 + easeEmbrace * 14, -8);
+      ctx.lineTo(-28 + easeEmbrace * 14, -4);
+      ctx.lineTo(-14, -28);
+      ctx.closePath();
+      ctx.fill();
+
+      // Golden rim light on Clara's coat edge & shoulder facing the lantern
+      ctx.strokeStyle = `rgba(255, 214, 132, ${(0.76 + flareGlow * 0.2).toFixed(3)})`;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(20, -160);
+      ctx.quadraticCurveTo(14, -126, 20, -90);
+      ctx.quadraticCurveTo(30, -50, 33, -14);
+      ctx.stroke();
+
+      // Cool blue moonlight edge on Clara's wind-swept back coat hem
+      ctx.strokeStyle = "rgba(137, 185, 209, 0.55)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-14, -124);
+      ctx.quadraticCurveTo(-48 + hemFlutter, -80, -56 + hemFlutter, -70);
+      ctx.stroke();
+
+      // Clara's wavy auburn-brown Edwardian hair (updo + loose wind curls)
+      ctx.fillStyle = "#190C09";
+      ctx.beginPath();
+      ctx.ellipse(4, -184, 15, 18, 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      // Back bun & wind-blown curls
+      ctx.beginPath();
+      ctx.ellipse(-11, -186, 11, 12, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#3E1B13";
+      ctx.lineWidth = 3.2;
+      ctx.beginPath();
+      ctx.moveTo(-16, -184);
+      ctx.quadraticCurveTo(-30 + windWave * 5, -172, -36 + windWave * 8, -158);
+      ctx.stroke();
+
+      // Warm backlit highlight along Clara's forehead, nose & hair contour
+      ctx.strokeStyle = "rgba(255, 224, 160, 0.48)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(4, -184, 14.5, -0.6, 0.52);
+      ctx.stroke();
+
+      // Clara's arm reaching around Arthur's shoulder & clasped hand
+      ctx.fillStyle = "#0C1520";
+      ctx.beginPath();
+      ctx.moveTo(14, -158);
+      ctx.quadraticCurveTo(44, -166, 74 - easeEmbrace * 8, -156);
+      ctx.lineTo(72 - easeEmbrace * 8, -144);
+      ctx.quadraticCurveTo(42, -150, 12, -144);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function s06Draw(t) {
+      const ctx = s06Ctx;
+      ctx.clearRect(0, 0, 1920, 1080);
+
+      // 1. Deep North Atlantic Midnight Sky
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 820);
+      skyGrad.addColorStop(0, "#040A12");
+      skyGrad.addColorStop(0.55, "#091420");
+      skyGrad.addColorStop(1, "#12263A");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, 1920, 1080);
+
+      // 2. Twinkling stars
+      for (let i = 0; i < s06Stars.length; i++) {
+        const st = s06Stars[i];
+        const tw = 0.45 + 0.55 * Math.sin(t * st.speed + st.phase);
+        ctx.fillStyle = `rgba(220, 236, 248, ${(st.a * tw).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Distress Rocket Flare (launch t=0.8s, burst t=1.9s)
+      const flareGlow = s06DrawFlare(ctx, t);
+
+      // 4. Distant dark Atlantic Ocean & shimmer
+      const seaY = 665;
+      const seaGrad = ctx.createLinearGradient(0, seaY, 0, 1080);
+      seaGrad.addColorStop(0, "#0A1B2B");
+      seaGrad.addColorStop(0.35, "#07131E");
+      seaGrad.addColorStop(1, "#03080E");
+      ctx.fillStyle = seaGrad;
+      ctx.fillRect(0, seaY, 1920, 1080 - seaY);
+
+      // Subtle flare & moonlight shimmer lines on ocean
+      for (let i = 0; i < 22; i++) {
+        const wy = seaY + 14 + i * 16;
+        const wx = 320 + ((i * 197 + t * (12 + (i % 4) * 5)) % 920);
+        const ww = 65 + (i % 5) * 28;
+        const wa = 0.08 + flareGlow * 0.18;
+        ctx.fillStyle = flareGlow > 0.1
+          ? `rgba(245, 200, 120, ${wa.toFixed(3)})`
+          : `rgba(137, 185, 209, ${(wa * 0.85).toFixed(3)})`;
+        ctx.fillRect(wx, wy, ww, 2);
+      }
+
+      // 5. Tilted Ship Boat Deck & Superstructure (6.0 deg -> 9.5 deg smoothly)
+      const tiltDeg = 6.0 + (t / 6.009) * 3.5;
+      const tiltRad = (tiltDeg * Math.PI) / 180;
+
+      ctx.save();
+      ctx.translate(1320, 740);
+      ctx.rotate(tiltRad);
+      ctx.translate(-1320, -740);
+
+      // Towering aft funnel & rigging stays behind boat deck (right side)
+      ctx.save();
+      const funnelGrad = ctx.createLinearGradient(1420, 160, 1620, 560);
+      funnelGrad.addColorStop(0, "#0C1219");
+      funnelGrad.addColorStop(0.7, "#16202C");
+      funnelGrad.addColorStop(1, "#0A1017");
+      ctx.fillStyle = funnelGrad;
+      ctx.beginPath();
+      ctx.moveTo(1430, 540);
+      ctx.lineTo(1472, 130);
+      ctx.lineTo(1608, 130);
+      ctx.lineTo(1570, 540);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle ochre/black band reflection on funnel
+      ctx.fillStyle = `rgba(216, 163, 72, ${(0.08 + flareGlow * 0.14).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.moveTo(1462, 235);
+      ctx.lineTo(1599, 235);
+      ctx.lineTo(1589, 345);
+      ctx.lineTo(1451, 345);
+      ctx.closePath();
+      ctx.fill();
+
+      // Rigging guy wires
+      ctx.strokeStyle = "rgba(137, 185, 209, 0.25)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(1470, 165);
+      ctx.lineTo(1080, 495);
+      ctx.moveTo(1466, 205);
+      ctx.lineTo(1190, 505);
+      ctx.moveTo(1602, 175);
+      ctx.lineTo(1820, 480);
+      ctx.stroke();
+      ctx.restore();
+
+      // Welin Davits & Lowered Wooden Lifeboat (left side of tilted deck)
+      const boatSway = Math.sin(t * 1.45) * 8;
+      // Curved steel Welin davit arms
+      ctx.strokeStyle = "#5B7487";
+      ctx.lineWidth = 10;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(765, 680);
+      ctx.quadraticCurveTo(752, 535, 650, 515);
+      ctx.moveTo(875, 680);
+      ctx.quadraticCurveTo(862, 535, 765, 515);
+      ctx.stroke();
+
+      // Block-and-tackle ropes down to lifeboat
+      ctx.strokeStyle = "rgba(210, 224, 235, 0.55)";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(650, 518);
+      ctx.lineTo(548 + boatSway, 728);
+      ctx.moveTo(765, 518);
+      ctx.lineTo(712 + boatSway, 728);
+      ctx.stroke();
+
+      // Lowered Wooden Lifeboat Silhouette (painted moonlight/shadow gouache hull, left-lower)
+      ctx.save();
+      ctx.translate(630 + boatSway, 738);
+      ctx.rotate(-tiltRad * 0.65); // boat levels slightly on ropes
+      const boatHull = ctx.createLinearGradient(0, -16, 0, 28);
+      boatHull.addColorStop(0, "#6E8EA3");
+      boatHull.addColorStop(0.45, "#284156");
+      boatHull.addColorStop(1, "#0B1622");
+      ctx.fillStyle = boatHull;
+      ctx.beginPath();
+      ctx.moveTo(-124, -14);
+      ctx.quadraticCurveTo(0, -5, 124, -14);
+      ctx.quadraticCurveTo(100, 24, 0, 28);
+      ctx.quadraticCurveTo(-100, 24, -124, -14);
+      ctx.closePath();
+      ctx.fill();
+      // Wooden gunwale rim & thwarts
+      ctx.strokeStyle = "rgba(216, 178, 114, 0.45)";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(-122, -13);
+      ctx.quadraticCurveTo(0, -4, 122, -13);
+      ctx.stroke();
+      // Silhouetted passengers, standing stern officer & poised oars
+      ctx.fillStyle = "#080E15";
+      for (let p = -78; p <= 74; p += 20) {
+        const isOfficer = p === 54;
+        const headY = isOfficer ? -34 : -22 - (p % 15 === 0 ? 3 : 0);
+        ctx.beginPath();
+        ctx.arc(p, headY, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(p - 6, headY + 5, 12, isOfficer ? 20 : 12);
+      }
+      ctx.strokeStyle = "rgba(180, 200, 215, 0.42)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-45, -8);
+      ctx.lineTo(-92, 16);
+      ctx.moveTo(-5, -7);
+      ctx.lineTo(-42, 19);
+      ctx.moveTo(35, -8);
+      ctx.lineTo(12, 20);
+      ctx.stroke();
+      ctx.restore();
+
+      // Hull side wall below Boat Deck
+      const hullWallGrad = ctx.createLinearGradient(730, 740, 730, 1060);
+      hullWallGrad.addColorStop(0, "#101822");
+      hullWallGrad.addColorStop(1, "#05090E");
+      ctx.fillStyle = hullWallGrad;
+      ctx.beginPath();
+      ctx.moveTo(730, 742);
+      ctx.lineTo(1960, 742);
+      ctx.lineTo(1960, 1040);
+      ctx.lineTo(750, 1040);
+      ctx.closePath();
+      ctx.fill();
+
+      // Warm lower-deck portholes along exterior hull
+      for (let i = 0; i < 11; i++) {
+        const px = 820 + i * 95;
+        const py = 805;
+        const pg = ctx.createRadialGradient(px, py, 2, px, py, 22);
+        pg.addColorStop(0, "rgba(255, 212, 125, 0.92)");
+        pg.addColorStop(0.35, "rgba(216, 148, 56, 0.32)");
+        pg.addColorStop(1, "rgba(216, 148, 56, 0)");
+        ctx.fillStyle = pg;
+        ctx.beginPath();
+        ctx.arc(px, py, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#FFE5A3";
+        ctx.beginPath();
+        ctx.arc(px, py, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Perspective Teak Wooden Boat Deck Platform
+      const deckGrad = ctx.createLinearGradient(960, 680, 1340, 755);
+      deckGrad.addColorStop(0, "#171C22");
+      deckGrad.addColorStop(0.45, "#2C241B");
+      deckGrad.addColorStop(1, "#12171D");
+      ctx.fillStyle = deckGrad;
+      ctx.beginPath();
+      ctx.moveTo(730, 742);
+      ctx.lineTo(990, 672);
+      ctx.lineTo(1950, 672);
+      ctx.lineTo(1950, 742);
+      ctx.closePath();
+      ctx.fill();
+
+      // Perspective deck plank seams
+      ctx.strokeStyle = "rgba(8, 10, 14, 0.55)";
+      ctx.lineWidth = 1.4;
+      for (let i = 1; i <= 5; i++) {
+        const fy = 672 + i * 11.5;
+        const fx = 990 - i * 42;
+        ctx.beginPath();
+        ctx.moveTo(fx, fy);
+        ctx.lineTo(1950, fy);
+        ctx.stroke();
+      }
+
+      // Mahogany Cabin Promenade Bulkhead Wall
+      const bulkheadGrad = ctx.createLinearGradient(990, 480, 990, 672);
+      bulkheadGrad.addColorStop(0, "#1A191B");
+      bulkheadGrad.addColorStop(1, "#2A2019");
+      ctx.fillStyle = bulkheadGrad;
+      ctx.fillRect(990, 488, 960, 184);
+
+      // White cornice & roof eaves of boat-deck house
+      ctx.fillStyle = "#6F8596";
+      ctx.fillRect(975, 476, 980, 14);
+
+      // Bulkhead windows (amber glow inside First Class foyer)
+      for (let i = 0; i < 6; i++) {
+        const wx = 1045 + i * 142;
+        const wy = 532;
+        ctx.fillStyle = "rgba(255, 198, 105, 0.78)";
+        ctx.fillRect(wx, wy, 48, 64);
+        ctx.strokeStyle = "#181411";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(wx, wy, 48, 64);
+        ctx.beginPath();
+        ctx.moveTo(wx + 24, wy);
+        ctx.lineTo(wx + 24, wy + 64);
+        ctx.moveTo(wx, wy + 32);
+        ctx.lineTo(wx + 48, wy + 32);
+        ctx.stroke();
+
+        // Warm golden floor pool cast from window
+        const floorPool = ctx.createRadialGradient(wx + 24, 682, 8, wx + 24, 705, 95);
+        floorPool.addColorStop(0, "rgba(245, 185, 81, 0.34)");
+        floorPool.addColorStop(1, "rgba(245, 185, 81, 0)");
+        ctx.fillStyle = floorPool;
+        ctx.beginPath();
+        ctx.ellipse(wx + 12, 705, 95, 36, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Two ornate Edwardian wall lanterns casting volumetric golden light cones
+      const lanternXs = [1215, 1495];
+      for (let l = 0; l < lanternXs.length; l++) {
+        const lx = lanternXs[l];
+        const ly = 516;
+        // Volumetric light cone
+        const cone = ctx.createRadialGradient(lx, ly, 6, lx - 10, 675, 250);
+        cone.addColorStop(0, "rgba(255, 224, 145, 0.52)");
+        cone.addColorStop(0.45, "rgba(224, 162, 68, 0.18)");
+        cone.addColorStop(1, "rgba(224, 162, 68, 0)");
+        ctx.fillStyle = cone;
+        ctx.beginPath();
+        ctx.moveTo(lx - 14, ly);
+        ctx.lineTo(lx - 155, 742);
+        ctx.lineTo(lx + 145, 742);
+        ctx.lineTo(lx + 14, ly);
+        ctx.closePath();
+        ctx.fill();
+
+        // Lantern glass core
+        ctx.fillStyle = "#FFF1C4";
+        ctx.beginPath();
+        ctx.arc(lx, ly, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Hero Backlit Silhouetted Couple (Clara & Arthur in golden lantern pool)
+      s06DrawFigures(ctx, t, flareGlow);
+
+      // Foreground Deck Railings & Brass Stanchions (with wide boarding gate at x=1060..1245)
+      ctx.strokeStyle = "#8DA4B5";
+      ctx.lineWidth = 4;
+      for (let rx = 740; rx <= 1880; rx += 68) {
+        if (rx > 1060 && rx < 1245) continue; // step-over rail gap
+        ctx.beginPath();
+        ctx.moveTo(rx, 742);
+        ctx.lineTo(rx, 668);
+        ctx.stroke();
+      }
+      // Horizontal rails left of gap
+      ctx.strokeStyle = "#A9C0D1";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(735, 692);
+      ctx.lineTo(1060, 692);
+      ctx.moveTo(735, 718);
+      ctx.lineTo(1060, 718);
+      // Right of gap
+      ctx.moveTo(1245, 692);
+      ctx.lineTo(1920, 692);
+      ctx.moveTo(1245, 718);
+      ctx.lineTo(1920, 718);
+      ctx.stroke();
+
+      // Burnished brass top handrail
+      ctx.strokeStyle = "#D8A348";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(735, 668);
+      ctx.lineTo(1060, 668);
+      ctx.moveTo(1245, 668);
+      ctx.lineTo(1920, 668);
+      ctx.stroke();
+
+      ctx.restore(); // end tilted ship deck
+
+      // 6. Cold Atlantic Mist drifting around lowered lifeboat & lower foreground
+      for (let i = 0; i < s06SeaMist.length; i++) {
+        const m = s06SeaMist[i];
+        const mx = ((m.x + t * m.speed) % 2200 + 2200) % 2200 - 300;
+        const mg = ctx.createRadialGradient(mx + m.w * 0.5, m.y, 12, mx + m.w * 0.5, m.y, m.w * 0.55);
+        mg.addColorStop(0, `rgba(145, 186, 212, ${m.a.toFixed(3)})`);
+        mg.addColorStop(1, "rgba(145, 186, 212, 0)");
+        ctx.fillStyle = mg;
+        ctx.fillRect(mx, m.y - m.h, m.w, m.h * 2);
+      }
+
+      // 7. Subtle 3% deterministic film grain
+      for (let i = 0; i < s06Grain.length; i++) {
+        const g = s06Grain[i];
+        ctx.fillStyle = g.light
+          ? `rgba(245, 240, 230, ${g.a.toFixed(3)})`
+          : `rgba(4, 9, 15, ${g.a.toFixed(3)})`;
+        ctx.fillRect(g.x, g.y, g.r, g.r);
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true });
+    const s06Dur = 6.009;
+    const s06State = { t: 0 };
+    s06Draw(0);
+
+    tl.to(
+      s06State,
+      {
+        t: s06Dur,
+        duration: s06Dur,
+        ease: "none",
+        onUpdate: () => s06Draw(s06State.t)
+      },
+      0
+    );
+
+    tl.fromTo(
+      "#s06-kicker",
+      { opacity: 0.15, y: 10 },
+      { opacity: 1, y: 0, duration: 0.48, ease: "power4.out" },
+      0.06
+    );
+    tl.fromTo(
+      "#s06-rule",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.55, ease: "power3.out" },
+      0.16
+    );
+
+    // Subtle inset archival echo badge appearing softly around t = 2.4s
+    tl.fromTo(
+      "#s06-archival-badge",
+      { opacity: 0, y: 10 },
+      { opacity: 0.9, y: 0, duration: 0.72, ease: "power2.out" },
+      2.4
+    );
+
+    // Quote arriving word-by-word cleanly starting at t = 2.6s
+    for (let i = 0; i < 5; i++) {
+      tl.fromTo(
+        `#s06-qw-${i}`,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" },
+        2.6 + i * 0.16
+      );
+    }
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-06"] = tl;
+  </script>
+</template>

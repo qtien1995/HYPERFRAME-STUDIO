@@ -1,0 +1,849 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #020814;
+      color: #f8fafc;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    #s01-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse 72% 84% at 68% 48%, #071e3d 0%, #041124 46%, #020814 100%);
+    }
+
+    .s01-bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Right cinematic bathymetry radar viewport: x=896..1716, y=76..896 */
+    .s01-map-frame {
+      position: absolute;
+      left: 896px;
+      top: 76px;
+      width: 820px;
+      height: 820px;
+      z-index: 2;
+      overflow: hidden;
+      background: #031126;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72), inset 0 0 60px rgba(2, 8, 20, 0.85);
+      box-sizing: border-box;
+    }
+
+    .s01-bathy-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 960px;
+      height: 1789px;
+      max-width: none;
+      transform-origin: 0 0;
+      filter: brightness(0.84) contrast(1.24) saturate(1.14);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .s01-map-feather {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(2, 8, 20, 0.88) 0%, rgba(2, 8, 20, 0.14) 16%, rgba(2, 8, 20, 0) 35%, rgba(2, 8, 20, 0) 80%, rgba(2, 8, 20, 0.74) 100%),
+        linear-gradient(180deg, rgba(2, 8, 20, 0.78) 0%, rgba(2, 8, 20, 0.08) 16%, rgba(2, 8, 20, 0) 78%, rgba(2, 8, 20, 0.86) 100%);
+    }
+
+    .s01-fx-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Left editorial documentary lockup: x=96..856, y=132..872 */
+    .s01-editorial {
+      position: absolute;
+      left: 96px;
+      top: 132px;
+      width: 756px;
+      height: 744px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .s01-kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .s01-kicker-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.9);
+      flex-shrink: 0;
+    }
+
+    .s01-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin: 0;
+    }
+
+    .s01-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 30px;
+    }
+
+    .s01-title-line1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: 0.04em;
+      color: #f8fafc;
+      margin: 0;
+      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
+    }
+
+    .s01-title-line2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 122px;
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: 0.03em;
+      color: #38bdf8;
+      margin: 0;
+      text-shadow: 0 0 42px rgba(56, 189, 248, 0.32), 0 12px 36px rgba(0, 0, 0, 0.72);
+    }
+
+    .s01-rule-wrap {
+      position: relative;
+      width: 580px;
+      height: 4px;
+      margin-bottom: 32px;
+      background: rgba(56, 189, 248, 0.16);
+      overflow: hidden;
+    }
+
+    .s01-rule-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-origin: 0% 50%;
+      background: linear-gradient(90deg, #fbbf24 0%, #38bdf8 58%, rgba(56, 189, 248, 0.25) 100%);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.65);
+    }
+
+    .s01-metric-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+
+    .s01-metric-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin: 0;
+    }
+
+    .s01-depth-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .s01-depth-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 114px;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+      text-shadow: 0 0 36px rgba(56, 189, 248, 0.28);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .s01-depth-unit {
+      font-family: 'Oswald', sans-serif;
+      font-size: 56px;
+      font-weight: 600;
+      color: #38bdf8;
+      letter-spacing: 0.02em;
+    }
+
+    .s01-depth-sub {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: #cbd5e1;
+      letter-spacing: 0.01em;
+      margin: 4px 0 0 0;
+    }
+
+    .s01-stats-strip {
+      display: flex;
+      align-items: stretch;
+      gap: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(148, 163, 184, 0.24);
+      max-width: 680px;
+    }
+
+    .s01-stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-right: 26px;
+      border-right: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .s01-stat-item:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .s01-stat-label {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .s01-stat-val {
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #e2e8f0;
+      letter-spacing: 0.02em;
+    }
+
+    .s01-stat-val-gold {
+      color: #fbbf24;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-01" data-width="1920" data-height="1080" data-duration="6.838">
+    <div id="s01-stage" class="clip" data-start="0" data-duration="6.838">
+      <canvas id="s01-bg-canvas" class="s01-bg-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <div id="s01-map-frame" class="s01-map-frame" data-layout-ignore>
+        <img
+          id="s01-bathy-img"
+          class="s01-bathy-img"
+          src="assets/media/mariana-bathymetry-crop.jpg"
+          alt="Bản đồ địa hình đáy biển Rãnh Mariana NOAA"
+          data-layout-ignore
+        />
+        <div class="s01-map-feather" data-layout-ignore></div>
+      </div>
+
+      <canvas id="s01-fx-canvas" class="s01-fx-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <div id="s01-editorial" class="s01-editorial">
+        <div id="s01-kicker-row" class="s01-kicker-row">
+          <span class="s01-kicker-dot" data-layout-ignore></span>
+          <p class="s01-kicker">HỒ SƠ ĐẠI DƯƠNG · 11°22'N 142°35'E</p>
+        </div>
+
+        <div id="s01-title-block" class="s01-title-block">
+          <div id="s01-title-l1" class="s01-title-line1">RÃNH</div>
+          <div id="s01-title-l2" class="s01-title-line2">MARIANA</div>
+        </div>
+
+        <div class="s01-rule-wrap" data-layout-ignore>
+          <div id="s01-rule-fill" class="s01-rule-fill" data-layout-ignore></div>
+        </div>
+
+        <div id="s01-metric-block" class="s01-metric-block">
+          <p class="s01-metric-kicker">ĐỘ SÂU CỰC ĐẠI ĐƯỢC GHI NHẬN</p>
+          <div class="s01-depth-row">
+            <span id="s01-depth-num" class="s01-depth-num">-10.984</span>
+            <span class="s01-depth-unit">m</span>
+          </div>
+          <p class="s01-depth-sub">Điểm sâu nhất hành tinh · Vực Challenger</p>
+        </div>
+
+        <div id="s01-stats-strip" class="s01-stats-strip">
+          <div class="s01-stat-item">
+            <span class="s01-stat-label">CHIỀU DÀI RÃNH</span>
+            <span class="s01-stat-val">2.550 km</span>
+          </div>
+          <div class="s01-stat-item">
+            <span class="s01-stat-label">BỀ RỘNG TRUNG BÌNH</span>
+            <span class="s01-stat-val">69 km</span>
+          </div>
+          <div class="s01-stat-item">
+            <span class="s01-stat-label">ÁP SUẤT CỰC ĐẠI</span>
+            <span class="s01-stat-val s01-stat-val-gold">1.086 atm</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const DUR = 6.838;
+      const bgCanvas = document.getElementById("s01-bg-canvas");
+      const bgCtx = bgCanvas.getContext("2d");
+      const fxCanvas = document.getElementById("s01-fx-canvas");
+      const ctx = fxCanvas.getContext("2d");
+      const bathyImg = document.getElementById("s01-bathy-img");
+      const depthNumEl = document.getElementById("s01-depth-num");
+
+      // Viewport bounds matching .s01-map-frame
+      const VP_X = 896;
+      const VP_Y = 76;
+      const VP_W = 820;
+      const VP_H = 820;
+      const IMG_W = 960;
+      const IMG_H = 1789;
+
+      // Exact measured NOAA bathymetry trench crescent coordinates (normalized u, v)
+      const TRENCH_ARC_UV = [
+        [0.456, 0.334],
+        [0.484, 0.354],
+        [0.526, 0.376],
+        [0.560, 0.400],
+        [0.583, 0.430],
+        [0.594, 0.464],
+        [0.594, 0.496],
+        [0.580, 0.524],
+        [0.550, 0.548],
+        [0.504, 0.567],
+        [0.448, 0.578],
+        [0.402, 0.583], // Challenger Deep (11°22'N, 142°35'E)
+      ];
+      const CHALLENGER_UV = [0.402, 0.583];
+      const GUAM_UV = [0.494, 0.541];
+
+      // Seeded Mulberry32 PRNG (deterministic)
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return () => {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(20260101);
+
+      // Pre-computed ocean telemetry particles
+      const particles = [];
+      for (let i = 0; i < 68; i++) {
+        particles.push({
+          x: rand() * 1760,
+          y: 40 + rand() * 940,
+          r: 1.0 + rand() * 2.4,
+          vx: (rand() - 0.5) * 14,
+          vy: -4 - rand() * 14,
+          phase: rand() * Math.PI * 2,
+          alpha: 0.16 + rand() * 0.42,
+          cyan: rand() > 0.35,
+        });
+      }
+
+      // Draw static topographic ocean-chart contours onto bgCanvas once
+      function drawStaticContours() {
+        bgCtx.clearRect(0, 0, 1920, 1080);
+
+        // Soft glowing ocean pool behind map
+        const halo = bgCtx.createRadialGradient(1306, 486, 40, 1306, 486, 680);
+        halo.addColorStop(0, "rgba(14, 116, 144, 0.20)");
+        halo.addColorStop(0.52, "rgba(12, 74, 110, 0.08)");
+        halo.addColorStop(1, "rgba(2, 8, 20, 0)");
+        bgCtx.fillStyle = halo;
+        bgCtx.fillRect(0, 0, 1920, 1080);
+
+        // Subtle nautical bathymetry contour curves on left half
+        bgCtx.save();
+        bgCtx.strokeStyle = "rgba(56, 189, 248, 0.055)";
+        bgCtx.lineWidth = 1.2;
+        for (let k = 0; k < 10; k++) {
+          const cx = 1320;
+          const cy = 540;
+          const rx = 560 + k * 92;
+          const ry = 360 + k * 66;
+          bgCtx.beginPath();
+          for (let a = 0; a <= 90; a++) {
+            const ang = (a / 90) * Math.PI * 2;
+            const wobble = Math.sin(ang * 3 + k * 0.7) * 28 + Math.cos(ang * 5 - k) * 14;
+            const px = cx + Math.cos(ang) * (rx + wobble);
+            const py = cy + Math.sin(ang) * (ry + wobble * 0.65);
+            if (a === 0) bgCtx.moveTo(px, py);
+            else bgCtx.lineTo(px, py);
+          }
+          bgCtx.closePath();
+          bgCtx.stroke();
+        }
+        bgCtx.restore();
+
+        // Top subtle telemetry hairline
+        bgCtx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+        bgCtx.lineWidth = 1;
+        bgCtx.beginPath();
+        bgCtx.moveTo(96, 56);
+        bgCtx.lineTo(1716, 56);
+        bgCtx.stroke();
+
+        // Top-left expedition code stamp
+        bgCtx.font = "700 11px 'Roboto Mono', monospace";
+        bgCtx.fillStyle = "rgba(148, 163, 184, 0.65)";
+        bgCtx.textAlign = "left";
+        bgCtx.fillText("EXPEDITION LOG // WESTERN PACIFIC TRENCH SYSTEM", 96, 46);
+        bgCtx.textAlign = "right";
+        bgCtx.fillText("NOAA ETOPO1 BATHYMETRY · SCALE 1:12,500,000", 1716, 46);
+      }
+      drawStaticContours();
+
+      function clamp01(v) {
+        return v < 0 ? 0 : v > 1 ? 1 : v;
+      }
+
+      function easeOutCubic(u) {
+        return 1 - Math.pow(1 - clamp01(u), 3);
+      }
+
+      function easeInOutSine(u) {
+        return -(Math.cos(Math.PI * clamp01(u)) - 1) / 2;
+      }
+
+      function fmtDots(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      // Compute exact image transform for Ken Burns zoom toward Mariana crescent & Challenger Deep
+      function getMapTransform(t) {
+        const p = easeInOutSine(t / DUR);
+        const scale = 1.08 + p * 0.24; // 1.08 -> 1.32 smooth zoom
+        const focusU = 0.515 - p * 0.042; // gently center toward Challenger Deep
+        const focusV = 0.468 + p * 0.046;
+        let dx = VP_W * 0.5 - focusU * IMG_W * scale;
+        let dy = VP_H * 0.5 - focusV * IMG_H * scale;
+        // Clamp so map edges never pull inside the viewport
+        dx = Math.min(0, Math.max(VP_W - IMG_W * scale, dx));
+        dy = Math.min(0, Math.max(VP_H - IMG_H * scale, dy));
+        return { scale, dx, dy };
+      }
+
+      function projectUV(u, v, mt) {
+        return [
+          VP_X + mt.dx + u * IMG_W * mt.scale,
+          VP_Y + mt.dy + v * IMG_H * mt.scale,
+        ];
+      }
+
+      function drawRoundedTag(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function draw(t) {
+        const mt = getMapTransform(t);
+
+        // Sync real NOAA bathymetry image transform with exact math
+        bathyImg.style.transform = `translate3d(${mt.dx.toFixed(2)}px, ${mt.dy.toFixed(2)}px, 0) scale(${mt.scale.toFixed(5)})`;
+
+        // Sync numeric depth readout (-2.400 -> -10.984 landing smoothly on narration)
+        const numProg = easeOutCubic((t - 0.15) / 3.45);
+        const shownDepth = Math.round(2400 + (10984 - 2400) * numProg);
+        depthNumEl.textContent = `-${fmtDots(shownDepth)}`;
+
+        ctx.clearRect(0, 0, 1920, 1080);
+
+        // 1. Ambient drifting abyssal particles across full safe canvas
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          const px = ((p.x + p.vx * t) % 1760 + 1760) % 1760;
+          const py = ((p.y + p.vy * t) % 940 + 940) % 940 + 40;
+          const twinkle = 0.65 + 0.35 * Math.sin(t * 2.2 + p.phase);
+          ctx.fillStyle = p.cyan
+            ? `rgba(56, 189, 248, ${(p.alpha * twinkle).toFixed(3)})`
+            : `rgba(226, 232, 240, ${(p.alpha * 0.7 * twinkle).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Clipped Bathymetry Radar Viewport overlays
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(VP_X, VP_Y, VP_W, VP_H);
+        ctx.clip();
+
+        // Project Challenger Deep and trench polyline
+        const [cdX, cdY] = projectUV(CHALLENGER_UV[0], CHALLENGER_UV[1], mt);
+        const [guamX, guamY] = projectUV(GUAM_UV[0], GUAM_UV[1], mt);
+        const arcPts = TRENCH_ARC_UV.map(([u, v]) => projectUV(u, v, mt));
+
+        // Lat/Lon subtle radar graticule inside viewport
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.13)";
+        ctx.lineWidth = 1;
+        const gridStep = 136;
+        for (let gx = VP_X + 90; gx < VP_X + VP_W; gx += gridStep) {
+          ctx.beginPath();
+          ctx.moveTo(gx, VP_Y);
+          ctx.lineTo(gx, VP_Y + VP_H);
+          ctx.stroke();
+        }
+        for (let gy = VP_Y + 95; gy < VP_Y + VP_H; gy += gridStep) {
+          ctx.beginPath();
+          ctx.moveTo(VP_X, gy);
+          ctx.lineTo(VP_X + VP_W, gy);
+          ctx.stroke();
+        }
+
+        // Subtle rotating sonar sweep centered on Challenger Deep
+        const sweepAngle = -Math.PI * 0.75 + t * 0.92;
+        ctx.save();
+        ctx.translate(cdX, cdY);
+        ctx.rotate(sweepAngle);
+        const sweepGrad = ctx.createRadialGradient(0, 0, 12, 0, 0, 420);
+        sweepGrad.addColorStop(0, "rgba(34, 211, 238, 0.24)");
+        sweepGrad.addColorStop(0.55, "rgba(56, 189, 248, 0.08)");
+        sweepGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = sweepGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, 420, -0.44, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.42)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(420, 0);
+        ctx.stroke();
+        ctx.restore();
+
+        // Pre-compute cumulative lengths along Mariana Trench crescent
+        const segLens = [0];
+        let totalLen = 0;
+        for (let i = 1; i < arcPts.length; i++) {
+          const dx = arcPts[i][0] - arcPts[i - 1][0];
+          const dy = arcPts[i][1] - arcPts[i - 1][1];
+          totalLen += Math.hypot(dx, dy);
+          segLens.push(totalLen);
+        }
+
+        // Faint dashed full-arc guide already visible at t=0
+        ctx.save();
+        ctx.setLineDash([6, 7]);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.34)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let i = 0; i < arcPts.length; i++) {
+          if (i === 0) ctx.moveTo(arcPts[i][0], arcPts[i][1]);
+          else ctx.lineTo(arcPts[i][0], arcPts[i][1]);
+        }
+        ctx.stroke();
+        ctx.restore();
+
+        // Animated glowing cyan-violet traced highlight along Mariana Trench crescent
+        // Starts at 24% on frame 0 so t=0 already looks active, draws to 100% by t=3.2s
+        const traceFrac = 0.24 + 0.76 * easeOutCubic(t / 3.2);
+        const targetDist = totalLen * traceFrac;
+
+        function buildPartialPath() {
+          ctx.beginPath();
+          ctx.moveTo(arcPts[0][0], arcPts[0][1]);
+          let tipX = arcPts[0][0];
+          let tipY = arcPts[0][1];
+          for (let i = 1; i < arcPts.length; i++) {
+            if (segLens[i] <= targetDist) {
+              ctx.lineTo(arcPts[i][0], arcPts[i][1]);
+              tipX = arcPts[i][0];
+              tipY = arcPts[i][1];
+            } else {
+              const remain = targetDist - segLens[i - 1];
+              const segL = Math.max(0.001, segLens[i] - segLens[i - 1]);
+              const f = clamp01(remain / segL);
+              tipX = arcPts[i - 1][0] + (arcPts[i][0] - arcPts[i - 1][0]) * f;
+              tipY = arcPts[i - 1][1] + (arcPts[i][1] - arcPts[i - 1][1]) * f;
+              ctx.lineTo(tipX, tipY);
+              break;
+            }
+          }
+          return [tipX, tipY];
+        }
+
+        // Outer violet-indigo abyssal glow
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        buildPartialPath();
+        ctx.strokeStyle = "rgba(139, 92, 246, 0.42)";
+        ctx.lineWidth = 18;
+        ctx.stroke();
+
+        // Mid bioluminescent cyan glow
+        buildPartialPath();
+        ctx.strokeStyle = "rgba(34, 211, 238, 0.72)";
+        ctx.lineWidth = 8;
+        ctx.stroke();
+
+        // Razor-crisp ivory-cyan core
+        const [tipX, tipY] = buildPartialPath();
+        ctx.strokeStyle = "#e0f2fe";
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+        ctx.restore();
+
+        // Leading tracer spark while drawing
+        if (traceFrac < 0.995) {
+          const spark = ctx.createRadialGradient(tipX, tipY, 1, tipX, tipY, 22);
+          spark.addColorStop(0, "rgba(248, 250, 252, 1)");
+          spark.addColorStop(0.35, "rgba(34, 211, 238, 0.85)");
+          spark.addColorStop(1, "rgba(34, 211, 238, 0)");
+          ctx.fillStyle = spark;
+          ctx.beginPath();
+          ctx.arc(tipX, tipY, 22, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Concentric Sonar Radar Pings pulsing outward from Challenger Deep
+        const pingPeriod = 2.05;
+        for (let k = 0; k < 3; k++) {
+          const phase = ((t + k * (pingPeriod / 3)) % pingPeriod) / pingPeriod;
+          const radius = 14 + phase * 185;
+          const alpha = Math.pow(1 - phase, 1.55) * 0.82;
+          ctx.strokeStyle = k === 0
+            ? `rgba(251, 191, 36, ${(alpha * 0.95).toFixed(3)})`
+            : `rgba(34, 211, 238, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 2.4 - phase * 1.4;
+          ctx.beginPath();
+          ctx.arc(cdX, cdY, radius, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Challenger Deep target reticle
+        const lockPulse = 1 + 0.08 * Math.sin(t * 5.0);
+        const cdGlow = ctx.createRadialGradient(cdX, cdY, 2, cdX, cdY, 34);
+        cdGlow.addColorStop(0, "rgba(251, 191, 36, 0.95)");
+        cdGlow.addColorStop(0.42, "rgba(34, 211, 238, 0.45)");
+        cdGlow.addColorStop(1, "rgba(34, 211, 238, 0)");
+        ctx.fillStyle = cdGlow;
+        ctx.beginPath();
+        ctx.arc(cdX, cdY, 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cdX, cdY, 16 * lockPulse, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Crosshair ticks around Challenger Deep
+        const chR = 24 * lockPulse;
+        ctx.strokeStyle = "rgba(248, 250, 252, 0.92)";
+        ctx.lineWidth = 1.6;
+        for (let d = 0; d < 4; d++) {
+          const ang = (d * Math.PI) / 2;
+          ctx.beginPath();
+          ctx.moveTo(cdX + Math.cos(ang) * (chR - 6), cdY + Math.sin(ang) * (chR - 6));
+          ctx.lineTo(cdX + Math.cos(ang) * (chR + 6), cdY + Math.sin(ang) * (chR + 6));
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.beginPath();
+        ctx.arc(cdX, cdY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Guam subtle reference pin
+        ctx.fillStyle = "rgba(248, 250, 252, 0.85)";
+        ctx.beginPath();
+        ctx.arc(guamX, guamY, 3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = "700 12px 'Roboto Mono', monospace";
+        ctx.fillStyle = "rgba(226, 232, 240, 0.85)";
+        ctx.textAlign = "right";
+        ctx.fillText("GUAM", guamX - 10, guamY + 4);
+
+        // Callout 1: Trench Length along eastern bulge
+        const arcLabelAlpha = easeOutCubic((t - 1.2) / 0.8);
+        if (arcLabelAlpha > 0.01) {
+          const bulge = arcPts[5];
+          const lx = Math.min(VP_X + VP_W - 226, bulge[0] + 46);
+          const ly = Math.max(VP_Y + 90, bulge[1] - 42);
+          ctx.save();
+          ctx.globalAlpha = arcLabelAlpha;
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.8)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(bulge[0] + 6, bulge[1]);
+          ctx.lineTo(lx - 8, ly + 22);
+          ctx.lineTo(lx, ly + 22);
+          ctx.stroke();
+
+          drawRoundedTag(lx, ly, 212, 52, 4);
+          ctx.fillStyle = "rgba(2, 10, 24, 0.86)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          ctx.font = "700 12px 'Roboto Mono', monospace";
+          ctx.fillStyle = "#38bdf8";
+          ctx.textAlign = "left";
+          ctx.fillText("VÒNG CUNG MARIANA", lx + 12, ly + 20);
+          ctx.font = "700 16px 'Be Vietnam Pro', sans-serif";
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillText("Dài 2.550 km", lx + 12, ly + 41);
+          ctx.restore();
+        }
+
+        // Callout 2: Challenger Deep lock-on card below-right of marker
+        const cdTagAlpha = 0.25 + 0.75 * easeOutCubic((t - 2.2) / 0.9);
+        {
+          const bx = Math.min(VP_X + VP_W - 284, Math.max(VP_X + 24, cdX + 52));
+          const by = Math.min(VP_Y + VP_H - 96, cdY + 56);
+          ctx.save();
+          ctx.globalAlpha = cdTagAlpha;
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.9)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cdX + 12, cdY + 12);
+          ctx.lineTo(bx + 14, by);
+          ctx.stroke();
+
+          drawRoundedTag(bx, by, 266, 62, 4);
+          ctx.fillStyle = "rgba(2, 10, 24, 0.92)";
+          ctx.fill();
+          ctx.strokeStyle = "rgba(251, 191, 36, 0.75)";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          ctx.fillStyle = "#fbbf24";
+          ctx.fillRect(bx, by, 4, 62);
+
+          ctx.font = "700 14px 'Be Vietnam Pro', sans-serif";
+          ctx.fillStyle = "#fbbf24";
+          ctx.textAlign = "left";
+          ctx.fillText("VỰC CHALLENGER · -10.984 M", bx + 14, by + 24);
+          ctx.font = "500 12px 'Roboto Mono', monospace";
+          ctx.fillStyle = "#e2e8f0";
+          ctx.fillText("11°22'24\"N · 142°35'30\"E", bx + 14, by + 46);
+          ctx.restore();
+        }
+
+        // Viewport top telemetry bar inside map
+        ctx.fillStyle = "rgba(2, 8, 20, 0.72)";
+        ctx.fillRect(VP_X, VP_Y, VP_W, 40);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.24)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(VP_X, VP_Y + 40);
+        ctx.lineTo(VP_X + VP_W, VP_Y + 40);
+        ctx.stroke();
+
+        ctx.font = "700 12px 'Roboto Mono', monospace";
+        ctx.fillStyle = "#38bdf8";
+        ctx.textAlign = "left";
+        ctx.fillText("THÁI BÌNH DƯƠNG · TÂY BẮC", VP_X + 18, VP_Y + 25);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.textAlign = "right";
+        ctx.fillText("SONAR BATHYMETRY · ACTIVE SCAN", VP_X + VP_W - 18, VP_Y + 25);
+
+        // Latitude ticks on left interior edge of viewport
+        const lats = ["22°N", "18°N", "14°N", "10°N"];
+        ctx.font = "500 11px 'Roboto Mono', monospace";
+        ctx.fillStyle = "rgba(148, 163, 184, 0.82)";
+        ctx.textAlign = "left";
+        for (let i = 0; i < lats.length; i++) {
+          const ly = VP_Y + 115 + i * 195;
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.5)";
+          ctx.beginPath();
+          ctx.moveTo(VP_X, ly);
+          ctx.lineTo(VP_X + 12, ly);
+          ctx.stroke();
+          ctx.fillText(lats[i], VP_X + 18, ly + 4);
+        }
+
+        ctx.restore(); // end map viewport clip
+
+        // 3. Crisp surveyor corner brackets outside viewport
+        const bLen = 22;
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2.4;
+        const corners = [
+          [VP_X, VP_Y, 1, 1],
+          [VP_X + VP_W, VP_Y, -1, 1],
+          [VP_X, VP_Y + VP_H, 1, -1],
+          [VP_X + VP_W, VP_Y + VP_H, -1, -1],
+        ];
+        for (const [cx, cy, sx, sy] of corners) {
+          ctx.beginPath();
+          ctx.moveTo(cx, cy + sy * bLen);
+          ctx.lineTo(cx, cy);
+          ctx.lineTo(cx + sx * bLen, cy);
+          ctx.stroke();
+        }
+      }
+
+      // Single paused GSAP timeline driving both Canvas 2D proxy and crisp DOM reveals
+      const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
+      tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(state.t) }, 0);
+
+      // Frame t=0 already visibly rich (no blank black): gentle editorial elevation
+      tl.fromTo("#s01-kicker-row", { opacity: 0.55, y: 12 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0);
+      tl.fromTo("#s01-title-l1", { opacity: 0.45, y: 20 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.05);
+      tl.fromTo("#s01-title-l2", { opacity: 0.4, y: 26 }, { opacity: 1, y: 0, duration: 0.95, ease: "power3.out" }, 0.14);
+      tl.fromTo("#s01-rule-fill", { scaleX: 0.18 }, { scaleX: 1, duration: 1.25, ease: "power3.out" }, 0.25);
+      tl.fromTo("#s01-metric-block", { opacity: 0.35, y: 22 }, { opacity: 1, y: 0, duration: 1.0, ease: "power3.out" }, 0.35);
+      tl.fromTo("#s01-stats-strip", { opacity: 0.2, y: 18 }, { opacity: 1, y: 0, duration: 0.95, ease: "power2.out" }, 1.15);
+
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-01"] = tl;
+    })();
+  </script>
+</template>

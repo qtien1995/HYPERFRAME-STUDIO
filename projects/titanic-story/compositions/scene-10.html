@@ -1,0 +1,261 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0a1521;
+      color: #f5ede0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+    #s10-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    #s10-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+    #s10-endcard {
+      position: absolute;
+      left: 220px;
+      right: 220px;
+      top: 165px;
+      text-align: center;
+      pointer-events: none;
+    }
+    #s10-kicker {
+      margin: 0 0 18px 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #f0c46b;
+    }
+    #s10-title {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1.18;
+      color: #f5ede0;
+      text-shadow: 0 8px 30px rgba(4, 10, 18, 0.72);
+    }
+    .s10-line {
+      display: block;
+    }
+    .s10-accent {
+      color: #f0c46b;
+    }
+    #s10-rule {
+      width: 340px;
+      height: 3px;
+      margin: 26px auto 22px auto;
+      background: #d8a348;
+      transform-origin: 50% 50%;
+    }
+    #s10-sub {
+      margin: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: #e6d7c0;
+      text-shadow: 0 3px 14px rgba(4, 10, 18, 0.75);
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-10" data-width="1920" data-height="1080">
+    <div id="s10-stage" class="clip" data-start="0" data-duration="6.491">
+      <canvas id="s10-canvas" width="1920" height="1080"></canvas>
+
+      <div id="s10-endcard" data-hold="true">
+        <p id="s10-kicker">RMS TITANIC · 10 – 15 · 04 · 1912</p>
+        <h1 id="s10-title"><span class="s10-line">CON TÀU CÓ THỂ CHÌM</span><span class="s10-line s10-accent">NHƯNG TÌNH YÊU THÌ KHÔNG</span></h1>
+        <div id="s10-rule"></div>
+        <p id="s10-sub">“Hãy sống tiếp, và đừng bao giờ từ bỏ.”</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    const DUR = 6.491;
+    const canvas = document.getElementById("s10-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function hash(n) {
+      const s = Math.sin(n * 73.17 + 19.41) * 43758.5453;
+      return s - Math.floor(s);
+    }
+
+    const ripples = Array.from({ length: 42 }, (_, i) => ({
+      y: 625 + Math.pow(i / 41, 1.35) * 420,
+      w: 70 + hash(i * 3 + 1) * 280,
+      xBase: 260 + hash(i * 3 + 2) * 1400,
+      speed: 12 + hash(i * 3 + 3) * 18,
+      alpha: 0.14 + (1 - i / 41) * 0.34,
+    }));
+
+    function drawLinerSilhouette(x, y, scale, alpha) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+      ctx.globalAlpha = alpha;
+
+      // Hull
+      ctx.fillStyle = "rgba(18, 28, 42, 0.92)";
+      ctx.beginPath();
+      ctx.moveTo(-240, 0);
+      ctx.lineTo(245, 0);
+      ctx.lineTo(268, -28);
+      ctx.lineTo(-225, -24);
+      ctx.closePath();
+      ctx.fill();
+
+      // White-tinted superstructure tier
+      ctx.fillStyle = "rgba(236, 224, 200, 0.65)";
+      ctx.fillRect(-170, -44, 355, 20);
+      ctx.fillRect(-130, -56, 275, 12);
+
+      // 4 Iconic angled funnels
+      const fx = [-85, -30, 25, 80];
+      for (const xPos of fx) {
+        ctx.save();
+        ctx.translate(xPos, -56);
+        ctx.transform(1, 0, -0.14, 1, 0, 0);
+        ctx.fillStyle = "rgba(195, 146, 78, 0.72)";
+        ctx.fillRect(-10, -48, 20, 48);
+        ctx.fillStyle = "rgba(20, 24, 32, 0.85)";
+        ctx.fillRect(-10, -48, 20, 12);
+        ctx.restore();
+      }
+
+      // Fore & aft masts + warm golden deck lights
+      ctx.strokeStyle = "rgba(235, 215, 180, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(170, -44);
+      ctx.lineTo(174, -120);
+      ctx.moveTo(-165, -44);
+      ctx.lineTo(-168, -112);
+      ctx.stroke();
+
+      // Soft warm mast & porthole glow
+      ctx.fillStyle = "rgba(248, 212, 134, 0.78)";
+      for (let p = -155; p <= 170; p += 18) {
+        ctx.beginPath();
+        ctx.arc(p, -34, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+    }
+
+    function draw(t) {
+      const p = t / DUR;
+      // Luminous dawn sky
+      const sky = ctx.createLinearGradient(0, 0, 0, 620);
+      sky.addColorStop(0, "#0b1624");
+      sky.addColorStop(0.45, "#1f3348");
+      sky.addColorStop(0.78, "#9c6d45");
+      sky.addColorStop(1, "#e8be84");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 1920, 620);
+
+      // Warm rising dawn glow centered behind horizon (full-height fill avoids top clipping line)
+      const sunGlow = ctx.createRadialGradient(960, 610, 20, 960, 610, 760);
+      sunGlow.addColorStop(0, "rgba(255, 236, 194, 0.72)");
+      sunGlow.addColorStop(0.38, "rgba(226, 166, 86, 0.28)");
+      sunGlow.addColorStop(1, "rgba(20, 35, 52, 0)");
+      ctx.fillStyle = sunGlow;
+      ctx.fillRect(0, 0, 1920, 620);
+
+      // Calm golden-slate ocean
+      const sea = ctx.createLinearGradient(0, 615, 0, 1080);
+      sea.addColorStop(0, "#3b4c5e");
+      sea.addColorStop(0.28, "#162638");
+      sea.addColorStop(1, "#08101a");
+      ctx.fillStyle = sea;
+      ctx.fillRect(0, 615, 1920, 465);
+
+      // Dawn sun reflection path down the water center
+      const refl = ctx.createRadialGradient(960, 625, 10, 960, 780, 420);
+      refl.addColorStop(0, "rgba(250, 212, 146, 0.42)");
+      refl.addColorStop(0.55, "rgba(216, 163, 72, 0.14)");
+      refl.addColorStop(1, "rgba(8, 16, 26, 0)");
+      ctx.fillStyle = refl;
+      ctx.fillRect(460, 615, 1000, 465);
+
+      // Luminous ship silhouette sailing serenely along dawn horizon
+      const shipX = 820 + p * 260;
+      const shipAlpha = Math.min(0.82, 0.28 + Math.sin(p * Math.PI) * 0.55);
+      drawLinerSilhouette(shipX, 614, 1.05, shipAlpha);
+
+      // Soft horizon mist
+      const mist = ctx.createLinearGradient(0, 585, 0, 645);
+      mist.addColorStop(0, "rgba(244, 216, 174, 0)");
+      mist.addColorStop(0.5, "rgba(244, 216, 174, 0.26)");
+      mist.addColorStop(1, "rgba(244, 216, 174, 0)");
+      ctx.fillStyle = mist;
+      ctx.fillRect(0, 585, 1920, 60);
+
+      // Golden ocean ripples
+      for (const r of ripples) {
+        const dx = Math.sin(t * 0.9 + r.y * 0.05) * r.speed;
+        const distFromCenter = Math.abs((r.xBase + dx) - 960);
+        const centerBoost = Math.max(0.25, 1 - distFromCenter / 750);
+        ctx.strokeStyle = `rgba(248, 214, 152, ${(r.alpha * centerBoost).toFixed(3)})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(r.xBase + dx - r.w * 0.5, r.y);
+        ctx.lineTo(r.xBase + dx + r.w * 0.5, r.y);
+        ctx.stroke();
+      }
+    }
+
+    draw(0);
+
+    const state = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+
+    tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(state.t) }, 0);
+
+    tl.fromTo(
+      "#s10-kicker",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "power3.out" },
+      0.25
+    );
+
+    tl.fromTo(
+      "#s10-title",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "power4.out" },
+      0.6
+    );
+
+    tl.fromTo(
+      "#s10-rule",
+      { scaleX: 0 },
+      { scaleX: 1, duration: 0.7, ease: "power3.out" },
+      1.15
+    );
+
+    tl.fromTo(
+      "#s10-sub",
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" },
+      1.6
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-10"] = tl;
+  })();
+  </script>
+</template>

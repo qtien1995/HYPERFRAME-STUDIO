@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>Scene 04 — Khoảnh Khắc Bình Yên Cuối Cùng</title>
+</head>
+<body>
+  <template>
+    <style>
+      #root {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+      #s04-stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: #110E0C;
+      }
+      #s04-plate {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: left center;
+        transform-origin: center center;
+      }
+      #s04-cabin-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, rgba(17, 14, 12, 0) 58%, rgba(17, 14, 12, 0.58) 68%, rgba(17, 14, 12, 0.90) 76%, rgba(17, 14, 12, 0.96) 100%),
+          radial-gradient(ellipse 46% 36% at 14% 12%, rgba(17, 14, 12, 0.82) 0%, rgba(17, 14, 12, 0.36) 56%, rgba(17, 14, 12, 0) 92%);
+        pointer-events: none;
+      }
+      #s04-dust-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #s04-label {
+        position: absolute;
+        left: 112px;
+        top: 86px;
+        max-width: 390px;
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 30px;
+        line-height: 1.22;
+        color: #F5EDE0;
+        text-shadow: 0 3px 16px rgba(0, 0, 0, 0.88);
+        pointer-events: none;
+      }
+      #s04-sketchbook {
+        position: absolute;
+        left: 1230px;
+        top: 95px;
+        width: 570px;
+        height: 740px;
+        display: flex;
+        box-shadow: 0 26px 56px rgba(0, 0, 0, 0.78);
+        border: 2px solid #8A6533;
+        box-sizing: border-box;
+        pointer-events: none;
+      }
+      .s04-spine {
+        width: 28px;
+        height: 100%;
+        flex-shrink: 0;
+        background: linear-gradient(90deg, #27160C 0%, #442817 48%, #22130A 100%);
+        border-right: 2px solid #9D773E;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: center;
+      }
+      .s04-ring {
+        width: 16px;
+        height: 7px;
+        border-radius: 3px;
+        background: linear-gradient(180deg, #E3B662 0%, #8A6126 100%);
+      }
+      .s04-page {
+        position: relative;
+        flex: 1;
+        height: 100%;
+        background: radial-gradient(ellipse at 50% 44%, #F5EBD7 38%, #ECDCC0 78%, #DFCA9E 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 44px 36px 36px 36px;
+        box-sizing: border-box;
+      }
+      .s04-page-frame {
+        position: absolute;
+        inset: 18px;
+        border: 1px solid rgba(139, 109, 67, 0.42);
+        pointer-events: none;
+      }
+      .s04-clasp {
+        position: absolute;
+        right: -12px;
+        top: 344px;
+        width: 26px;
+        height: 56px;
+        background: linear-gradient(180deg, #E5BB6C 0%, #B48234 50%, #7C541B 100%);
+        border: 1.5px solid #4A3110;
+        border-radius: 3px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      }
+      .s04-clasp-rivet {
+        position: absolute;
+        left: 8px;
+        top: 23px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #F7DF9E;
+        border: 1px solid #593B14;
+      }
+      .s04-portrait-stage {
+        position: relative;
+        width: 420px;
+        height: 460px;
+        margin-top: 12px;
+      }
+      #s04-portrait-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 49% 46%;
+        -webkit-mask-image: radial-gradient(ellipse 46% 47% at 50% 49%, #000 54%, rgba(0, 0, 0, 0.42) 76%, transparent 98%);
+        mask-image: radial-gradient(ellipse 46% 47% at 50% 49%, #000 54%, rgba(0, 0, 0, 0.42) 76%, transparent 98%);
+      }
+      .s04-portrait-feather {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 46% 47% at 50% 49%, rgba(241, 229, 207, 0) 56%, rgba(241, 229, 207, 0.55) 78%, rgba(241, 229, 207, 0.96) 96%);
+        pointer-events: none;
+      }
+      #s04-sketch-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      #s04-date-rule {
+        display: block;
+        width: 180px;
+        height: 1.5px;
+        margin-top: 34px;
+        margin-bottom: 22px;
+        background: linear-gradient(90deg, rgba(139, 109, 67, 0) 0%, #8B6D43 50%, rgba(139, 109, 67, 0) 100%);
+        transform-origin: center center;
+      }
+      #s04-sketch-date {
+        font-family: 'Playfair Display', serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 38px;
+        line-height: 1.2;
+        letter-spacing: 0.08em;
+        color: #1A1410;
+      }
+    </style>
+
+    <div id="root" data-composition-id="scene-04" data-width="1920" data-height="1080">
+      <div id="s04-stage" class="clip" data-start="0" data-duration="6.193">
+        <img id="s04-plate" src="assets/media/plates/scene-04-sketch.jpg" alt="Arthur phác họa chân dung Clara dưới ánh đèn lồng" />
+        <div id="s04-cabin-scrim"></div>
+        <canvas id="s04-dust-canvas" width="1920" height="1080"></canvas>
+
+        <div id="s04-label">KHOẢNH KHẮC BÌNH YÊN CUỐI CÙNG</div>
+
+        <div id="s04-sketchbook">
+          <div class="s04-spine">
+            <span class="s04-ring"></span>
+            <span class="s04-ring"></span>
+            <span class="s04-ring"></span>
+            <span class="s04-ring"></span>
+            <span class="s04-ring"></span>
+            <span class="s04-ring"></span>
+          </div>
+          <div class="s04-page">
+            <div class="s04-page-frame"></div>
+            <div class="s04-clasp">
+              <span class="s04-clasp-rivet"></span>
+            </div>
+
+            <div class="s04-portrait-stage">
+              <img id="s04-portrait-img" src="assets/media/plates/charcoal-portrait-crop.jpg" alt="Bức ký họa than chì chân dung Clara" />
+              <div class="s04-portrait-feather"></div>
+              <canvas id="s04-sketch-canvas" width="420" height="460"></canvas>
+            </div>
+
+            <div id="s04-date-rule"></div>
+            <div id="s04-sketch-date">13 · 04 · 1912</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        const DUR = 6.193;
+        const dustCanvas = document.getElementById("s04-dust-canvas");
+        const dCtx = dustCanvas.getContext("2d");
+        const sketchCanvas = document.getElementById("s04-sketch-canvas");
+        const sCtx = sketchCanvas.getContext("2d");
+
+        function makeRng(seed) {
+          let s = seed >>> 0;
+          return function () {
+            s = (s * 1664525 + 1013904223) >>> 0;
+            return s / 4294967296;
+          };
+        }
+
+        const rng = makeRng(191204);
+
+        // Warm floating candle-ember dust motes drifting upward across cabin
+        const embers = [];
+        for (let i = 0; i < 68; i++) {
+          const nearLamp = i < 36;
+          embers.push({
+            x0: nearLamp ? 520 + rng() * 340 : 80 + rng() * 1160,
+            y0: nearLamp ? 180 + rng() * 440 : 120 + rng() * 920,
+            vx: (rng() - 0.45) * 10,
+            vy: -(10 + rng() * 22),
+            r: nearLamp ? 1.5 + rng() * 2.5 : 1.1 + rng() * 1.9,
+            phase: rng() * Math.PI * 2,
+            freq: 0.8 + rng() * 1.4,
+            alpha: nearLamp ? 0.24 + rng() * 0.40 : 0.12 + rng() * 0.24
+          });
+        }
+
+        // Normalized charcoal strokes matching Clara's portrait geometry (420x460)
+        // Each stroke is sampled into piecewise Bezier segments for progressive reveal
+        const strokeSpecs = [
+          // Stage 1: Jawline, chin, neck, shoulder contours
+          { t0: 0.00, t1: 0.24, w: 1.6, a: 0.72, pts: [[132, 224], [148, 288], [176, 336], [214, 344], [254, 326], [278, 282], [292, 230]] },
+          { t0: 0.08, t1: 0.28, w: 1.5, a: 0.68, pts: [[212, 345], [224, 378], [238, 412], [248, 434]] },
+          { t0: 0.12, t1: 0.30, w: 1.3, a: 0.56, pts: [[274, 304], [296, 334], [344, 366], [392, 392]] },
+          { t0: 0.15, t1: 0.32, w: 1.2, a: 0.52, pts: [[224, 378], [202, 412], [178, 438]] },
+
+          // Stage 2: Flowing Edwardian hair crown & waves
+          { t0: 0.22, t1: 0.48, w: 2.0, a: 0.78, pts: [[132, 224], [108, 190], [110, 142], [156, 102], [224, 92], [288, 114], [322, 162], [312, 214], [288, 232]] },
+          { t0: 0.26, t1: 0.52, w: 1.5, a: 0.65, pts: [[126, 184], [146, 152], [186, 148], [226, 162], [262, 144], [296, 158]] },
+          { t0: 0.30, t1: 0.56, w: 1.4, a: 0.62, pts: [[102, 168], [88, 198], [98, 236], [126, 260]] },
+          { t0: 0.34, t1: 0.60, w: 1.6, a: 0.66, pts: [[266, 118], [304, 140], [324, 182], [306, 224], [286, 250]] },
+          { t0: 0.38, t1: 0.62, w: 1.1, a: 0.50, pts: [[148, 126], [188, 116], [234, 126], [272, 118]] },
+
+          // Stage 3: Brows, expressive eyes, nose & lips
+          { t0: 0.46, t1: 0.68, w: 1.6, a: 0.78, pts: [[140, 212], [160, 200], [184, 204]] },
+          { t0: 0.48, t1: 0.70, w: 1.6, a: 0.78, pts: [[212, 196], [236, 184], [260, 188]] },
+          { t0: 0.54, t1: 0.74, w: 1.8, a: 0.84, pts: [[144, 226], [162, 218], [180, 224], [162, 232], [144, 226]] },
+          { t0: 0.56, t1: 0.76, w: 1.8, a: 0.84, pts: [[216, 210], [236, 202], [254, 208], [236, 216], [216, 210]] },
+          { t0: 0.62, t1: 0.82, w: 1.4, a: 0.72, pts: [[194, 216], [198, 248], [202, 266], [214, 264]] },
+          { t0: 0.68, t1: 0.86, w: 1.7, a: 0.80, pts: [[188, 294], [208, 288], [220, 290], [236, 284]] },
+          { t0: 0.72, t1: 0.88, w: 1.3, a: 0.62, pts: [[194, 298], [212, 304], [230, 294]] },
+
+          // Stage 4: Neck graphite hatching & dress neckline hint
+          { t0: 0.78, t1: 0.94, w: 1.0, a: 0.44, pts: [[234, 342], [254, 356]] },
+          { t0: 0.80, t1: 0.96, w: 1.0, a: 0.44, pts: [[242, 356], [262, 370]] },
+          { t0: 0.82, t1: 0.98, w: 1.0, a: 0.42, pts: [[250, 370], [272, 384]] },
+          { t0: 0.85, t1: 1.00, w: 1.2, a: 0.50, pts: [[314, 434], [344, 396], [374, 376]] }
+        ];
+
+        function clamp(v, lo, hi) {
+          return v < lo ? lo : v > hi ? hi : v;
+        }
+
+        function samplePolyline(pts, frac) {
+          if (pts.length < 2 || frac <= 0) return [];
+          if (frac >= 1) return pts;
+          let total = 0;
+          const segLens = [];
+          for (let i = 1; i < pts.length; i++) {
+            const dx = pts[i][0] - pts[i - 1][0];
+            const dy = pts[i][1] - pts[i - 1][1];
+            const len = Math.sqrt(dx * dx + dy * dy);
+            segLens.push(len);
+            total += len;
+          }
+          const target = total * frac;
+          let acc = 0;
+          const out = [pts[0]];
+          for (let i = 1; i < pts.length; i++) {
+            const len = segLens[i - 1];
+            if (acc + len <= target) {
+              out.push(pts[i]);
+              acc += len;
+            } else {
+              const r = len > 0 ? (target - acc) / len : 0;
+              out.push([
+                pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * r,
+                pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * r
+              ]);
+              break;
+            }
+          }
+          return out;
+        }
+
+        function draw(t) {
+          // 1. Cabin candle-ember dust motes
+          dCtx.clearRect(0, 0, 1920, 1080);
+
+          const lampPulse = 0.88 + 0.12 * Math.sin(t * 1.5);
+          const halo = dCtx.createRadialGradient(658, 390, 10, 658, 375, 290);
+          halo.addColorStop(0, "rgba(255, 216, 132, " + (0.14 * lampPulse).toFixed(4) + ")");
+          halo.addColorStop(0.55, "rgba(216, 163, 72, " + (0.05 * lampPulse).toFixed(4) + ")");
+          halo.addColorStop(1, "rgba(216, 163, 72, 0)");
+          dCtx.fillStyle = halo;
+          dCtx.fillRect(340, 80, 640, 620);
+
+          for (let i = 0; i < embers.length; i++) {
+            const m = embers[i];
+            const sway = Math.sin(t * m.freq + m.phase) * 9;
+            const x = m.x0 + m.vx * t + sway;
+            const y = m.y0 + m.vy * t;
+            const pulse = 0.55 + 0.45 * Math.sin(t * m.freq * 1.7 + m.phase);
+            const a = m.alpha * pulse;
+            const g = dCtx.createRadialGradient(x, y, 0, x, y, m.r * 3.0);
+            g.addColorStop(0, "rgba(255, 222, 152, " + a.toFixed(4) + ")");
+            g.addColorStop(0.5, "rgba(216, 163, 72, " + (a * 0.42).toFixed(4) + ")");
+            g.addColorStop(1, "rgba(216, 163, 72, 0)");
+            dCtx.fillStyle = g;
+            dCtx.beginPath();
+            dCtx.arc(x, y, m.r * 3.0, 0, Math.PI * 2);
+            dCtx.fill();
+          }
+
+          // 2. Animated charcoal pencil strokes inside sketchbook (t = 0.12s -> 3.2s)
+          sCtx.clearRect(0, 0, 420, 460);
+          const u = clamp((t - 0.12) / 3.08, 0, 1);
+          if (u <= 0) return;
+
+          // Gently fade strokes back as finished portrait cross-fades in (t = 3.1s -> 4.8s)
+          const strokeMasterAlpha = t <= 3.1 ? 1 : clamp(1 - (t - 3.1) / 1.7 * 0.78, 0.22, 1);
+          sCtx.lineCap = "round";
+          sCtx.lineJoin = "round";
+
+          let tipPt = null;
+          for (let i = 0; i < strokeSpecs.length; i++) {
+            const sp = strokeSpecs[i];
+            const frac = clamp((u - sp.t0) / (sp.t1 - sp.t0), 0, 1);
+            if (frac <= 0) continue;
+
+            const sub = samplePolyline(sp.pts, frac);
+            if (sub.length < 2) continue;
+
+            sCtx.strokeStyle = "rgba(43, 37, 32, " + (sp.a * strokeMasterAlpha).toFixed(4) + ")";
+            sCtx.lineWidth = sp.w;
+            sCtx.beginPath();
+            sCtx.moveTo(sub[0][0], sub[0][1]);
+            for (let k = 1; k < sub.length - 1; k++) {
+              const mx = (sub[k][0] + sub[k + 1][0]) * 0.5;
+              const my = (sub[k][1] + sub[k + 1][1]) * 0.5;
+              sCtx.quadraticCurveTo(sub[k][0], sub[k][1], mx, my);
+            }
+            const last = sub[sub.length - 1];
+            sCtx.lineTo(last[0], last[1]);
+            sCtx.stroke();
+
+            if (frac > 0 && frac < 1) {
+              tipPt = last;
+            }
+          }
+
+          // Subtle active charcoal nib dot while drawing
+          if (tipPt && u < 0.99) {
+            sCtx.fillStyle = "rgba(43, 37, 32, " + (0.85 * strokeMasterAlpha).toFixed(4) + ")";
+            sCtx.beginPath();
+            sCtx.arc(tipPt[0], tipPt[1], 2.5, 0, Math.PI * 2);
+            sCtx.fill();
+          }
+        }
+
+        const tl = gsap.timeline({ paused: true });
+        const state = { t: 0 };
+        draw(0);
+
+        tl.to(state, {
+          t: DUR,
+          duration: DUR,
+          ease: "none",
+          onUpdate: function () {
+            draw(state.t);
+          }
+        }, 0);
+
+        tl.fromTo(
+          "#s04-plate",
+          { scale: 1.02, x: 0 },
+          { scale: 1.08, x: 18, duration: DUR, ease: "sine.inOut" },
+          0
+        );
+
+        tl.fromTo(
+          "#s04-label",
+          { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.72, ease: "power3.out" },
+          0.15
+        );
+
+        tl.fromTo(
+          "#s04-sketchbook",
+          { opacity: 0.45, x: 16, rotation: 1.2 },
+          { opacity: 1, x: 0, rotation: 0, duration: 0.65, ease: "power3.out" },
+          0
+        );
+
+        tl.fromTo(
+          "#s04-portrait-img",
+          { opacity: 0 },
+          { opacity: 1, duration: 2.2, ease: "sine.inOut" },
+          2.3
+        );
+
+        tl.fromTo(
+          "#s04-date-rule",
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 1, duration: 0.55, ease: "power3.out" },
+          2.9
+        );
+
+        tl.fromTo(
+          "#s04-sketch-date",
+          { opacity: 0, y: 10 },
+          { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" },
+          3.1
+        );
+
+        window.__timelines = window.__timelines || {};
+        window.__timelines["scene-04"] = tl;
+      })();
+    </script>
+  </template>
+</body>
+</html>

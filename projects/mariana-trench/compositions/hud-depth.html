@@ -1,0 +1,232 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      font-family: 'Roboto Mono', monospace;
+    }
+    .hud-wrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 156px;
+      height: 1080px;
+      background: linear-gradient(90deg, rgba(2, 8, 20, 0) 0%, rgba(2, 8, 20, 0.72) 28%, rgba(2, 8, 20, 0.88) 100%);
+      border-left: 1px solid rgba(56, 189, 248, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding: 46px 18px 46px 10px;
+      box-sizing: border-box;
+    }
+    .hud-canvas {
+      position: absolute;
+      inset: 0;
+      width: 156px;
+      height: 1080px;
+    }
+    .hud-readout {
+      position: relative;
+      z-index: 2;
+      text-align: right;
+      margin-bottom: 12px;
+    }
+    .hud-label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: rgba(148, 163, 184, 0.85);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .hud-depth {
+      font-size: 19px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #38bdf8;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
+    }
+    .hud-atm {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fbbf24;
+    }
+    .hud-zone {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      text-align: right;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(226, 232, 240, 0.86);
+      line-height: 1.35;
+    }
+  </style>
+  <div id="root" data-composition-id="hud-depth" data-width="1920" data-height="1080" data-duration="77.905">
+    <div id="hud-stage" class="clip" data-start="0" data-duration="77.905" data-layout-ignore>
+      <div class="hud-wrap" id="hudWrap" data-layout-ignore>
+        <canvas class="hud-canvas" id="hudCanvas" width="156" height="1080" data-layout-ignore></canvas>
+        <div class="hud-readout" data-layout-ignore>
+          <div class="hud-label">ĐỘ SÂU</div>
+          <div class="hud-depth" id="hudDepth">0 m</div>
+          <div class="hud-atm" id="hudAtm">1 atm</div>
+        </div>
+        <div class="hud-zone" id="hudZone" data-layout-ignore>MẶT BIỂN</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const canvas = document.getElementById("hudCanvas");
+    const ctx = canvas.getContext("2d");
+    const depthEl = document.getElementById("hudDepth");
+    const atmEl = document.getElementById("hudAtm");
+    const zoneEl = document.getElementById("hudZone");
+    const wrapEl = document.getElementById("hudWrap");
+
+    // Depth keyframes matched to exact 10-scene narrative timeline
+    const KEYS = [
+      [0.0, 0],
+      [6.838, 0],
+      [9.6, 200],
+      [15.002, 1000],
+      [17.5, 3800],
+      [22.477, 3800],
+      [25.5, 6500],
+      [30.413, 10984],
+      [33.5, 8849],
+      [37.430, 10984],
+      [45.389, 10984],
+      [48.5, 8178],
+      [53.913, 10984],
+      [61.506, 10984],
+      [68.969, 10928],
+      [73.2, 10984],
+      [77.905, 0],
+    ];
+
+    function sampleDepth(t) {
+      if (t <= KEYS[0][0]) return KEYS[0][1];
+      for (let i = 0; i < KEYS.length - 1; i++) {
+        const [t0, d0] = KEYS[i];
+        const [t1, d1] = KEYS[i + 1];
+        if (t >= t0 && t <= t1) {
+          const u = (t - t0) / Math.max(0.001, t1 - t0);
+          const ease = u * u * (3 - 2 * u);
+          return d0 + (d1 - d0) * ease;
+        }
+      }
+      return KEYS[KEYS.length - 1][1];
+    }
+
+    function zoneName(d) {
+      if (d < 10) return "MẶT BIỂN";
+      if (d <= 200) return "TẦNG ÁNH SÁNG";
+      if (d <= 1000) return "CHẠNG VẠNG";
+      if (d <= 4000) return "TẦNG TỐI ĐEN";
+      if (d <= 6000) return "VỰC THẲM";
+      return "VÙNG HADAL";
+    }
+
+    function fmtNum(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    }
+
+    function drawHud(t) {
+      const d = sampleDepth(t);
+      const atm = Math.max(1, Math.round(1 + (d / 10984) * 1085));
+      depthEl.textContent = d < 5 ? "0 m" : `-${fmtNum(d)} m`;
+      atmEl.textContent = `${fmtNum(atm)} atm`;
+      zoneEl.textContent = zoneName(d);
+
+      // Gentle fade-in at opening & subtle fade-out at very end
+      let op = 1;
+      if (t < 0.8) op = t / 0.8;
+      else if (t > 76.4) op = Math.max(0, (77.905 - t) / 1.505);
+      wrapEl.style.opacity = String(op.toFixed(3));
+
+      ctx.clearRect(0, 0, 156, 1080);
+      const topY = 175;
+      const botY = 955;
+      const trackX = 122;
+      const span = botY - topY;
+
+      // Vertical depth rail
+      const railGrad = ctx.createLinearGradient(0, topY, 0, botY);
+      railGrad.addColorStop(0, "rgba(56, 189, 248, 0.7)");
+      railGrad.addColorStop(0.35, "rgba(37, 99, 235, 0.5)");
+      railGrad.addColorStop(0.75, "rgba(139, 92, 246, 0.55)");
+      railGrad.addColorStop(1, "rgba(245, 158, 11, 0.85)");
+      ctx.strokeStyle = railGrad;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(trackX, topY);
+      ctx.lineTo(trackX, botY);
+      ctx.stroke();
+
+      // Depth landmark ticks
+      const marks = [
+        [0, "0m"],
+        [1000, "1km"],
+        [3800, "3.8km"],
+        [6000, "6km"],
+        [8849, "8.8km"],
+        [10984, "11km"],
+      ];
+      ctx.font = "600 11px 'Roboto Mono', monospace";
+      ctx.textAlign = "right";
+      for (const [md, label] of marks) {
+        const y = topY + (md / 10984) * span;
+        const active = d >= md - 120;
+        ctx.strokeStyle = active ? "rgba(56, 189, 248, 0.9)" : "rgba(148, 163, 184, 0.35)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(trackX - 9, y);
+        ctx.lineTo(trackX + 6, y);
+        ctx.stroke();
+        ctx.fillStyle = active ? "rgba(226, 232, 240, 0.92)" : "rgba(148, 163, 184, 0.52)";
+        ctx.fillText(label, trackX - 15, y + 4);
+      }
+
+      // Active progress fill
+      const curY = topY + Math.min(1, Math.max(0, d / 10984)) * span;
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(trackX, topY);
+      ctx.lineTo(trackX, curY);
+      ctx.stroke();
+
+      // Glowing submarine cursor diamond
+      const glow = ctx.createRadialGradient(trackX, curY, 1, trackX, curY, 22);
+      glow.addColorStop(0, "rgba(56, 189, 248, 0.95)");
+      glow.addColorStop(0.5, "rgba(56, 189, 248, 0.35)");
+      glow.addColorStop(1, "rgba(56, 189, 248, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(trackX, curY, 22, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath();
+      ctx.moveTo(trackX, curY - 7);
+      ctx.lineTo(trackX + 7, curY);
+      ctx.lineTo(trackX, curY + 7);
+      ctx.lineTo(trackX - 7, curY);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    const state = { t: 0 };
+    const tl = gsap.timeline({ paused: true });
+    tl.to(state, { t: 77.905, duration: 77.905, ease: "none", onUpdate: () => drawHud(state.t) }, 0);
+    drawHud(0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["hud-depth"] = tl;
+  </script>
+</template>

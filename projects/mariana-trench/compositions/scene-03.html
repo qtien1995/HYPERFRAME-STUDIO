@@ -1,0 +1,663 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #020612;
+      color: #f8fafc;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    #s03-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse 68% 76% at 36% 48%, #07142b 0%, #030917 52%, #020612 100%);
+    }
+
+    .s03-ambient-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Left / Main Hero Archival NOAA ROV Frame: x=84..1160, y=96..884 (1076 x 788) */
+    .s03-hero-frame {
+      position: absolute;
+      left: 84px;
+      top: 96px;
+      width: 1076px;
+      height: 788px;
+      z-index: 2;
+      overflow: hidden;
+      background: #01040b;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      box-sizing: border-box;
+    }
+
+    .s03-titanic-img {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1076px;
+      height: 788px;
+      object-fit: cover;
+      object-position: 54% 48%;
+      transform-origin: 54% 52%;
+      filter: contrast(1.16) brightness(0.94) saturate(1.06);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .s03-rov-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1076px;
+      height: 788px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Right Documentary Data Panel: x=1205..1725, y=96..884 (520 x 788) */
+    .s03-data-panel {
+      position: absolute;
+      left: 1205px;
+      top: 96px;
+      width: 520px;
+      height: 788px;
+      z-index: 4;
+      background: linear-gradient(180deg, rgba(6, 18, 38, 0.94) 0%, rgba(2, 8, 20, 0.97) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 28px 22px 28px;
+    }
+
+    .s03-panel-topbar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #fbbf24 0%, #38bdf8 100%);
+    }
+
+    .s03-panel-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+    }
+
+    .s03-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #38bdf8;
+      margin: 0;
+    }
+
+    .s03-depth-hero {
+      font-family: 'Oswald', sans-serif;
+      font-size: 84px;
+      font-weight: 700;
+      line-height: 0.98;
+      color: #fbbf24;
+      letter-spacing: -0.01em;
+      margin: 2px 0 0 0;
+      text-shadow: 0 0 32px rgba(251, 191, 36, 0.34);
+    }
+
+    .s03-subtitle {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin: 2px 0 0 0;
+    }
+
+    .s03-chart-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .s03-chart-canvas {
+      display: block;
+      width: 462px;
+      height: 554px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-03" data-width="1920" data-height="1080" data-duration="7.475">
+    <div id="s03-stage" class="clip" data-start="0" data-duration="7.475">
+      <canvas id="s03-ambient-canvas" class="s03-ambient-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <div id="s03-hero-frame" class="s03-hero-frame" data-layout-ignore>
+        <img
+          id="s03-titanic-img"
+          class="s03-titanic-img"
+          src="assets/media/titanic-bow.jpg"
+          alt="Ảnh tư liệu NOAA mũi tàu RMS Titanic ở độ sâu 3.800m"
+          data-layout-ignore
+        />
+        <canvas id="s03-rov-canvas" class="s03-rov-canvas" width="1076" height="788" data-layout-ignore></canvas>
+      </div>
+
+      <div id="s03-data-panel" class="s03-data-panel">
+        <div class="s03-panel-topbar" data-layout-ignore></div>
+        <div id="s03-panel-header" class="s03-panel-header">
+          <p class="s03-kicker">SO SÁNH ĐỘ SÂU · TẦNG TỐI ĐEN</p>
+          <div class="s03-depth-hero">-3.800 m</div>
+          <p class="s03-subtitle">Xác tàu RMS Titanic (Đắm năm 1912)</p>
+        </div>
+        <div class="s03-chart-wrap" data-layout-ignore>
+          <canvas id="s03-chart-canvas" class="s03-chart-canvas" width="462" height="554" data-layout-ignore></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const DUR = 7.475;
+      const ambCanvas = document.getElementById("s03-ambient-canvas");
+      const ambCtx = ambCanvas.getContext("2d");
+      const rovCanvas = document.getElementById("s03-rov-canvas");
+      const rovCtx = rovCanvas.getContext("2d");
+      const chartCanvas = document.getElementById("s03-chart-canvas");
+      const chartCtx = chartCanvas.getContext("2d");
+      const titanicImg = document.getElementById("s03-titanic-img");
+
+      const ROV_W = 1076;
+      const ROV_H = 788;
+      const CW = 462;
+      const CH = 554;
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return () => {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(20260303);
+
+      function clamp01(v) {
+        return v < 0 ? 0 : v > 1 ? 1 : v;
+      }
+
+      function lerp(a, b, u) {
+        return a + (b - a) * u;
+      }
+
+      function easeOutCubic(u) {
+        return 1 - Math.pow(1 - clamp01(u), 3);
+      }
+
+      function easeInOutCubic(u) {
+        const c = clamp01(u);
+        return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+      }
+
+      // Pre-computed underwater abyssal sediment particles inside ROV camera view
+      const sediment = [];
+      for (let i = 0; i < 125; i++) {
+        sediment.push({
+          x: rand() * ROV_W,
+          y: rand() * ROV_H,
+          r: 0.9 + rand() * 2.6,
+          vx: -6 + rand() * 14,
+          vy: 6 + rand() * 18,
+          phase: rand() * Math.PI * 2,
+          alpha: 0.16 + rand() * 0.44,
+        });
+      }
+
+      // Draw subtle documentary top header rule on ambient canvas once
+      function drawStaticAmbient() {
+        ambCtx.clearRect(0, 0, 1920, 1080);
+
+        ambCtx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+        ambCtx.lineWidth = 1;
+        ambCtx.beginPath();
+        ambCtx.moveTo(84, 62);
+        ambCtx.lineTo(1725, 62);
+        ambCtx.stroke();
+
+        ambCtx.font = "700 11px 'Roboto Mono', monospace";
+        ambCtx.fillStyle = "rgba(148, 163, 184, 0.7)";
+        ambCtx.textAlign = "left";
+        ambCtx.fillText("BATHYPELAGIC ARCHIVE // RMS TITANIC WRECK SITE", 84, 52);
+        ambCtx.textAlign = "right";
+        ambCtx.fillText("DEPTH BENCHMARK · 3.800 M VS 10.984 M", 1725, 52);
+      }
+      drawStaticAmbient();
+
+      // Offscreen mask canvas for crisp volumetric dual-spotlight darkness reveal
+      const maskCanvas = document.createElement("canvas");
+      maskCanvas.width = ROV_W;
+      maskCanvas.height = ROV_H;
+      const maskCtx = maskCanvas.getContext("2d");
+
+      function drawRovOverlay(t) {
+        // Gentle Ken Burns pullback on real NOAA Titanic bow photograph (1.14 -> 1.03)
+        const kb = easeInOutCubic(t / DUR);
+        const scale = lerp(1.14, 1.03, kb);
+        const panX = lerp(12, -4, kb);
+        const panY = lerp(-8, 6, kb);
+        titanicImg.style.transform = `translate3d(${panX.toFixed(2)}px, ${panY.toFixed(2)}px, 0) scale(${scale.toFixed(5)})`;
+
+        // Sweep progress (0..2.25s): twin ROV beams converge onto the rusted bow prow
+        const sweep = easeInOutCubic(clamp01(t / 2.25));
+        const swayX = Math.sin(t * 1.15) * 14;
+        const swayY = Math.cos(t * 0.9) * 10;
+
+        // Beam 1 sweeps from upper-left railing toward central bow prow
+        const b1x = lerp(330, 565, sweep) + swayX;
+        const b1y = lerp(290, 465, sweep) + swayY;
+        const b1r = lerp(285, 510, sweep);
+
+        // Beam 2 sweeps from upper-right dark void toward railing curve
+        const b2x = lerp(890, 665, sweep) - swayX * 0.7;
+        const b2y = lerp(180, 355, sweep) + swayY * 0.6;
+        const b2r = lerp(220, 440, sweep);
+
+        // 1. Paint darkness shroud on offscreen mask, then carve bright beam holes
+        maskCtx.globalCompositeOperation = "source-over";
+        maskCtx.clearRect(0, 0, ROV_W, ROV_H);
+        // Ambient darkness relaxes smoothly from 0.88 -> 0.56 as ROV illuminates wreck
+        const baseDark = lerp(0.86, 0.44, sweep);
+        maskCtx.fillStyle = `rgba(1, 5, 14, ${baseDark.toFixed(3)})`;
+        maskCtx.fillRect(0, 0, ROV_W, ROV_H);
+
+        maskCtx.globalCompositeOperation = "destination-out";
+        for (const [bx, by, br] of [[b1x, b1y, b1r], [b2x, b2y, b2r]]) {
+          const cut = maskCtx.createRadialGradient(bx, by, br * 0.08, bx, by, br);
+          cut.addColorStop(0, "rgba(0, 0, 0, 1)");
+          cut.addColorStop(0.55, "rgba(0, 0, 0, 0.78)");
+          cut.addColorStop(1, "rgba(0, 0, 0, 0)");
+          maskCtx.fillStyle = cut;
+          maskCtx.beginPath();
+          maskCtx.arc(bx, by, br, 0, Math.PI * 2);
+          maskCtx.fill();
+        }
+
+        rovCtx.clearRect(0, 0, ROV_W, ROV_H);
+        rovCtx.drawImage(maskCanvas, 0, 0);
+
+        // 2. Additive Volumetric Submersible Light Cones (Tyndall underwater beams)
+        rovCtx.save();
+        rovCtx.globalCompositeOperation = "lighter";
+
+        // Left-top ROV light shaft
+        const c1 = rovCtx.createLinearGradient(80, -20, b1x, b1y + 110);
+        c1.addColorStop(0, "rgba(186, 230, 253, 0.24)");
+        c1.addColorStop(0.45, "rgba(56, 189, 248, 0.12)");
+        c1.addColorStop(1, "rgba(14, 116, 144, 0)");
+        rovCtx.fillStyle = c1;
+        rovCtx.beginPath();
+        rovCtx.moveTo(40, -10);
+        rovCtx.lineTo(145, -10);
+        rovCtx.lineTo(b1x + 250, b1y + 185);
+        rovCtx.lineTo(b1x - 210, b1y + 220);
+        rovCtx.closePath();
+        rovCtx.fill();
+
+        // Right-top ROV warm-white secondary beam
+        const c2 = rovCtx.createLinearGradient(ROV_W - 70, -20, b2x, b2y + 90);
+        c2.addColorStop(0, "rgba(254, 243, 199, 0.18)");
+        c2.addColorStop(0.45, "rgba(56, 189, 248, 0.09)");
+        c2.addColorStop(1, "rgba(14, 116, 144, 0)");
+        rovCtx.fillStyle = c2;
+        rovCtx.beginPath();
+        rovCtx.moveTo(ROV_W - 140, -10);
+        rovCtx.lineTo(ROV_W - 35, -10);
+        rovCtx.lineTo(b2x + 190, b2y + 190);
+        rovCtx.lineTo(b2x - 210, b2y + 160);
+        rovCtx.closePath();
+        rovCtx.fill();
+
+        // 3. Floating Abyssal Sediment Motes illuminated inside spotlight cones
+        for (let i = 0; i < sediment.length; i++) {
+          const p = sediment[i];
+          const px = ((p.x + p.vx * t + Math.sin(t * 1.1 + p.phase) * 7) % ROV_W + ROV_W) % ROV_W;
+          const py = ((p.y + p.vy * t) % ROV_H + ROV_H) % ROV_H;
+          const d1 = Math.hypot(px - b1x, py - b1y) / b1r;
+          const d2 = Math.hypot(px - b2x, py - b2y) / b2r;
+          const lit = clamp01(1.15 - Math.min(d1, d2));
+          const a = p.alpha * (0.22 + 0.95 * lit);
+          rovCtx.fillStyle = lit > 0.45
+            ? `rgba(224, 242, 254, ${a.toFixed(3)})`
+            : `rgba(148, 163, 184, ${(a * 0.65).toFixed(3)})`;
+          rovCtx.beginPath();
+          rovCtx.arc(px, py, p.r * (0.85 + lit * 0.4), 0, Math.PI * 2);
+          rovCtx.fill();
+        }
+        rovCtx.restore();
+
+        // 4. Subtle edge vignette inside archival viewport
+        const edgeVig = rovCtx.createLinearGradient(0, 0, 0, ROV_H);
+        edgeVig.addColorStop(0, "rgba(2, 6, 18, 0.56)");
+        edgeVig.addColorStop(0.14, "rgba(2, 6, 18, 0)");
+        edgeVig.addColorStop(0.82, "rgba(2, 6, 18, 0)");
+        edgeVig.addColorStop(1, "rgba(2, 6, 18, 0.82)");
+        rovCtx.fillStyle = edgeVig;
+        rovCtx.fillRect(0, 0, ROV_W, ROV_H);
+
+        // 5. Crisp NOAA ROV Hercules Reticles & Telemetry Overlays
+        const pad = 22;
+        const bLen = 20;
+        rovCtx.strokeStyle = "rgba(56, 189, 248, 0.78)";
+        rovCtx.lineWidth = 2;
+        const corners = [
+          [pad, pad, 1, 1],
+          [ROV_W - pad, pad, -1, 1],
+          [pad, ROV_H - pad, 1, -1],
+          [ROV_W - pad, ROV_H - pad, -1, -1],
+        ];
+        for (const [cx, cy, sx, sy] of corners) {
+          rovCtx.beginPath();
+          rovCtx.moveTo(cx, cy + sy * bLen);
+          rovCtx.lineTo(cx, cy);
+          rovCtx.lineTo(cx + sx * bLen, cy);
+          rovCtx.stroke();
+        }
+
+        // Top-left ROV badge with pulsing red REC indicator
+        const recPulse = 0.45 + 0.55 * Math.sin(t * 5.2);
+        rovCtx.fillStyle = "rgba(2, 8, 20, 0.76)";
+        rovCtx.fillRect(pad + 12, pad + 10, 296, 32);
+        rovCtx.fillStyle = `rgba(248, 113, 113, ${recPulse.toFixed(3)})`;
+        rovCtx.beginPath();
+        rovCtx.arc(pad + 28, pad + 26, 4.5, 0, Math.PI * 2);
+        rovCtx.fill();
+
+        rovCtx.font = "700 12px 'Roboto Mono', monospace";
+        rovCtx.fillStyle = "#f8fafc";
+        rovCtx.textAlign = "left";
+        rovCtx.fillText("ROV HERCULES · NOAA ARCHIVE", pad + 42, pad + 30);
+
+        // Top-right wreck site coordinates
+        rovCtx.fillStyle = "rgba(2, 8, 20, 0.74)";
+        rovCtx.fillRect(ROV_W - pad - 284, pad + 10, 272, 32);
+        rovCtx.fillStyle = "#38bdf8";
+        rovCtx.textAlign = "right";
+        rovCtx.fillText("41°43'57\"N · 49°56'49\"W", ROV_W - pad - 24, pad + 30);
+
+        // Subtle center optical crosshair
+        const mx = ROV_W * 0.5;
+        const my = ROV_H * 0.5;
+        rovCtx.strokeStyle = "rgba(226, 232, 240, 0.24)";
+        rovCtx.lineWidth = 1.2;
+        rovCtx.beginPath();
+        rovCtx.moveTo(mx - 22, my);
+        rovCtx.lineTo(mx - 8, my);
+        rovCtx.moveTo(mx + 8, my);
+        rovCtx.lineTo(mx + 22, my);
+        rovCtx.moveTo(mx, my - 22);
+        rovCtx.lineTo(mx, my - 8);
+        rovCtx.moveTo(mx, my + 8);
+        rovCtx.lineTo(mx, my + 22);
+        rovCtx.stroke();
+
+        // Bottom telemetry bar inside ROV frame
+        rovCtx.fillStyle = "rgba(2, 8, 20, 0.82)";
+        rovCtx.fillRect(pad + 12, ROV_H - pad - 44, ROV_W - (pad + 12) * 2, 34);
+        rovCtx.font = "700 13px 'Roboto Mono', monospace";
+        rovCtx.fillStyle = "#fbbf24";
+        rovCtx.textAlign = "left";
+        rovCtx.fillText("RMS TITANIC · MŨI TÀU PHÍA TRƯỚC", pad + 26, ROV_H - pad - 22);
+        rovCtx.fillStyle = "#cbd5e1";
+        rovCtx.textAlign = "right";
+        rovCtx.fillText("ĐỘ SÂU: -3.800 M · ÁP SUẤT: 375 ATM", ROV_W - pad - 26, ROV_H - pad - 22);
+      }
+
+      // Draw crisp Vertical Comparative Depth Ratio Scale inside right panel
+      function drawDepthComparison(t) {
+        chartCtx.clearRect(0, 0, CW, CH);
+
+        const barX = 16;
+        const barW = 74;
+        const topY = 22;
+        const botY = 516;
+        const totalH = botY - topY; // 494px = 10,984m
+        const titanicRatio = 3800 / 10984; // 0.345958 (~34.6%)
+        const titanicY = topY + totalH * titanicRatio; // ~192.9px
+
+        // Animation timings aligned to narration beats
+        const goldProg = easeOutCubic(clamp01((t + 0.35) / 1.85)); // already visibly drawn at t=0, locks by t=1.5s
+        const abyssProg = easeOutCubic(clamp01((t - 2.35) / 1.95)); // plunges downward from Titanic to Mariana
+        const pctReveal = easeOutCubic(clamp01((t - 3.65) / 0.85)); // crisp reveal at t=3.8s
+        const remainReveal = easeOutCubic(clamp01((t - 4.15) / 0.95)); // remaining 7.184m callout
+
+        // Full vertical track enclosure
+        chartCtx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        chartCtx.fillRect(barX, topY, barW, totalH);
+        chartCtx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+        chartCtx.lineWidth = 1.4;
+        chartCtx.strokeRect(barX, topY, barW, totalH);
+
+        // Subtle horizontal 1km tick marks inside shaft
+        chartCtx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+        chartCtx.lineWidth = 1;
+        for (let km = 1; km <= 10; km++) {
+          const ty = topY + (km * 1000 / 10984) * totalH;
+          chartCtx.beginPath();
+          chartCtx.moveTo(barX, ty);
+          chartCtx.lineTo(barX + barW, ty);
+          chartCtx.stroke();
+        }
+
+        // 1. Gold upper bar: 0m -> -3.800m (RMS Titanic)
+        const goldH = (titanicY - topY) * goldProg;
+        const goldGrad = chartCtx.createLinearGradient(0, topY, 0, titanicY);
+        goldGrad.addColorStop(0, "#fde68a");
+        goldGrad.addColorStop(0.45, "#fbbf24");
+        goldGrad.addColorStop(1, "#d97706");
+        chartCtx.fillStyle = goldGrad;
+        chartCtx.fillRect(barX + 2, topY + 2, barW - 4, Math.max(4, goldH - 2));
+
+        // 2. Remaining abyssal chasm bar: -3.800m -> -10.984m (Mariana Trench)
+        const abyssMaxH = botY - titanicY;
+        const abyssH = abyssMaxH * abyssProg;
+        if (abyssH > 1) {
+          const abyssGrad = chartCtx.createLinearGradient(0, titanicY, 0, botY);
+          abyssGrad.addColorStop(0, "rgba(14, 165, 233, 0.42)");
+          abyssGrad.addColorStop(0.55, "rgba(79, 70, 229, 0.62)");
+          abyssGrad.addColorStop(1, "rgba(34, 211, 238, 0.88)");
+          chartCtx.fillStyle = abyssGrad;
+          chartCtx.fillRect(barX + 2, titanicY, barW - 4, abyssH - 2);
+
+          // Animated pulsing downward chevrons inside the abyssal bar
+          const pulseShift = (t * 48) % 36;
+          chartCtx.save();
+          chartCtx.beginPath();
+          chartCtx.rect(barX + 4, titanicY + 8, barW - 8, Math.max(0, abyssH - 16));
+          chartCtx.clip();
+          chartCtx.strokeStyle = "rgba(224, 242, 254, 0.48)";
+          chartCtx.lineWidth = 2;
+          for (let cy = titanicY - 24 + pulseShift; cy < titanicY + abyssH; cy += 36) {
+            const cx = barX + barW * 0.5;
+            chartCtx.beginPath();
+            chartCtx.moveTo(cx - 14, cy);
+            chartCtx.lineTo(cx, cy + 10);
+            chartCtx.lineTo(cx + 14, cy);
+            chartCtx.stroke();
+          }
+          chartCtx.restore();
+        }
+
+        // Top 0m surface marker
+        chartCtx.strokeStyle = "#38bdf8";
+        chartCtx.lineWidth = 2;
+        chartCtx.beginPath();
+        chartCtx.moveTo(barX - 6, topY);
+        chartCtx.lineTo(barX + barW + 18, topY);
+        chartCtx.stroke();
+
+        chartCtx.font = "700 12px 'Roboto Mono', monospace";
+        chartCtx.fillStyle = "#94a3b8";
+        chartCtx.textAlign = "left";
+        chartCtx.fillText("0 M · MẶT BIỂN", barX + barW + 24, topY + 4);
+
+        // Titanic -3.800m landmark rule across width
+        chartCtx.strokeStyle = "#fbbf24";
+        chartCtx.lineWidth = 2.4;
+        chartCtx.beginPath();
+        chartCtx.moveTo(barX - 8, titanicY);
+        chartCtx.lineTo(CW - 6, titanicY);
+        chartCtx.stroke();
+
+        // Glowing gold diamond marker at Titanic level
+        chartCtx.fillStyle = "#fbbf24";
+        chartCtx.beginPath();
+        chartCtx.moveTo(barX + barW, titanicY - 6);
+        chartCtx.lineTo(barX + barW + 6, titanicY);
+        chartCtx.lineTo(barX + barW, titanicY + 6);
+        chartCtx.lineTo(barX + barW - 6, titanicY);
+        chartCtx.closePath();
+        chartCtx.fill();
+
+        // Bottom -10.984m Mariana floor marker
+        const bottomPulse = 0.65 + 0.35 * Math.sin(t * 4.2);
+        chartCtx.strokeStyle = `rgba(34, 211, 238, ${bottomPulse.toFixed(3)})`;
+        chartCtx.lineWidth = 2.4;
+        chartCtx.beginPath();
+        chartCtx.moveTo(barX - 8, botY);
+        chartCtx.lineTo(CW - 6, botY);
+        chartCtx.stroke();
+
+        chartCtx.font = "700 13px 'Roboto Mono', monospace";
+        chartCtx.fillStyle = "#22d3ee";
+        chartCtx.textAlign = "left";
+        chartCtx.fillText("-10.984 M · RÃNH MARIANA", barX + barW + 24, botY + 5);
+
+        // 3. Upper-Right Callout Block: Bold 34,6% — "MỚI 1/3 CHẶNG ĐƯỜNG"
+        const colX = barX + barW + 24;
+        {
+          // Subtle ghost outline visible early, pops sharply at t=3.8s
+          const a = 0.14 + 0.86 * pctReveal;
+          const yLift = (1 - pctReveal) * 14;
+          const pctVal = 34.6 * clamp01(0.2 + 0.8 * pctReveal);
+
+          chartCtx.save();
+          chartCtx.globalAlpha = a;
+
+          // Highlight glow on narration beat (~5.2s - 6.8s)
+          const beatGlow = Math.exp(-Math.pow((t - 5.8) / 1.0, 2));
+          if (beatGlow > 0.05) {
+            const g = chartCtx.createRadialGradient(colX + 95, 108, 8, colX + 95, 108, 120);
+            g.addColorStop(0, `rgba(251, 191, 36, ${(0.26 * beatGlow).toFixed(3)})`);
+            g.addColorStop(1, "rgba(251, 191, 36, 0)");
+            chartCtx.fillStyle = g;
+            chartCtx.fillRect(colX - 10, 30, 340, 155);
+          }
+
+          chartCtx.font = "700 76px 'Oswald', sans-serif";
+          chartCtx.fillStyle = "#fbbf24";
+          chartCtx.textAlign = "left";
+          chartCtx.fillText(`${pctVal.toFixed(1).replace(".", ",")}%`, colX, 122 + yLift);
+
+          // Pill badge "MỚI 1/3 CHẶNG ĐƯỜNG"
+          const pillY = 138 + yLift;
+          chartCtx.fillStyle = "rgba(251, 191, 36, 0.16)";
+          chartCtx.fillRect(colX, pillY, 272, 34);
+          chartCtx.strokeStyle = "rgba(251, 191, 36, 0.65)";
+          chartCtx.lineWidth = 1.2;
+          chartCtx.strokeRect(colX, pillY, 272, 34);
+
+          chartCtx.font = "800 17px 'Be Vietnam Pro', sans-serif";
+          chartCtx.fillStyle = "#f8fafc";
+          chartCtx.fillText("MỚI 1/3 CHẶNG ĐƯỜNG", colX + 14, pillY + 23);
+
+          chartCtx.restore();
+        }
+
+        // 4. Lower-Right Dramatic Downward Arrow & "+7.184 m" remaining depth callout
+        if (remainReveal > 0.01) {
+          chartCtx.save();
+          chartCtx.globalAlpha = remainReveal;
+
+          const arrowX = colX + 14;
+          const aTop = titanicY + 26;
+          const aBot = lerp(aTop + 20, botY - 34, remainReveal);
+
+          // Vertical glowing shaft
+          const shaftGrad = chartCtx.createLinearGradient(0, aTop, 0, botY - 24);
+          shaftGrad.addColorStop(0, "#fbbf24");
+          shaftGrad.addColorStop(0.35, "#38bdf8");
+          shaftGrad.addColorStop(1, "#22d3ee");
+          chartCtx.strokeStyle = shaftGrad;
+          chartCtx.lineWidth = 3.2;
+          chartCtx.beginPath();
+          chartCtx.moveTo(arrowX, aTop);
+          chartCtx.lineTo(arrowX, aBot);
+          chartCtx.stroke();
+
+          // Dramatic arrowhead pointing down to Mariana bottom
+          chartCtx.fillStyle = "#22d3ee";
+          chartCtx.beginPath();
+          chartCtx.moveTo(arrowX, aBot + 14);
+          chartCtx.lineTo(arrowX - 10, aBot - 4);
+          chartCtx.lineTo(arrowX + 10, aBot - 4);
+          chartCtx.closePath();
+          chartCtx.fill();
+
+          // Text block beside vertical arrow
+          const tx = arrowX + 28;
+          const midY = (titanicY + botY) * 0.5 - 12;
+
+          chartCtx.font = "700 13px 'Roboto Mono', monospace";
+          chartCtx.fillStyle = "#94a3b8";
+          chartCtx.textAlign = "left";
+          chartCtx.fillText("PHẦN VỰC THẲM CÒN LẠI (65,4%)", tx, midY - 46);
+
+          chartCtx.font = "700 60px 'Oswald', sans-serif";
+          chartCtx.fillStyle = "#38bdf8";
+          chartCtx.fillText("+7.184 m", tx, midY + 14);
+
+          chartCtx.font = "600 18px 'Be Vietnam Pro', sans-serif";
+          chartCtx.fillStyle = "#e2e8f0";
+          chartCtx.fillText("Sâu thêm bên dưới Titanic", tx, midY + 46);
+          chartCtx.fillStyle = "#cbd5e1";
+          chartCtx.font = "600 16px 'Be Vietnam Pro', sans-serif";
+          chartCtx.fillText("để chạm đáy vực Challenger", tx, midY + 72);
+
+          chartCtx.restore();
+        }
+      }
+
+      function draw(t) {
+        drawRovOverlay(t);
+        drawDepthComparison(t);
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      const state = { t: 0 };
+      tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(state.t) }, 0);
+
+      tl.fromTo("#s03-panel-header", { opacity: 0.65, y: 14 }, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out" }, 0);
+
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-03"] = tl;
+    })();
+  </script>
+</template>

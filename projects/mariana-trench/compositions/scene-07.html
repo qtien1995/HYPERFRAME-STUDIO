@@ -1,0 +1,593 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #01050d;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #f8fafc;
+    }
+    .s07-bg-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+    }
+    .s07-header {
+      position: absolute;
+      left: 84px;
+      top: 58px;
+      z-index: 5;
+      max-width: 1580px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      width: 1636px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    .s07-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 15px;
+      letter-spacing: 0.2em;
+      color: #22d3ee;
+      text-transform: uppercase;
+      margin: 0 0 8px 0;
+    }
+    .s07-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin: 0;
+      line-height: 1.05;
+      color: #f8fafc;
+    }
+    .s07-env-pills {
+      display: flex;
+      gap: 14px;
+    }
+    .s07-pill {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(8, 22, 44, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd;
+    }
+    .s07-pill strong {
+      color: #fbbf24;
+    }
+    .s07-grid {
+      position: absolute;
+      left: 84px;
+      top: 192px;
+      width: 1636px;
+      height: 696px;
+      z-index: 5;
+      display: flex;
+      gap: 28px;
+    }
+    .s07-card {
+      position: relative;
+      flex: 1;
+      height: 696px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(6, 18, 36, 0.94) 0%, rgba(2, 8, 18, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .s07-card.active-cyan {
+      border-color: rgba(34, 211, 238, 0.65);
+    }
+    .s07-card.active-crimson {
+      border-color: rgba(251, 113, 133, 0.65);
+    }
+    .s07-viewport {
+      position: relative;
+      width: 100%;
+      height: 522px;
+      overflow: hidden;
+      background: #010611;
+    }
+    .s07-viewport canvas,
+    .s07-viewport img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .s07-photo-vent {
+      object-position: center 42%;
+    }
+    .s07-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(1, 6, 17, 0.28) 0%, rgba(1, 6, 17, 0) 35%, rgba(2, 8, 18, 0.95) 100%);
+      pointer-events: none;
+    }
+    .s07-badge {
+      position: absolute;
+      left: 18px;
+      top: 18px;
+      z-index: 4;
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 6px 12px;
+      border-radius: 6px;
+      background: rgba(2, 8, 20, 0.78);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #67e8f9;
+    }
+    .s07-badge.hot {
+      border-color: rgba(251, 113, 133, 0.6);
+      color: #fda4af;
+    }
+    .s07-reticle {
+      position: absolute;
+      inset: 12px;
+      pointer-events: none;
+      z-index: 3;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+    }
+    .s07-meta {
+      position: relative;
+      padding: 18px 24px 20px;
+      z-index: 4;
+    }
+    .s07-species-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .s07-species-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      margin: 0;
+    }
+    .s07-species-stat {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fbbf24;
+      white-space: nowrap;
+    }
+    .s07-species-stat.hot {
+      color: #fb7185;
+    }
+    .s07-latin {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 16px;
+      color: #38bdf8;
+      margin: 0 0 8px 0;
+    }
+    .s07-desc {
+      font-size: 17px;
+      line-height: 1.42;
+      color: #cbd5e1;
+      margin: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="scene-07" data-width="1920" data-height="1080">
+    <div id="s07-stage" class="clip" data-start="0" data-duration="8.524">
+      <canvas class="s07-bg-canvas" id="s07Bg" width="1920" height="1080" data-layout-ignore></canvas>
+
+      <div class="s07-header" id="s07Header">
+        <div>
+          <p class="s07-kicker">SINH QUYỂN VÙNG HADAL · KHÔNG ÁNH NẮNG</p>
+          <h1 class="s07-title">Sự Sống Nơi Bóng Tối Tuyệt Đối</h1>
+        </div>
+        <div class="s07-env-pills">
+          <div class="s07-pill">NHIỆT ĐỘ NƯỚC: <strong>1°C – 4°C</strong></div>
+          <div class="s07-pill">ÁNH SÁNG: <strong>0,00%</strong></div>
+        </div>
+      </div>
+
+      <div class="s07-grid">
+        <!-- Specimen 1: Bespoke Canvas 2D Translucent Mariana Snailfish -->
+        <div class="s07-card" id="s07Card1">
+          <div class="s07-viewport">
+            <canvas id="s07FishCanvas" width="526" height="522" data-layout-ignore></canvas>
+            <div class="s07-vignette" data-layout-ignore></div>
+            <div class="s07-reticle" data-layout-ignore></div>
+            <div class="s07-badge">SPECIMEN 01 · HADAL</div>
+          </div>
+          <div class="s07-meta">
+            <div class="s07-species-row">
+              <h2 class="s07-species-name">Cá Sên Mariana</h2>
+              <span class="s07-species-stat">-8.178 m</span>
+            </div>
+            <p class="s07-latin">Pseudoliparis swirei</p>
+            <p class="s07-desc">Cơ thể trong suốt dạng thạch, không vảy, xương sọ mềm thích nghi áp suất cực đại.</p>
+          </div>
+        </div>
+
+        <!-- Specimen 2: Real NOAA 1080p Bioluminescent Jellyfish & Ctenophore -->
+        <div class="s07-card" id="s07Card2">
+          <div class="s07-viewport">
+            <img id="s07JellyImg" src="assets/media/deep-jellyfish.jpg" alt="NOAA Bioluminescent Jellyfish" />
+            <img id="s07CtenoImg" src="assets/media/deep-ctenophore.jpg" alt="NOAA Bioluminescent Ctenophore" style="opacity: 0;" />
+            <div class="s07-vignette" data-layout-ignore></div>
+            <div class="s07-reticle" data-layout-ignore></div>
+            <div class="s07-badge">SPECIMEN 02 · NOAA ARCHIVE</div>
+          </div>
+          <div class="s07-meta">
+            <div class="s07-species-row">
+              <h2 class="s07-species-name">Phát Quang Sinh Học</h2>
+              <span class="s07-species-stat">BIOLUM</span>
+            </div>
+            <p class="s07-latin">Crossota sp. &amp; Ctenophora</p>
+            <p class="s07-desc">Tự tổng hợp ánh sáng lạnh trong đêm vĩnh cửu để thu hút con mồi và đánh lạc hướng kẻ săn.</p>
+          </div>
+        </div>
+
+        <!-- Specimen 3: Real NOAA Black Smoker Hydrothermal Vent -->
+        <div class="s07-card" id="s07Card3">
+          <div class="s07-viewport">
+            <img id="s07VentImg" class="s07-photo-vent" src="assets/media/hydrothermal-vent.jpg" alt="NOAA Hydrothermal Vent" />
+            <canvas id="s07VentFx" width="526" height="522" data-layout-ignore></canvas>
+            <div class="s07-vignette" data-layout-ignore></div>
+            <div class="s07-reticle" data-layout-ignore></div>
+            <div class="s07-badge hot">SPECIMEN 03 · NOAA VENT</div>
+          </div>
+          <div class="s07-meta">
+            <div class="s07-species-row">
+              <h2 class="s07-species-name">Miệng Phun Thủy Nhiệt</h2>
+              <span class="s07-species-stat hot">&gt; 350°C</span>
+            </div>
+            <p class="s07-latin">Chemosynthesis Ecosystem</p>
+            <p class="s07-desc">Giun ống và vi khuẩn hóa tổng hợp sống nhờ dòng khoáng chất nóng phun từ lõi Trái Đất.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const DUR = 8.524;
+      const bgCanvas = document.getElementById("s07Bg");
+      const bgCtx = bgCanvas.getContext("2d");
+      const fishCanvas = document.getElementById("s07FishCanvas");
+      const fishCtx = fishCanvas.getContext("2d");
+      const ventFxCanvas = document.getElementById("s07VentFx");
+      const ventCtx = ventFxCanvas.getContext("2d");
+
+      const headerEl = document.getElementById("s07Header");
+      const card1 = document.getElementById("s07Card1");
+      const card2 = document.getElementById("s07Card2");
+      const card3 = document.getElementById("s07Card3");
+      const jellyImg = document.getElementById("s07JellyImg");
+      const ctenoImg = document.getElementById("s07CtenoImg");
+      const ventImg = document.getElementById("s07VentImg");
+
+      // Deterministic PRNG
+      function seeded(seed) {
+        let s = seed % 2147483647;
+        if (s <= 0) s += 2147483646;
+        return () => (s = (s * 16807) % 2147483647) / 2147483647;
+      }
+
+      const rand = seeded(7079);
+      const plankton = Array.from({ length: 140 }, () => ({
+        x: rand() * 1920,
+        y: rand() * 1080,
+        r: 1.0 + rand() * 3.2,
+        vx: (rand() - 0.5) * 14,
+        vy: -6 - rand() * 16,
+        phase: rand() * Math.PI * 2,
+        speed: 0.7 + rand() * 1.8,
+        hue: rand() < 0.55 ? [34, 211, 238] : rand() < 0.82 ? [129, 140, 248] : [251, 191, 36],
+      }));
+
+      const fishMotes = Array.from({ length: 48 }, () => ({
+        x: rand() * 526,
+        y: rand() * 522,
+        r: 0.8 + rand() * 2.2,
+        vx: -18 - rand() * 24,
+        vy: (rand() - 0.5) * 8,
+        phase: rand() * Math.PI * 2,
+      }));
+
+      const embers = Array.from({ length: 56 }, () => ({
+        x: 150 + rand() * 240,
+        y: rand() * 522,
+        r: 1.2 + rand() * 3.4,
+        vy: -42 - rand() * 55,
+        sway: 10 + rand() * 26,
+        phase: rand() * Math.PI * 2,
+        hot: rand() > 0.38,
+      }));
+
+      function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+      function easeOutCubic(v) { const c = clamp01(v); return 1 - Math.pow(1 - c, 3); }
+
+      function drawBackground(t) {
+        const grad = bgCtx.createRadialGradient(900, 480, 60, 900, 520, 1180);
+        grad.addColorStop(0, "#051731");
+        grad.addColorStop(0.55, "#020b1b");
+        grad.addColorStop(1, "#01040b");
+        bgCtx.fillStyle = grad;
+        bgCtx.fillRect(0, 0, 1920, 1080);
+
+        // Soft drifting bioluminescent nebula pockets
+        const glowX1 = 360 + Math.sin(t * 0.4) * 55;
+        const g1 = bgCtx.createRadialGradient(glowX1, 520, 10, glowX1, 520, 380);
+        g1.addColorStop(0, "rgba(34, 211, 238, 0.14)");
+        g1.addColorStop(1, "rgba(34, 211, 238, 0)");
+        bgCtx.fillStyle = g1;
+        bgCtx.fillRect(0, 0, 1920, 1080);
+
+        const glowX2 = 1440 + Math.cos(t * 0.35) * 50;
+        const g2 = bgCtx.createRadialGradient(glowX2, 560, 10, glowX2, 560, 360);
+        g2.addColorStop(0, "rgba(251, 113, 133, 0.12)");
+        g2.addColorStop(1, "rgba(251, 113, 133, 0)");
+        bgCtx.fillStyle = g2;
+        bgCtx.fillRect(0, 0, 1920, 1080);
+
+        // Bioluminescent plankton motes
+        for (const p of plankton) {
+          const x = ((p.x + p.vx * t) % 1920 + 1920) % 1920;
+          const y = ((p.y + p.vy * t) % 1080 + 1080) % 1080;
+          const pulse = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * p.speed + p.phase));
+          const [r, g, b] = p.hue;
+          bgCtx.fillStyle = `rgba(${r},${g},${b},${(0.42 * pulse).toFixed(3)})`;
+          bgCtx.beginPath();
+          bgCtx.arc(x, y, p.r * (0.85 + 0.35 * pulse), 0, Math.PI * 2);
+          bgCtx.fill();
+        }
+      }
+
+      // Bespoke translucent Mariana Snailfish (Pseudoliparis swirei)
+      function drawSnailfish(t) {
+        const W = 526, H = 522;
+        const bg = fishCtx.createRadialGradient(240, 230, 20, 260, 260, 360);
+        bg.addColorStop(0, "#0a2442");
+        bg.addColorStop(0.6, "#031022");
+        bg.addColorStop(1, "#010610");
+        fishCtx.fillStyle = bg;
+        fishCtx.fillRect(0, 0, W, H);
+
+        // Subtle volumetric beam from upper-left
+        const beam = fishCtx.createLinearGradient(0, 0, 360, 420);
+        beam.addColorStop(0, "rgba(56, 189, 248, 0.16)");
+        beam.addColorStop(0.55, "rgba(56, 189, 248, 0.04)");
+        beam.addColorStop(1, "rgba(56, 189, 248, 0)");
+        fishCtx.fillStyle = beam;
+        fishCtx.beginPath();
+        fishCtx.moveTo(0, 0);
+        fishCtx.lineTo(310, 0);
+        fishCtx.lineTo(526, 420);
+        fishCtx.lineTo(60, 522);
+        fishCtx.closePath();
+        fishCtx.fill();
+
+        // Ambient water motes moving right-to-left (fish swimming rightward)
+        for (const m of fishMotes) {
+          const x = ((m.x + m.vx * t) % W + W) % W;
+          const y = ((m.y + Math.sin(t * 1.1 + m.phase) * 8) % H + H) % H;
+          const a = 0.22 + 0.35 * (0.5 + 0.5 * Math.sin(t * 2.1 + m.phase));
+          fishCtx.fillStyle = `rgba(186, 230, 253, ${a.toFixed(3)})`;
+          fishCtx.beginPath();
+          fishCtx.arc(x, y, m.r, 0, Math.PI * 2);
+          fishCtx.fill();
+        }
+
+        // Fish center gently undulating
+        const cx = 290 + Math.sin(t * 0.7) * 14;
+        const cy = 248 + Math.cos(t * 0.9) * 12;
+
+        // Compute sinusoidal spine from head (u=0) to ribbon tail tip (u=1)
+        const segs = 34;
+        const bodyLen = 335;
+        const spine = [];
+        for (let i = 0; i <= segs; i++) {
+          const u = i / segs;
+          const x = cx + 82 - u * bodyLen;
+          const amp = (4 + 34 * Math.pow(u, 1.75));
+          const y = cy + Math.sin(t * 3.1 - u * 5.2) * amp;
+          // Tapered tadpole profile characteristic of Mariana Snailfish
+          const halfH = u < 0.22
+            ? 56 * Math.pow(Math.sin((u / 0.22) * (Math.PI * 0.5)), 0.72)
+            : 56 * Math.pow(1 - (u - 0.22) / 0.78, 1.55);
+          spine.push({ x, y, u, halfH });
+        }
+
+        // Outer translucent gelatinous ribbon fin aura
+        fishCtx.save();
+        fishCtx.beginPath();
+        for (let i = 0; i <= segs; i++) {
+          const s = spine[i];
+          const finExt = s.u > 0.14 ? 18 * Math.sin(Math.min(1, (s.u - 0.14) / 0.86) * Math.PI) : 0;
+          const px = s.x;
+          const py = s.y - s.halfH - finExt;
+          if (i === 0) fishCtx.moveTo(px, py); else fishCtx.lineTo(px, py);
+        }
+        for (let i = segs; i >= 0; i--) {
+          const s = spine[i];
+          const finExt = s.u > 0.18 ? 16 * Math.sin(Math.min(1, (s.u - 0.18) / 0.82) * Math.PI) : 0;
+          fishCtx.lineTo(s.x, s.y + s.halfH + finExt);
+        }
+        fishCtx.closePath();
+        const finGrad = fishCtx.createLinearGradient(cx + 82, cy - 70, cx - 250, cy + 70);
+        finGrad.addColorStop(0, "rgba(255, 228, 238, 0.26)");
+        finGrad.addColorStop(0.45, "rgba(186, 230, 253, 0.18)");
+        finGrad.addColorStop(1, "rgba(125, 211, 252, 0.06)");
+        fishCtx.fillStyle = finGrad;
+        fishCtx.fill();
+        fishCtx.strokeStyle = "rgba(224, 242, 254, 0.35)";
+        fishCtx.lineWidth = 1.2;
+        fishCtx.stroke();
+
+        // Main gelatinous pearlescent pink-white body
+        fishCtx.beginPath();
+        for (let i = 0; i <= segs; i++) {
+          const s = spine[i];
+          if (i === 0) fishCtx.moveTo(s.x, s.y - s.halfH); else fishCtx.lineTo(s.x, s.y - s.halfH);
+        }
+        for (let i = segs; i >= 0; i--) {
+          const s = spine[i];
+          fishCtx.lineTo(s.x, s.y + s.halfH);
+        }
+        fishCtx.closePath();
+        const bodyGrad = fishCtx.createRadialGradient(cx + 26, cy - 12, 8, cx - 20, cy + 8, 195);
+        bodyGrad.addColorStop(0, "rgba(255, 241, 246, 0.92)");
+        bodyGrad.addColorStop(0.35, "rgba(251, 207, 222, 0.72)");
+        bodyGrad.addColorStop(0.7, "rgba(186, 230, 253, 0.42)");
+        bodyGrad.addColorStop(1, "rgba(125, 211, 252, 0.18)");
+        fishCtx.fillStyle = bodyGrad;
+        fishCtx.fill();
+        fishCtx.strokeStyle = "rgba(255, 245, 248, 0.55)";
+        fishCtx.lineWidth = 1.6;
+        fishCtx.stroke();
+
+        // Visible translucent pink visceral glow + faint spine vertebrae (signature snailfish feature)
+        const organGrad = fishCtx.createRadialGradient(cx + 12, cy + 4, 4, cx + 10, cy + 6, 44);
+        organGrad.addColorStop(0, "rgba(244, 114, 182, 0.42)");
+        organGrad.addColorStop(0.6, "rgba(251, 146, 178, 0.16)");
+        organGrad.addColorStop(1, "rgba(251, 146, 178, 0)");
+        fishCtx.fillStyle = organGrad;
+        fishCtx.beginPath();
+        fishCtx.ellipse(cx + 10, cy + 5, 42, 26, -0.1, 0, Math.PI * 2);
+        fishCtx.fill();
+
+        fishCtx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+        fishCtx.lineWidth = 2.2;
+        fishCtx.beginPath();
+        for (let i = 4; i <= segs - 2; i++) {
+          const s = spine[i];
+          if (i === 4) fishCtx.moveTo(s.x, s.y); else fishCtx.lineTo(s.x, s.y);
+        }
+        fishCtx.stroke();
+
+        // Fan-shaped translucent pectoral fin waving gently
+        const finWave = Math.sin(t * 3.1 - 0.8) * 10;
+        const p0 = spine[6];
+        fishCtx.beginPath();
+        fishCtx.moveTo(p0.x + 8, p0.y + 8);
+        fishCtx.bezierCurveTo(p0.x - 16, p0.y + 44 + finWave, p0.x - 62, p0.y + 62 + finWave, p0.x - 74, p0.y + 26 + finWave * 0.6);
+        fishCtx.bezierCurveTo(p0.x - 52, p0.y + 12, p0.x - 20, p0.y + 4, p0.x + 8, p0.y + 8);
+        fishCtx.fillStyle = "rgba(224, 242, 254, 0.36)";
+        fishCtx.fill();
+        fishCtx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+        fishCtx.lineWidth = 1.1;
+        fishCtx.stroke();
+
+        // Delicate mouth & small dark adapted eye
+        const head = spine[3];
+        fishCtx.fillStyle = "#0f172a";
+        fishCtx.beginPath();
+        fishCtx.arc(head.x + 12, head.y - 10, 6.5, 0, Math.PI * 2);
+        fishCtx.fill();
+        fishCtx.fillStyle = "rgba(255, 255, 255, 0.85)";
+        fishCtx.beginPath();
+        fishCtx.arc(head.x + 14, head.y - 12, 2.2, 0, Math.PI * 2);
+        fishCtx.fill();
+
+        // Depth scale subtle grid inside specimen viewport
+        fishCtx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+        fishCtx.lineWidth = 1;
+        fishCtx.beginPath();
+        fishCtx.moveTo(26, 468);
+        fishCtx.lineTo(146, 468);
+        fishCtx.moveTo(26, 462);
+        fishCtx.lineTo(26, 474);
+        fishCtx.moveTo(146, 462);
+        fishCtx.lineTo(146, 474);
+        fishCtx.stroke();
+        fishCtx.font = "600 12px 'Roboto Mono', monospace";
+        fishCtx.fillStyle = "rgba(186, 230, 253, 0.72)";
+        fishCtx.fillText("SCALE ~15 CM", 26, 456);
+        fishCtx.restore();
+      }
+
+      function drawVentParticles(t) {
+        const W = 526, H = 522;
+        ventCtx.clearRect(0, 0, W, H);
+        // Soft hydrothermal heat shimmer glow rising from chimney
+        const glow = ventCtx.createRadialGradient(270, 340, 20, 270, 260, 250);
+        glow.addColorStop(0, `rgba(251, 113, 133, ${(0.16 + 0.05 * Math.sin(t * 2.5)).toFixed(3)})`);
+        glow.addColorStop(0.6, "rgba(245, 158, 11, 0.05)");
+        glow.addColorStop(1, "rgba(245, 158, 11, 0)");
+        ventCtx.fillStyle = glow;
+        ventCtx.fillRect(0, 0, W, H);
+
+        for (const e of embers) {
+          const y = ((e.y + e.vy * t) % H + H) % H;
+          const x = e.x + Math.sin(t * 1.9 + e.phase) * e.sway;
+          const fade = clamp01(y / 160) * clamp01((H - y) / 90);
+          ventCtx.fillStyle = e.hot
+            ? `rgba(251, 146, 60, ${(0.62 * fade).toFixed(3)})`
+            : `rgba(148, 163, 184, ${(0.35 * fade).toFixed(3)})`;
+          ventCtx.beginPath();
+          ventCtx.arc(x, y, e.r, 0, Math.PI * 2);
+          ventCtx.fill();
+        }
+      }
+
+      function draw(t) {
+        drawBackground(t);
+        drawSnailfish(t);
+        drawVentParticles(t);
+
+        // Header gentle reveal
+        const hIn = easeOutCubic(t / 0.65);
+        headerEl.style.opacity = String((0.45 + 0.55 * hIn).toFixed(3));
+        headerEl.style.transform = `translateY(${((1 - hIn) * 14).toFixed(1)}px)`;
+
+        // Staggered documentary card highlights synced to narration beats
+        const c1In = easeOutCubic((t + 0.15) / 0.75);
+        const c2In = easeOutCubic((t - 0.25) / 0.8);
+        const c3In = easeOutCubic((t - 0.55) / 0.8);
+
+        const c1Focus = t < 3.5 ? 1 : 0.88;
+        const c2Focus = (t >= 2.6 && t < 5.7) ? 1 : 0.86;
+        const c3Focus = t >= 5.1 ? 1 : 0.84;
+
+        card1.style.opacity = String((c1In * c1Focus).toFixed(3));
+        card1.style.transform = `translateY(${((1 - c1In) * 28 + (c1Focus === 1 ? -4 : 0)).toFixed(1)}px)`;
+        card1.classList.toggle("active-cyan", t >= 0.4 && t < 3.4);
+
+        card2.style.opacity = String((c2In * c2Focus).toFixed(3));
+        card2.style.transform = `translateY(${((1 - c2In) * 28 + (c2Focus === 1 ? -4 : 0)).toFixed(1)}px)`;
+        card2.classList.toggle("active-cyan", t >= 2.6 && t < 5.6);
+
+        card3.style.opacity = String((c3In * c3Focus).toFixed(3));
+        card3.style.transform = `translateY(${((1 - c3In) * 28 + (c3Focus === 1 ? -4 : 0)).toFixed(1)}px)`;
+        card3.classList.toggle("active-crimson", t >= 5.1);
+
+        // Smooth Ken Burns & NOAA bioluminescent crossfade (jellyfish -> ctenophore)
+        const jScale = 1.04 + (t / DUR) * 0.11;
+        jellyImg.style.transform = `scale(${jScale.toFixed(4)})`;
+        const cross = clamp01((t - 4.35) / 1.15);
+        ctenoImg.style.opacity = String(cross.toFixed(3));
+        ctenoImg.style.transform = `scale(${(1.08 - cross * 0.05 + (t / DUR) * 0.04).toFixed(4)})`;
+
+        // Hydrothermal vent subtle zoom upward
+        const vScale = 1.04 + (t / DUR) * 0.10;
+        ventImg.style.transform = `scale(${vScale.toFixed(4)})`;
+      }
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(state.t) }, 0);
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-07"] = tl;
+    })();
+  </script>
+</template>

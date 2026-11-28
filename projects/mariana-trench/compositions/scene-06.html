@@ -1,0 +1,870 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #020814;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #f8fafc;
+    }
+    .s06-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .s06-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .s06-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(ellipse 72% 76% at 62% 52%, rgba(2, 8, 20, 0) 35%, rgba(1, 5, 14, 0.78) 100%),
+        linear-gradient(90deg, rgba(2, 8, 20, 0.78) 0%, rgba(2, 8, 20, 0.34) 36%, rgba(2, 8, 20, 0) 58%),
+        linear-gradient(180deg, rgba(2, 8, 20, 0.5) 0%, rgba(2, 8, 20, 0) 18%, rgba(2, 8, 20, 0) 82%, rgba(2, 8, 20, 0.76) 100%);
+    }
+    .s06-header {
+      position: absolute;
+      left: 84px;
+      top: 66px;
+      width: 680px;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s06-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      align-self: flex-start;
+      padding: 7px 16px;
+      background: rgba(4, 17, 36, 0.84);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 999px;
+    }
+    .s06-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f97316;
+      box-shadow: 0 0 10px #f97316;
+    }
+    .s06-badge-text {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+    }
+    .s06-headline {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 62px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85);
+    }
+    .s06-headline-accent {
+      color: #fbbf24;
+      text-shadow: 0 0 30px rgba(249, 115, 22, 0.48), 0 6px 24px rgba(0, 0, 0, 0.9);
+    }
+    .s06-subtitle {
+      margin: 2px 0 0 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.4;
+      max-width: 560px;
+    }
+    .s06-sonar-chip {
+      position: absolute;
+      left: 1372px;
+      top: 66px;
+      width: 340px;
+      padding: 12px 18px;
+      background: rgba(3, 12, 26, 0.82);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-right: 4px solid #38bdf8;
+      border-radius: 8px;
+      z-index: 4;
+      text-align: right;
+      box-sizing: border-box;
+    }
+    .s06-sonar-kicker {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    .s06-sonar-depth {
+      font-family: 'Oswald', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .s06-sonar-coords {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+    .s06-tectonic-card {
+      position: absolute;
+      left: 84px;
+      top: 562px;
+      width: 564px;
+      height: 326px;
+      padding: 16px 20px;
+      background: rgba(3, 12, 26, 0.86);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-top: 3px solid #f59e0b;
+      border-radius: 12px;
+      z-index: 4;
+      box-sizing: border-box;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+    }
+    .s06-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .s06-card-title {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #fbbf24;
+      text-transform: uppercase;
+    }
+    .s06-card-age {
+      font-family: 'Roboto Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+    }
+    .s06-svg-wrap {
+      width: 100%;
+      height: 222px;
+      position: relative;
+    }
+    .s06-card-foot {
+      margin-top: 6px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-06" data-width="1920" data-height="1080" data-duration="7.959">
+    <div id="s06-stage" class="clip s06-stage" data-start="0" data-duration="7.959">
+      <canvas id="s06-fallback" class="s06-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+      <canvas id="s06-gl" class="s06-canvas" width="1920" height="1080" data-layout-ignore></canvas>
+      <div class="s06-vignette" data-layout-ignore></div>
+
+      <div class="s06-header" id="s06-header">
+        <div class="s06-badge">
+          <div class="s06-badge-dot" data-layout-ignore></div>
+          <div class="s06-badge-text">VÙNG HADAL · 6.000m – 10.984m</div>
+        </div>
+        <h1 class="s06-headline">
+          Vùng Địa Ngục <span class="s06-headline-accent">Hades</span>
+        </h1>
+        <p class="s06-subtitle">Đới hút chìm kiến tạo sâu nhất vỏ Trái Đất — nơi hai mảng đại dương va chạm suốt hàng chục triệu năm.</p>
+      </div>
+
+      <div class="s06-sonar-chip" id="s06-sonar">
+        <div class="s06-sonar-kicker">3D BATHYMETRY · HADAL CHASM</div>
+        <div class="s06-sonar-depth" id="s06-depth-val">-9.640 m</div>
+        <div class="s06-sonar-coords">11°22'24"N · 142°35'30"E</div>
+      </div>
+
+      <div class="s06-tectonic-card" id="s06-card">
+        <div class="s06-card-head">
+          <div class="s06-card-title">ĐỚI HÚT CHÌM KIẾN TẠO (SUBDUCTION)</div>
+          <div class="s06-card-age">HÀNG CHỤC TRIỆU NĂM</div>
+        </div>
+        <div class="s06-svg-wrap" data-layout-ignore>
+          <svg viewBox="0 0 524 222" width="524" height="222" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="s06-water-g" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#020814" stop-opacity="0.72" />
+              </linearGradient>
+              <linearGradient id="s06-phil-g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e3a5f" />
+                <stop offset="100%" stop-color="#0d1d34" />
+              </linearGradient>
+              <linearGradient id="s06-pac-g" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="55%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#7c2d12" />
+              </linearGradient>
+              <radialGradient id="s06-magma-g" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.95" />
+                <stop offset="45%" stop-color="#f97316" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Background mantle & ocean box -->
+            <rect x="0" y="0" width="524" height="222" rx="8" fill="#050d1c" />
+            <!-- Ocean column filling top and dipping into Mariana V-notch -->
+            <path d="M0,18 L524,18 L524,78 L315,78 L272,116 L226,78 L0,78 Z" fill="url(#s06-water-g)" />
+            <line x1="0" y1="18" x2="524" y2="18" stroke="#38bdf8" stroke-width="1.6" stroke-opacity="0.7" />
+
+            <!-- Magma / Tectonic Friction Zone glowing under overriding plate -->
+            <ellipse id="s06-magma-glow" cx="256" cy="148" rx="68" ry="38" fill="url(#s06-magma-g)" />
+
+            <!-- Left: Overriding Philippine Sea Plate -->
+            <path
+              d="M0,78 L226,78 L266,112 L202,138 L0,138 Z"
+              fill="url(#s06-phil-g)"
+              stroke="#38bdf8"
+              stroke-width="1.5"
+              stroke-opacity="0.72"
+            />
+            <!-- Subtle volcanic island arc ridge on far left -->
+            <path d="M58,78 L80,54 L102,78 Z" fill="#1e4066" stroke="#7dd3fc" stroke-width="1.2" />
+
+            <!-- Right: Subducting Pacific Plate plunging steeply under Philippine Plate -->
+            <path
+              d="M524,78 L316,78 L272,116 L186,214 L124,214 L224,116 L296,46 L524,46 Z"
+              transform="translate(0, 32)"
+              fill="url(#s06-pac-g)"
+              stroke="#fbbf24"
+              stroke-width="1.6"
+              stroke-opacity="0.86"
+            />
+
+            <!-- Animated Subduction Flow Arrows along Pacific Plate Slab -->
+            <path
+              id="s06-subduct-flow"
+              d="M498,94 L322,94 Q286,96 258,128 L178,208"
+              fill="none"
+              stroke="#fbbf24"
+              stroke-width="3.2"
+              stroke-dasharray="14 10"
+              stroke-linecap="round"
+            />
+            <polygon points="172,214 188,208 179,197" fill="#fbbf24" />
+
+            <!-- Overriding Counter Arrow on Philippine Plate -->
+            <line x1="34" y1="108" x2="112" y2="108" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" />
+            <polygon points="118,108 106,102 106,114" fill="#38bdf8" />
+
+            <!-- Trench V-Notch Callout Marker -->
+            <line x1="272" y1="36" x2="272" y2="108" stroke="#f97316" stroke-width="1.4" stroke-dasharray="3 3" />
+            <circle id="s06-notch-dot" cx="272" cy="114" r="5" fill="#f97316" stroke="#fef08a" stroke-width="1.5" />
+
+            <!-- Crisp Labels -->
+            <text x="272" y="31" text-anchor="middle" fill="#fbbf24" font-family="'Roboto Mono', monospace" font-size="11" font-weight="700">RÃNH MARIANA (-10.984 m)</text>
+            <text x="16" y="160" text-anchor="start" fill="#7dd3fc" font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="800">MẢNG PHILIPPINES</text>
+            <text x="16" y="177" text-anchor="start" fill="#94a3b8" font-family="'Roboto Mono', monospace" font-size="10" font-weight="600">MẢNG ĐÈ LÊN TRÊN</text>
+
+            <text x="508" y="156" text-anchor="end" fill="#fbbf24" font-family="'Be Vietnam Pro', sans-serif" font-size="13" font-weight="800">MẢNG THÁI BÌNH DƯƠNG</text>
+            <text x="508" y="173" text-anchor="end" fill="#f97316" font-family="'Roboto Mono', monospace" font-size="10" font-weight="700">LAO XUỐNG HÚT CHÌM ↘</text>
+
+            <text x="268" y="206" text-anchor="start" fill="#fca5a5" font-family="'Roboto Mono', monospace" font-size="10" font-weight="700">ĐỨT GÃY KIẾN TẠO · ĐỊA CHẤN</text>
+          </svg>
+        </div>
+        <div class="s06-card-foot">Mảng Thái Bình Dương già và đặc hơn lao sâu xuống dưới mảng Philippines, xé toạc vỏ Trái Đất tạo thành vực thẳm Hadal.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const DUR = 7.959;
+      const glCanvas = document.getElementById("s06-gl");
+      const fbCanvas = document.getElementById("s06-fallback");
+      const fbCtx = fbCanvas.getContext("2d");
+
+      const depthValEl = document.getElementById("s06-depth-val");
+      const cardEl = document.getElementById("s06-card");
+      const subFlowEl = document.getElementById("s06-subduct-flow");
+      const magmaGlowEl = document.getElementById("s06-magma-glow");
+      const notchDotEl = document.getElementById("s06-notch-dot");
+
+      function clamp(v, a, b) {
+        return Math.max(a, Math.min(b, v));
+      }
+      function lerp(a, b, u) {
+        return a + (b - a) * u;
+      }
+      function smoothstep(a, b, x) {
+        const u = clamp((x - a) / Math.max(0.0001, b - a), 0, 1);
+        return u * u * (3 - 2 * u);
+      }
+      function fmtInt(n) {
+        return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      }
+
+      // Deterministic PRNG
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Deterministic winding Mariana Trench centerline & bathymetry height function
+      function trenchCenterX(z) {
+        return Math.sin(z * 0.024) * 5.6 + Math.cos(z * 0.052) * 2.1;
+      }
+
+      function canyonHeight(x, z) {
+        const cx = trenchCenterX(z);
+        const dx = x - cx;
+        const adx = Math.abs(dx);
+
+        // Asymmetric V-canyon: left = terraced Philippine Sea Plate, right = steeper subducting Pacific Plate
+        let base;
+        if (dx < 0) {
+          base = -9.6 + Math.pow(adx * 0.56, 1.38) * 1.45;
+          // Geological fault terraces on overriding plate
+          base += Math.sin(adx * 0.65 + z * 0.04) * 1.35;
+        } else {
+          base = -9.6 + Math.pow(adx * 0.62, 1.42) * 1.55;
+        }
+        base = Math.min(base, 29.0);
+
+        // Multi-octave deterministic crags & basaltic ridges
+        const ridge1 = Math.sin(x * 0.25 + z * 0.14) * Math.cos(z * 0.18 - x * 0.12) * 2.6;
+        const ridge2 = Math.sin(x * 0.64 - z * 0.39) * 1.05 + Math.cos(x * 0.92 + z * 0.72) * 0.48;
+        const wallMask = clamp((adx - 1.2) / 5.5, 0, 1);
+
+        // Deep jagged fault cleft right down the centerline
+        const cleft = adx < 2.6 ? -1.4 * Math.cos((adx / 2.6) * (Math.PI * 0.5)) : 0;
+        return base + (ridge1 + ridge2) * wallMask + cleft;
+      }
+
+      // -------------------------------------------------------------
+      // THREE.JS 3D WEBGL ENGINE (lazy-init when window.THREE exists)
+      // -------------------------------------------------------------
+      let glState = null;
+      let glFailed = false;
+
+      function createParticleTexture(THREE) {
+        const c = document.createElement("canvas");
+        c.width = 64;
+        c.height = 64;
+        const g = c.getContext("2d");
+        const grad = g.createRadialGradient(32, 32, 1, 32, 32, 30);
+        grad.addColorStop(0, "rgba(224, 242, 254, 1)");
+        grad.addColorStop(0.35, "rgba(56, 189, 248, 0.72)");
+        grad.addColorStop(1, "rgba(56, 189, 248, 0)");
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 64, 64);
+        const tex = new THREE.CanvasTexture(c);
+        tex.needsUpdate = true;
+        return tex;
+      }
+
+      function initThree(THREE) {
+        try {
+          const renderer = new THREE.WebGLRenderer({
+            canvas: glCanvas,
+            antialias: true,
+            alpha: false,
+            preserveDrawingBuffer: true,
+            powerPreference: "high-performance",
+          });
+          renderer.setSize(1920, 1080, false);
+          renderer.setPixelRatio(1);
+          renderer.setClearColor(0x020814, 1);
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.28;
+          renderer.shadowMap.enabled = false;
+          renderer.shadowMap.type = THREE.PCFShadowMap;
+
+          const scene = new THREE.Scene();
+          scene.background = new THREE.Color(0x020814);
+          scene.fog = new THREE.FogExp2(0x020918, 0.0165);
+
+          const camera = new THREE.PerspectiveCamera(50, 1920 / 1080, 0.25, 260);
+
+          // 1. Procedural 3D Mariana Trench Canyon Terrain (96 x 128 segments)
+          const segX = 92;
+          const segZ = 124;
+          const terrainGeo = new THREE.PlaneGeometry(118, 250, segX, segZ);
+          terrainGeo.rotateX(-Math.PI / 2);
+
+          const posAttr = terrainGeo.attributes.position;
+          const colors = new Float32Array(posAttr.count * 3);
+          const colTmp = new THREE.Color();
+          const cMagma = new THREE.Color(0xf97316);
+          const cChasm = new THREE.Color(0x0b1c36);
+          const cBasalt = new THREE.Color(0x163458);
+          const cRidge = new THREE.Color(0x286494);
+
+          for (let i = 0; i < posAttr.count; i++) {
+            const x = posAttr.getX(i);
+            const z = posAttr.getZ(i) - 86; // shift forward into negative Z corridor (+39..-211)
+            const y = canyonHeight(x, z);
+            posAttr.setXYZ(i, x, y, z);
+
+            const adx = Math.abs(x - trenchCenterX(z));
+            if (adx < 3.4) {
+              const heat = Math.pow(1 - adx / 3.4, 2.2);
+              colTmp.copy(cChasm).lerp(cMagma, heat * 0.72);
+            } else {
+              const elev = clamp((y + 10) / 36, 0, 1);
+              colTmp.copy(cChasm).lerp(cBasalt, smoothstep(0, 0.55, elev));
+              colTmp.lerp(cRidge, smoothstep(0.45, 1.0, elev) * 0.75);
+            }
+            colors[i * 3] = colTmp.r;
+            colors[i * 3 + 1] = colTmp.g;
+            colors[i * 3 + 2] = colTmp.b;
+          }
+          terrainGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+          terrainGeo.computeVertexNormals();
+
+          const terrainMat = new THREE.MeshStandardMaterial({
+            vertexColors: true,
+            roughness: 0.76,
+            metalness: 0.24,
+            flatShading: true,
+          });
+          const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
+          scene.add(terrainMesh);
+
+          // 2. Glowing Cyan Topographic Bathymetry Wireframe Overlay
+          const wireMat = new THREE.MeshBasicMaterial({
+            color: 0x38bdf8,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.16,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+          });
+          const wireMesh = new THREE.Mesh(terrainGeo, wireMat);
+          wireMesh.position.y = 0.08;
+          scene.add(wireMesh);
+
+          // 3. Glowing Magma-Amber + Bioluminescent Cyan Tectonic Fault Seam Ribbon along deepest chasm floor
+          const seamSteps = 180;
+          function buildSeamRibbon(halfWidth, yOffset) {
+            const verts = new Float32Array((seamSteps + 1) * 2 * 3);
+            const indices = [];
+            for (let i = 0; i <= seamSteps; i++) {
+              const f = i / seamSteps;
+              const z = lerp(32, -206, f);
+              const cx = trenchCenterX(z);
+              const fy = canyonHeight(cx, z) + yOffset;
+              const v0 = i * 6;
+              verts[v0] = cx - halfWidth;
+              verts[v0 + 1] = fy;
+              verts[v0 + 2] = z;
+              verts[v0 + 3] = cx + halfWidth;
+              verts[v0 + 4] = fy;
+              verts[v0 + 5] = z;
+              if (i < seamSteps) {
+                const a = i * 2;
+                const b = a + 1;
+                const c = a + 2;
+                const d = a + 3;
+                indices.push(a, c, b, b, c, d);
+              }
+            }
+            const g = new THREE.BufferGeometry();
+            g.setAttribute("position", new THREE.BufferAttribute(verts, 3));
+            g.setIndex(indices);
+            return g;
+          }
+
+          const faultCoreMat = new THREE.MeshBasicMaterial({
+            color: 0xfbbf24,
+            transparent: true,
+            opacity: 0.92,
+            blending: THREE.AdditiveBlending,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+          });
+          const faultCore = new THREE.Mesh(buildSeamRibbon(0.55, 0.36), faultCoreMat);
+          scene.add(faultCore);
+
+          const faultAuraMat = new THREE.MeshBasicMaterial({
+            color: 0xf97316,
+            transparent: true,
+            opacity: 0.44,
+            blending: THREE.AdditiveBlending,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+          });
+          const faultAura = new THREE.Mesh(buildSeamRibbon(2.4, 0.22), faultAuraMat);
+          scene.add(faultAura);
+
+          const faultCyanMat = new THREE.MeshBasicMaterial({
+            color: 0x22d3ee,
+            transparent: true,
+            opacity: 0.3,
+            blending: THREE.AdditiveBlending,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+          });
+          const faultCyan = new THREE.Mesh(buildSeamRibbon(4.2, 0.14), faultCyanMat);
+          scene.add(faultCyan);
+
+          // 4. Tectonic Subduction Energy Streaks sliding down right (Pacific Plate) canyon wall
+          const streakGroup = new THREE.Group();
+          const streakMeshes = [];
+          const streakGeo = new THREE.BoxGeometry(0.18, 0.18, 4.2);
+          const rand = mulberry32(60610984);
+          for (let i = 0; i < 42; i++) {
+            const zBase = lerp(16, -185, i / 42) + (rand() - 0.5) * 4;
+            const phase = rand();
+            const isAmber = i % 3 !== 0;
+            const mat = new THREE.MeshBasicMaterial({
+              color: isAmber ? 0xfbbf24 : 0x38bdf8,
+              transparent: true,
+              opacity: 0.72,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false,
+            });
+            const m = new THREE.Mesh(streakGeo, mat);
+            streakGroup.add(m);
+            streakMeshes.push({ mesh: m, zBase, phase, speed: 0.22 + rand() * 0.22 });
+          }
+          scene.add(streakGroup);
+
+          // 5. 900 Deterministic 3D Abyssal Marine-Snow Points
+          const pCount = 900;
+          const pBase = new Float32Array(pCount * 3);
+          const pPos = new Float32Array(pCount * 3);
+          const pSeeds = new Float32Array(pCount * 2);
+          for (let i = 0; i < pCount; i++) {
+            const pz = lerp(28, -205, rand());
+            const px = trenchCenterX(pz) + (rand() - 0.5) * 46;
+            const py = -8 + rand() * 34;
+            pBase[i * 3] = px;
+            pBase[i * 3 + 1] = py;
+            pBase[i * 3 + 2] = pz;
+            pPos[i * 3] = px;
+            pPos[i * 3 + 1] = py;
+            pPos[i * 3 + 2] = pz;
+            pSeeds[i * 2] = 0.4 + rand() * 1.4;
+            pSeeds[i * 2 + 1] = rand() * Math.PI * 2;
+          }
+          const pGeo = new THREE.BufferGeometry();
+          const pAttr = new THREE.BufferAttribute(pPos, 3);
+          pGeo.setAttribute("position", pAttr);
+          const pMat = new THREE.PointsMaterial({
+            size: 0.48,
+            map: createParticleTexture(THREE),
+            color: 0xbae6fd,
+            transparent: true,
+            opacity: 0.78,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            sizeAttenuation: true,
+          });
+          const points = new THREE.Points(pGeo, pMat);
+          scene.add(points);
+
+          // 6. Dramatic Documentary Lighting Rig
+          const hemi = new THREE.HemisphereLight(0x38bdf8, 0x050b16, 1.35);
+          scene.add(hemi);
+
+          const dirRim = new THREE.DirectionalLight(0x7dd3fc, 2.35);
+          dirRim.position.set(-28, 42, 16);
+          scene.add(dirRim);
+
+          const dirFill = new THREE.DirectionalLight(0x1d4ed8, 1.25);
+          dirFill.position.set(34, 24, -18);
+          scene.add(dirFill);
+
+          // Roving bright cyan submersible spotlight sweeping canyon walls
+          const subSpot = new THREE.SpotLight(0x38bdf8, 220, 110, Math.PI / 4.2, 0.55, 1.25);
+          const subTarget = new THREE.Object3D();
+          scene.add(subSpot);
+          scene.add(subTarget);
+          subSpot.target = subTarget;
+
+          // Two gliding warm magma point lights hugging the tectonic subduction fissure
+          const magmaLight1 = new THREE.PointLight(0xf97316, 85, 52, 1.4);
+          const magmaLight2 = new THREE.PointLight(0xfbbf24, 65, 44, 1.45);
+          scene.add(magmaLight1);
+          scene.add(magmaLight2);
+
+          fbCanvas.style.display = "none";
+          glCanvas.style.display = "block";
+
+          return {
+            renderer,
+            scene,
+            camera,
+            subSpot,
+            subTarget,
+            magmaLight1,
+            magmaLight2,
+            faultCoreMat,
+            faultAuraMat,
+            faultCyanMat,
+            wireMat,
+            streakMeshes,
+            pBase,
+            pPos,
+            pSeeds,
+            pAttr,
+            pCount,
+          };
+        } catch (err) {
+          glFailed = true;
+          return null;
+        }
+      }
+
+      function renderThree(t) {
+        const g = glState;
+        const u = clamp(t / DUR, 0, 1);
+
+        // Camera glides smoothly forward & deeper into the Mariana Hadal chasm
+        const camZ = lerp(18, -76, u);
+        const cx = trenchCenterX(camZ);
+        const camY = lerp(8.8, 2.0, smoothstep(0, 1, u)) + Math.sin(t * 0.65) * 0.45;
+        const camX = cx - 2.4 + Math.sin(t * 0.42) * 1.15;
+
+        const lookZ = camZ - 32;
+        const lookX = trenchCenterX(lookZ) + 1.8; // gently biases dramatic canyon into right 65% of frame!
+        const lookY = canyonHeight(trenchCenterX(lookZ), lookZ) + 4.2;
+
+        g.camera.position.set(camX, camY, camZ);
+        g.camera.lookAt(lookX, lookY, lookZ);
+        // Subtle cinematic camera banking as canyon curves
+        g.camera.rotation.z += Math.sin(t * 0.55) * 0.048;
+
+        // Roving cyan submersible spotlight attached near camera, sweeping walls
+        g.subSpot.position.set(camX + 1.2, camY + 1.6, camZ - 2.5);
+        const sweepX = trenchCenterX(camZ - 24) + Math.sin(t * 0.95) * 14.5;
+        const sweepY = lerp(4.5, -2.5, u) + Math.cos(t * 1.2) * 3.5;
+        g.subTarget.position.set(sweepX, sweepY, camZ - 26);
+
+        // Gliding magma fault lights ahead along the subduction crack
+        const pulse = 0.8 + 0.25 * Math.sin(t * 3.8);
+        const intense = 1 + smoothstep(2.6, 6.2, t) * 0.55;
+
+        const m1z = camZ - 22;
+        const m1x = trenchCenterX(m1z);
+        g.magmaLight1.position.set(m1x, canyonHeight(m1x, m1z) + 2.4, m1z);
+        g.magmaLight1.intensity = 78 * pulse * intense;
+
+        const m2z = camZ - 54;
+        const m2x = trenchCenterX(m2z);
+        g.magmaLight2.position.set(m2x, canyonHeight(m2x, m2z) + 2.8, m2z);
+        g.magmaLight2.intensity = 62 * (0.85 + 0.2 * Math.cos(t * 4.4)) * intense;
+
+        // Fault seam glow escalation synced with "mảng Thái Bình Dương lao xuống dưới mảng Philippines, xé toạc vỏ Trái Đất"
+        g.faultCoreMat.opacity = clamp(0.76 + 0.22 * pulse * (intense * 0.8), 0.65, 1.0);
+        g.faultAuraMat.opacity = clamp(0.32 + 0.22 * smoothstep(2.5, 6.0, t) * pulse, 0.25, 0.68);
+        g.faultCyanMat.opacity = 0.22 + 0.1 * Math.cos(t * 2.6);
+        g.wireMat.opacity = 0.13 + 0.06 * smoothstep(1.5, 5.5, t);
+
+        // Subduction energy streaks sliding obliquely down the right Pacific Plate escarpment into the fault
+        for (let i = 0; i < g.streakMeshes.length; i++) {
+          const item = g.streakMeshes[i];
+          const prog = (item.phase + t * item.speed) % 1;
+          const distFromSeam = lerp(24, 1.2, prog);
+          const sz = item.zBase;
+          const sx = trenchCenterX(sz) + distFromSeam;
+          const sy = canyonHeight(sx, sz) + 0.55;
+          item.mesh.position.set(sx, sy, sz);
+          item.mesh.rotation.set(0.15, -0.35, 0.45);
+          item.mesh.material.opacity = Math.sin(prog * Math.PI) * (0.45 + 0.4 * smoothstep(2.2, 5.0, t));
+        }
+
+        // Deterministic 3D marine snow drift
+        for (let i = 0; i < g.pCount; i++) {
+          const idx = i * 3;
+          const spd = g.pSeeds[i * 2];
+          const ph = g.pSeeds[i * 2 + 1];
+          g.pPos[idx] = g.pBase[idx] + Math.sin(t * 0.65 + ph) * 1.1;
+          const dy = ((g.pBase[idx + 1] - t * spd * 0.75 + 10) % 34 + 34) % 34 - 10;
+          g.pPos[idx + 1] = dy;
+          g.pPos[idx + 2] = g.pBase[idx + 2];
+        }
+        g.pAttr.needsUpdate = true;
+
+        g.renderer.render(g.scene, g.camera);
+      }
+
+      // -------------------------------------------------------------
+      // GRACEFUL 2.5D PERSPECTIVE FALLBACK (if window.THREE unavailable)
+      // -------------------------------------------------------------
+      const fbRand = mulberry32(60625);
+      const fbSnow = [];
+      for (let i = 0; i < 220; i++) {
+        fbSnow.push({
+          x: (fbRand() - 0.5) * 2.2,
+          y: (fbRand() - 0.5) * 1.4,
+          z: fbRand(),
+          size: 1 + fbRand() * 2.4,
+        });
+      }
+
+      function renderFallback2D(t) {
+        fbCanvas.style.display = "block";
+        glCanvas.style.display = "none";
+
+        const bg = fbCtx.createRadialGradient(1180, 560, 40, 1120, 540, 1280);
+        bg.addColorStop(0, "#0b2442");
+        bg.addColorStop(0.45, "#041124");
+        bg.addColorStop(1, "#020814");
+        fbCtx.fillStyle = bg;
+        fbCtx.fillRect(0, 0, 1920, 1080);
+
+        const vpX = 1140 + Math.sin(t * 0.55) * 48;
+        const vpY = 485 + Math.cos(t * 0.42) * 20;
+
+        // Perspective receding 3D-like canyon slices with glowing topographic contours & magma floor
+        const slices = 36;
+        for (let i = slices; i >= 1; i--) {
+          const zNorm = ((i - ((t * 4.5) % 1)) / slices);
+          const invZ = 1 / (0.14 + zNorm * 2.6);
+          const scale = invZ * 260;
+          const depthShade = clamp(1 - zNorm * 0.92, 0.06, 1);
+          const sway = Math.sin(zNorm * 6 - t * 1.2) * 45 * invZ;
+
+          const centerX = vpX + sway;
+          const floorY = vpY + 125 * invZ;
+
+          // Left canyon wall profile (Philippine Plate)
+          fbCtx.beginPath();
+          fbCtx.moveTo(0, 1080);
+          fbCtx.lineTo(0, vpY - 420 * invZ);
+          for (let s = 0; s <= 10; s++) {
+            const u = s / 10;
+            const lx = lerp(centerX - scale * 2.6, centerX - scale * 0.14, u);
+            const ridge = Math.sin(s * 1.7 + i * 0.6) * 28 * invZ;
+            const ly = lerp(vpY - 290 * invZ, floorY, Math.pow(u, 1.35)) + ridge;
+            fbCtx.lineTo(lx, ly);
+          }
+          fbCtx.lineTo(centerX, 1080);
+          fbCtx.closePath();
+          fbCtx.fillStyle = `rgba(${Math.round(8 + 18 * depthShade)}, ${Math.round(24 + 42 * depthShade)}, ${Math.round(48 + 65 * depthShade)}, 0.78)`;
+          fbCtx.fill();
+          fbCtx.strokeStyle = `rgba(56, 189, 248, ${(0.38 * depthShade).toFixed(3)})`;
+          fbCtx.lineWidth = 1.4;
+          fbCtx.stroke();
+
+          // Right canyon wall profile (Subducting Pacific Plate)
+          fbCtx.beginPath();
+          fbCtx.moveTo(1920, 1080);
+          fbCtx.lineTo(1920, vpY - 440 * invZ);
+          for (let s = 0; s <= 10; s++) {
+            const u = s / 10;
+            const rx = lerp(centerX + scale * 2.7, centerX + scale * 0.14, u);
+            const ridge = Math.cos(s * 1.9 - i * 0.5) * 26 * invZ;
+            const ry = lerp(vpY - 310 * invZ, floorY, Math.pow(u, 1.4)) + ridge;
+            fbCtx.lineTo(rx, ry);
+          }
+          fbCtx.lineTo(centerX, 1080);
+          fbCtx.closePath();
+          fbCtx.fillStyle = `rgba(${Math.round(12 + 24 * depthShade)}, ${Math.round(22 + 34 * depthShade)}, ${Math.round(42 + 54 * depthShade)}, 0.82)`;
+          fbCtx.fill();
+          fbCtx.strokeStyle = `rgba(56, 189, 248, ${(0.34 * depthShade).toFixed(3)})`;
+          fbCtx.lineWidth = 1.4;
+          fbCtx.stroke();
+        }
+
+        // Glowing Magma-Amber Tectonic Fault Seam down canyon floor
+        const pulse = 0.75 + 0.25 * Math.sin(t * 4.2);
+        const faultGrad = fbCtx.createLinearGradient(vpX, vpY + 30, vpX - 40, 1080);
+        faultGrad.addColorStop(0, "rgba(251, 191, 36, 0.05)");
+        faultGrad.addColorStop(0.4, `rgba(249, 115, 22, ${(0.65 * pulse).toFixed(3)})`);
+        faultGrad.addColorStop(1, `rgba(251, 191, 36, ${(0.95 * pulse).toFixed(3)})`);
+        fbCtx.save();
+        fbCtx.shadowColor = "rgba(249, 115, 22, 0.85)";
+        fbCtx.shadowBlur = 32;
+        fbCtx.fillStyle = faultGrad;
+        fbCtx.beginPath();
+        fbCtx.moveTo(vpX - 4, vpY + 38);
+        fbCtx.lineTo(vpX + 4, vpY + 38);
+        fbCtx.lineTo(vpX + 46, 1080);
+        fbCtx.lineTo(vpX - 110, 1080);
+        fbCtx.closePath();
+        fbCtx.fill();
+        fbCtx.restore();
+
+        // Perspective Marine Snow
+        for (let i = 0; i < fbSnow.length; i++) {
+          const p = fbSnow[i];
+          const z = ((p.z - t * 0.14) % 1 + 1) % 1;
+          const sc = 1 / (0.12 + z * 1.4);
+          const sx = vpX + p.x * sc * 280;
+          const sy = vpY + p.y * sc * 220;
+          if (sx < 0 || sx > 1920 || sy < 0 || sy > 1080) continue;
+          fbCtx.fillStyle = `rgba(186, 230, 253, ${((1 - z) * 0.65).toFixed(3)})`;
+          fbCtx.beginPath();
+          fbCtx.arc(sx, sy, p.size * (1.2 - z * 0.7), 0, Math.PI * 2);
+          fbCtx.fill();
+        }
+      }
+
+      function draw(t) {
+        // Attempt lazy Three.js init if window.THREE became available
+        if (!glState && !glFailed && typeof window.THREE !== "undefined") {
+          glState = initThree(window.THREE);
+        }
+
+        if (glState) {
+          renderThree(t);
+        } else {
+          renderFallback2D(t);
+        }
+
+        // Update crisp HTML/SVG tectonic overlay deterministically from t
+        const depthNow = lerp(9420, 10984, smoothstep(0, DUR, t));
+        depthValEl.textContent = `-${fmtInt(depthNow)} m`;
+
+        // Animate SVG subduction flow arrows along Pacific Plate slab
+        subFlowEl.setAttribute("stroke-dashoffset", String((-t * 38).toFixed(2)));
+
+        // Pulse magma tectonic friction glow & trench notch indicator
+        const magmaPulse = 0.62 + 0.35 * Math.sin(t * 4.2);
+        magmaGlowEl.setAttribute("opacity", magmaPulse.toFixed(3));
+        const dotR = 4.6 + 1.4 * (0.5 + 0.5 * Math.sin(t * 5.2));
+        notchDotEl.setAttribute("r", dotR.toFixed(2));
+
+        // Emphasize tectonic schematic card cleanly as narration enters subduction beat (t=2.5s+)
+        const cardFocus = 0.76 + 0.24 * smoothstep(2.0, 3.4, t);
+        cardEl.style.opacity = cardFocus.toFixed(3);
+      }
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { t: DUR, duration: DUR, ease: "none", onUpdate: () => draw(state.t) }, 0);
+      draw(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-06"] = tl;
+    })();
+  </script>
+</template>
