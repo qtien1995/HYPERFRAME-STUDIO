@@ -62,7 +62,7 @@ export function masterVideoAudio(rawMp4, outputMp4, { profile = "broadcast", raw
     // Pass 1: Measure HyperFrames' own mixed audio track
     const targetI = -13.0;
     const targetLra = 7.0;
-    const targetTp = -2.0; // Headroom before lossy AAC encoding so True Peak stays strictly < -1.0 dBFS
+    const targetTp = -2.5; // 1.5 dB headroom before lossy AAC encoding so True Peak stays strictly < -1.0 dBFS
     const m = measureLoudness(rawMp4, { targetI, targetLra, targetTp });
 
     if (!Number.isFinite(m.integratedLufs) || m.integratedLufs < -65) {

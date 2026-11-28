@@ -1,7 +1,7 @@
 {
   "name": "hyperframe-studio",
-  "version": "5.0.0",
-  "description": "HyperFrame Studio V5 — HyperFrames-Native Full-Spectrum Creative Video OS",
+  "version": "6.0.0",
+  "description": "HyperFrame Studio V6 — Craft-First HyperFrames Video Toolbox",
   "private": true,
   "type": "module",
   "bin": {
@@ -27,6 +27,7 @@
   "license": "ISC",
   "dependencies": {
     "hyperframes": "^0.9.15",
-    "minimist": "^1.2.8"
+    "minimist": "^1.2.8",
+    "three": "^0.187.0"
   }
 }

@@ -9,7 +9,6 @@ export const ROOT = process.env.STUDIO_ROOT
 
 export const PROJECTS_DIR = path.join(ROOT, "projects");
 export const ASSETS_DIR = path.join(ROOT, "assets");
-export const BRAND_DIR = path.join(ROOT, "brand");
 export const TOOLS_DIR = path.join(ROOT, "studio", "tools");
 
 const VALID_SLUG_RE = /^[a-zA-Z0-9_][a-zA-Z0-9_-]*$/;

@@ -1,12 +1,12 @@
 # ==============================================================================
-# HYPERFRAME STUDIO V5 - SERVICE LAUNCHER
+# HYPERFRAME STUDIO V6 - SERVICE LAUNCHER
 # Khoi dong tu dong CIT Voice Studio (VieNeu-TTS AI :8001)
 # ==============================================================================
 
 $CitUrl = "http://127.0.0.1:8001"
 
 Write-Host "==================================================" -ForegroundColor Cyan
-Write-Host "   HYPERFRAME STUDIO V5 - SERVICE LAUNCHER        " -ForegroundColor Cyan
+Write-Host "   HYPERFRAME STUDIO V6 - SERVICE LAUNCHER        " -ForegroundColor Cyan
 Write-Host "==================================================" -ForegroundColor Cyan
 Write-Host ""
 

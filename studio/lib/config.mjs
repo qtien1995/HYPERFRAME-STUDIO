@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import { BRAND_DIR } from "./paths.mjs";
 
 export const STANDARD_FORMATS = {
   "16:9": [1920, 1080],
@@ -30,19 +29,6 @@ export function parseFormat(formatInput = "16:9") {
   );
 }
 
-export function loadBrandProfile(brandId, { required = false } = {}) {
-  const id = String(brandId || "none").trim();
-  if (!id || id === "none") return null;
-  const profilePath = path.join(BRAND_DIR, id, "profile.json");
-  if (!fs.existsSync(profilePath)) {
-    if (required) {
-      throw new Error(`Khong tim thay ho so thuong hieu '${id}' tai ${profilePath}`);
-    }
-    return null;
-  }
-  return JSON.parse(fs.readFileSync(profilePath, "utf8"));
-}
-
 export function loadProjectConfig(projectDir) {
   const id = path.basename(projectDir);
   const cfgPath = path.join(projectDir, "project.json");
@@ -57,8 +43,6 @@ export function loadProjectConfig(projectDir) {
     : parseFormat(raw.format || "16:9");
 
   const profile = VALID_PROFILES.includes(raw.profile) ? raw.profile : "broadcast";
-  const brand = String(raw.brand || "none").trim() || "none";
-  const brandProfile = loadBrandProfile(brand, { required: false });
 
   return {
     id: raw.id || id,
@@ -68,8 +52,6 @@ export function loadProjectConfig(projectDir) {
     height: fmt.height,
     fps: Number(raw.fps) > 0 ? Number(raw.fps) : 30,
     profile,
-    brand,
-    brandProfile,
     voice: raw.voice || "Hải Đăng",
     ttsSpeed: Number(raw.ttsSpeed) > 0 ? Number(raw.ttsSpeed) : 1.0,
     fonts: Array.isArray(raw.fonts) && raw.fonts.length > 0 ? raw.fonts : ["be-vietnam-pro", "roboto-mono"],
@@ -87,7 +69,6 @@ export function saveProjectConfig(projectDir, config) {
     height: config.height,
     fps: config.fps,
     profile: config.profile,
-    brand: config.brand || "none",
     voice: config.voice || "Hải Đăng",
     ttsSpeed: config.ttsSpeed ?? 1.0,
     fonts: config.fonts || ["be-vietnam-pro", "roboto-mono"],

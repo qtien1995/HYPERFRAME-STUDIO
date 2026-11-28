@@ -8,8 +8,7 @@ import { spawnSync } from "node:child_process";
 import { ROOT, resolveHyperframesCli } from "../lib/paths.mjs";
 import { measureLoudness, probeMedia } from "../lib/media-probe.mjs";
 
-const SMOKE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "hf-v5-e2e-"));
-const SMOKE_ID = path.basename(SMOKE_DIR);
+const SMOKE_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "hf-v6-e2e-"));
 
 async function removeDirSafe(dir) {
   for (let i = 0; i < 8; i++) {
@@ -27,12 +26,12 @@ after(async () => {
   await removeDirSafe(SMOKE_DIR);
 });
 
-describe("HyperFrame Studio V5 — Real End-to-End Smoke Render", () => {
-  it("runs init -> check -> multi-track audio -> snapshot -> REVIEW gate -> render -> verify -> package", () => {
+describe("HyperFrame Studio V6 — Real End-to-End Smoke Render", () => {
+  it("runs init -> check -> multi-track audio -> snapshot -> direct render -> verify -> package", () => {
     // 1. studio init into isolated temp dir
     const initRes = spawnSync(
       process.execPath,
-      [path.join(ROOT, "studio", "cli.mjs"), "init", SMOKE_DIR, "--force", "--format", "16:9", "--duration", "4", "--fonts", "be-vietnam-pro,playfair-display", "--title", "V5 Smoke Cinema"],
+      [path.join(ROOT, "studio", "cli.mjs"), "init", SMOKE_DIR, "--force", "--format", "16:9", "--duration", "4", "--fonts", "be-vietnam-pro,playfair-display", "--title", "V6 Smoke Cinema"],
       { cwd: ROOT, encoding: "utf8", timeout: 30000 }
     );
     assert.equal(initRes.status, 0, initRes.stderr + initRes.stdout);
@@ -61,16 +60,7 @@ describe("HyperFrame Studio V5 — Real End-to-End Smoke Render", () => {
     );
     fs.writeFileSync(path.join(SMOKE_DIR, "index.html"), indexHtml, "utf8");
 
-    // 4. Confirm REVIEW gate blocks render before snapshot inspection
-    const blockedRender = spawnSync(
-      process.execPath,
-      [path.join(ROOT, "studio", "cli.mjs"), "render", SMOKE_DIR, "--quality", "draft"],
-      { cwd: ROOT, encoding: "utf8", timeout: 30000 }
-    );
-    assert.notEqual(blockedRender.status, 0);
-    assert.match(blockedRender.stderr, /REVIEW GATE/);
-
-    // 5. Capture real PNG snapshots via hyperframes snapshot
+    // 4. Capture real PNG snapshots via hyperframes snapshot
     const snapOut = path.join(SMOKE_DIR, ".hyperframes", "smoke-snaps");
     const snapRes = spawnSync(
       hf.bin,
@@ -84,14 +74,7 @@ describe("HyperFrame Studio V5 — Real End-to-End Smoke Render", () => {
       assert.ok(fs.statSync(path.join(snapOut, p)).size > 5000, `Snapshot empty: ${p}`);
     }
 
-    // 6. Write fresh REVIEW.md after snapshot
-    fs.writeFileSync(
-      path.join(SMOKE_DIR, "REVIEW.md"),
-      `# Visual Review — ${SMOKE_ID}\n- Inspected ${pngs.length} snapshots (${pngs.join(", ")}): Frame-0 headline visible, clean contrast, animated accent bar progresses cleanly.\n`,
-      "utf8"
-    );
-
-    // 7. Full E2E studio render (check -> render -> 2-pass EBU R128 mastering -> verify)
+    // 5. Full E2E studio render directly without REVIEW.md lock (check -> render -> 2-pass EBU R128 mastering -> verify)
     const renderRes = spawnSync(
       process.execPath,
       [path.join(ROOT, "studio", "cli.mjs"), "render", SMOKE_DIR, "--quality", "draft"],
@@ -118,7 +101,7 @@ describe("HyperFrame Studio V5 — Real End-to-End Smoke Render", () => {
     const loud = measureLoudness(finalMp4);
     assert.ok(loud.integratedLufs >= -14.5 && loud.integratedLufs <= -11.5, `LUFS=${loud.integratedLufs}`);
 
-    // 8. Package thumbnails & chapters.json
+    // 6. Package thumbnails & chapters.json
     const pkgRes = spawnSync(
       process.execPath,
       [path.join(ROOT, "studio", "cli.mjs"), "package", SMOKE_DIR],

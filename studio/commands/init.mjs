@@ -1,34 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
-import { ASSETS_DIR, BRAND_DIR, resolveProjectDir } from "../lib/paths.mjs";
-import { VALID_PROFILES, loadBrandProfile, parseFormat, saveProjectConfig } from "../lib/config.mjs";
+import { ASSETS_DIR, resolveProjectDir } from "../lib/paths.mjs";
+import { VALID_PROFILES, parseFormat, saveProjectConfig } from "../lib/config.mjs";
 import { loadFontsManifest, slugifyFontName, syncProjectFonts } from "./fonts.mjs";
-
-function buildSpecTemplate({ id, title, format, width, height, fps, profile, brand, voice, duration, fontNames }) {
-  return `# SPEC — ${title}
-
-- **Project ID**: \`${id}\`
-- **Format**: \`${format}\` (${width}×${height} @ ${fps}fps)
-- **Audio Profile**: \`${profile}\`
-- **Brand**: \`${brand}\`
-- **Voice**: \`${voice}\`
-- **Fonts**: ${fontNames.join(", ")}
-- **Target Duration**: ${duration}s
-
-## 1. Goal & Core Message
-- ...
-
-## 2. Visual & Audio Direction
-- **Medium**: (Code-Driven Canvas/3D/Shader | Real Footage | AI Hybrid | Kinetic Type | Web Capture)
-- **Palette & Typography**: ...
-- **Sound Design**: (VO + BGM + SFX / Ducking)
-
-## 3. Shotlist
-| Scene | File | Time | Visual & Motion | Audio |
-| :--- | :--- | :--- | :--- | :--- |
-| \`scene-01\` | \`compositions/scene-01.html\` | \`0.0s - ${duration}.0s\` | ... | ... |
-`;
-}
 
 function buildIndexHtml({ title, width, height, fps, duration }) {
   return `<!DOCTYPE html>
@@ -42,13 +16,15 @@ function buildIndexHtml({ title, width, height, fps, duration }) {
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      height: 100%;
       background: #0b0f17;
       overflow: hidden;
     }
     #root {
       position: relative;
-      width: ${width}px;
-      height: ${height}px;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
       background: #0b0f17;
     }
@@ -157,7 +133,7 @@ function buildStarterSceneHtml({ title, width, height, duration, primaryFont }) 
       <div class="stage-box">
         <div class="ambient-glow" data-layout-ignore></div>
         <div class="stage">
-          <p class="kicker">HYPERFRAME STUDIO V5</p>
+          <p class="kicker">HYPERFRAME STUDIO</p>
           <h1 class="headline">${title}</h1>
           <div class="accent-bar"></div>
         </div>
@@ -208,8 +184,6 @@ export async function initProject(idOrPath, opts = {}) {
     throw new Error(`Profile khong hop le '${profile}'. Chon: ${VALID_PROFILES.join(", ")}`);
   }
 
-  const brand = String(opts.brand || "none").trim() || "none";
-  const brandProfile = loadBrandProfile(brand, { required: brand !== "none" });
   const voice = String(opts.voice || "Hải Đăng").trim();
   const ttsSpeed = Number(opts.speed) > 0 ? Number(opts.speed) : 1.0;
 
@@ -227,21 +201,23 @@ export async function initProject(idOrPath, opts = {}) {
   if (!fs.existsSync(gsapSrc)) throw new Error(`Thieu GSAP vendor tai ${gsapSrc}`);
   fs.copyFileSync(gsapSrc, path.join(projectDir, "assets", "vendor", "gsap.min.js"));
 
+  // Optionally copy Three.js local bundles when --three is requested
+  const copiedVendors = ["gsap.min.js"];
+  if (opts.three) {
+    for (const file of ["three.module.js", "three.core.js"]) {
+      const src = path.join(ASSETS_DIR, "vendor", file);
+      if (fs.existsSync(src)) {
+        fs.copyFileSync(src, path.join(projectDir, "assets", "vendor", file));
+        copiedVendors.push(file);
+      }
+    }
+  }
+
   // Sync fonts
   syncProjectFonts(projectDir, fontSlugs);
   const manifest = loadFontsManifest();
   const primaryFont = manifest.families?.[fontSlugs[0]]?.name || "Be Vietnam Pro";
   const fontNames = fontSlugs.map((s) => manifest.families?.[s]?.name || s);
-
-  // Copy brand logo if configured
-  if (brand !== "none" && brandProfile?.logo) {
-    const logoSrc = path.resolve(BRAND_DIR, "..", brandProfile.logo);
-    if (fs.existsSync(logoSrc)) {
-      const brandOutDir = path.join(projectDir, "assets", "branding");
-      fs.mkdirSync(brandOutDir, { recursive: true });
-      fs.copyFileSync(logoSrc, path.join(brandOutDir, path.basename(logoSrc)));
-    }
-  }
 
   saveProjectConfig(projectDir, {
     id,
@@ -251,29 +227,10 @@ export async function initProject(idOrPath, opts = {}) {
     height: fmt.height,
     fps,
     profile,
-    brand,
     voice,
     ttsSpeed,
     fonts: fontSlugs,
   });
-
-  fs.writeFileSync(
-    path.join(projectDir, "SPEC.md"),
-    buildSpecTemplate({
-      id,
-      title,
-      format: fmt.format,
-      width: fmt.width,
-      height: fmt.height,
-      fps,
-      profile,
-      brand,
-      voice,
-      duration,
-      fontNames,
-    }),
-    "utf8"
-  );
 
   fs.writeFileSync(
     path.join(projectDir, "index.html"),
@@ -287,8 +244,9 @@ export async function initProject(idOrPath, opts = {}) {
     "utf8"
   );
 
-  console.log(`✅ Da khoi tao du an HyperFrames V5: ${projectDir}`);
-  console.log(`   Format: ${fmt.format} (${fmt.width}x${fmt.height} @ ${fps}fps) | Profile: ${profile} | Brand: ${brand}`);
-  console.log(`   Fonts:  ${fontNames.join(", ")}`);
-  return { projectDir, id, ...fmt, fps, profile, brand, fonts: fontSlugs };
+  console.log(`✅ Da khoi tao du an HyperFrame Studio V6: ${projectDir}`);
+  console.log(`   Format:  ${fmt.format} (${fmt.width}x${fmt.height} @ ${fps}fps) | Profile: ${profile}`);
+  console.log(`   Fonts:   ${fontNames.join(", ")}`);
+  console.log(`   Vendors: ${copiedVendors.join(", ")}`);
+  return { projectDir, id, ...fmt, fps, profile, fonts: fontSlugs, vendors: copiedVendors };
 }

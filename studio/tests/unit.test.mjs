@@ -7,15 +7,14 @@ import vm from "node:vm";
 import { spawnSync } from "node:child_process";
 
 import { ASSETS_DIR, ROOT } from "../lib/paths.mjs";
-import { loadBrandProfile, parseFormat, saveProjectConfig } from "../lib/config.mjs";
-import { detectSilences, measureLoudness, probeMedia, runMedia } from "../lib/media-probe.mjs";
+import { loadProjectConfig, parseFormat, saveProjectConfig } from "../lib/config.mjs";
+import { detectSilences, measureLoudness, runMedia } from "../lib/media-probe.mjs";
 import { masterVideoAudio } from "../lib/audio-master.mjs";
+import { initProject } from "../commands/init.mjs";
 import { loadFontsManifest, syncProjectFonts } from "../commands/fonts.mjs";
 import { buildCaptions } from "../commands/captions.mjs";
-import { buildTimingJs, extractNarrationText } from "../commands/voice.mjs";
-import { lintProject } from "../commands/lint.mjs";
+import { buildSrtFromCues, buildTimingJs, extractNarrationText, mergeSceneTimings } from "../commands/voice.mjs";
 import { verifyProject } from "../commands/verify.mjs";
-import { checkReviewFreshness } from "../commands/render.mjs";
 
 const tempDirs = [];
 function makeTempDir(prefix) {
@@ -32,8 +31,8 @@ after(() => {
   }
 });
 
-describe("HyperFrame Studio V5 — Unit Suite", () => {
-  it("doctor detects HyperFrames CLI, FFmpeg/FFprobe, and 5 Vietnamese font families", () => {
+describe("HyperFrame Studio V6 — Unit Suite", () => {
+  it("doctor detects HyperFrames CLI, FFmpeg/FFprobe, and shared studio assets (Fonts, SFX, GSAP, Three.js)", () => {
     const res = spawnSync(process.execPath, [path.join(ROOT, "studio", "cli.mjs"), "doctor", "--json"], {
       cwd: ROOT,
       encoding: "utf8",
@@ -46,9 +45,10 @@ describe("HyperFrame Studio V5 — Unit Suite", () => {
     assert.equal(byId.hyperframes.status, "PASS");
     assert.equal(byId.ffmpeg.status, "PASS");
     assert.equal(byId.assets.status, "PASS");
+    assert.match(byId.assets.detail, /Three\.js OK/);
   });
 
-  it("config parses standard & custom WxH formats and loads optional brand profile", () => {
+  it("config parses standard & custom WxH formats without brand boilerplate", () => {
     assert.deepEqual(parseFormat("16:9"), { format: "16:9", width: 1920, height: 1080 });
     assert.deepEqual(parseFormat("9:16"), { format: "9:16", width: 1080, height: 1920 });
     assert.deepEqual(parseFormat("1:1"), { format: "1:1", width: 1080, height: 1080 });
@@ -56,10 +56,27 @@ describe("HyperFrame Studio V5 — Unit Suite", () => {
     assert.deepEqual(parseFormat("2560x1080"), { format: "2560x1080", width: 2560, height: 1080 });
     assert.throws(() => parseFormat("invalid"));
 
-    assert.equal(loadBrandProfile("none"), null);
-    const brand = loadBrandProfile("tien-duong");
-    assert.equal(brand.id, "tien-duong");
-    assert.ok(Array.isArray(brand.forbiddenCtaPatterns) && brand.forbiddenCtaPatterns.length > 0);
+    const tmpProj = makeTempDir("hf-v6-cfg-");
+    saveProjectConfig(tmpProj, { id: "cfg-test", title: "Cfg", format: "9:16", width: 1080, height: 1920, fps: 30, profile: "broadcast" });
+    const loaded = loadProjectConfig(tmpProj);
+    assert.equal(loaded.id, "cfg-test");
+    assert.equal(loaded.width, 1080);
+    assert.equal(loaded.height, 1920);
+    assert.equal("brand" in loaded, false);
+  });
+
+  it("init scaffolds clean HyperFrames project with optional --three bundle and no legacy SPEC/brand bloat", async () => {
+    const tmpProj = makeTempDir("hf-v6-init-");
+    const res = await initProject(tmpProj, { force: true, format: "9:16", duration: 5, three: true, title: "V6 Test" });
+    assert.equal(res.width, 1080);
+    assert.equal(res.height, 1920);
+    assert.ok(fs.existsSync(path.join(tmpProj, "assets", "vendor", "gsap.min.js")));
+    assert.ok(fs.existsSync(path.join(tmpProj, "assets", "vendor", "three.module.js")));
+    assert.ok(fs.existsSync(path.join(tmpProj, "assets", "vendor", "three.core.js")));
+    assert.equal(fs.existsSync(path.join(tmpProj, "SPEC.md")), false);
+    const indexHtml = fs.readFileSync(path.join(tmpProj, "index.html"), "utf8");
+    assert.match(indexHtml, /width:\s*100%;/);
+    assert.match(indexHtml, /height:\s*100%;/);
   });
 
   it("fonts library holds 5 Vietnamese families and syncs valid relative URLs", () => {
@@ -76,7 +93,7 @@ describe("HyperFrame Studio V5 — Unit Suite", () => {
       }
     }
 
-    const tmpProj = makeTempDir("hf-v5-fonts-");
+    const tmpProj = makeTempDir("hf-v6-fonts-");
     syncProjectFonts(tmpProj, ["be-vietnam-pro", "playfair-display"]);
     const syncedCss = fs.readFileSync(path.join(tmpProj, "assets", "fonts", "fonts.css"), "utf8");
     assert.match(syncedCss, /url\('be-vietnam-pro\/be-vietnam-pro-/);
@@ -84,31 +101,67 @@ describe("HyperFrame Studio V5 — Unit Suite", () => {
     assert.ok(!syncedCss.includes("assets/fonts/assets/fonts/"), "Must not double-prefix assets/fonts/");
   });
 
-  it("voice helpers strip markdown dividers and emit executable timing.js", () => {
+  it("voice helpers strip markdown dividers, merge per-scene timings accurately, and emit executable timing.js", () => {
     const md = `# Title\n\n# Narration\nXin chao [nghi 300ms] cac ban.\n---\nDay la noi dung that.\n# Notes\nBo qua`;
     const extracted = extractNarrationText(md, true);
     assert.ok(!extracted.includes("---"));
     assert.ok(!extracted.includes("Bo qua"));
     assert.ok(extracted.includes("Xin chao"));
 
-    const js = buildTimingJs({
-      durationSec: 2.5,
-      timingPrecision: "cue-interpolated",
-      words: [
-        { word: "Xin", startMs: 100, durationMs: 300 },
-        { word: "chào!", startMs: 420, durationMs: 400 },
+    const merged = mergeSceneTimings(
+      [
+        {
+          id: "scene-01",
+          durationSec: 2.0,
+          prePad: 0.2,
+          postPad: 0.3,
+          words: [
+            { word: "Xin", startMs: 0, durationMs: 300 },
+            { word: "chào!", startMs: 320, durationMs: 400 },
+          ],
+          cues: [{ start: 0, end: 1.5, text: "Xin chào!" }],
+        },
+        {
+          id: "scene-02",
+          durationSec: 2.5,
+          prePad: 0.15,
+          postPad: 0.25,
+          words: [{ word: "Sơn", startMs: 0, durationMs: 350 }, { word: "Đoòng.", startMs: 360, durationMs: 450 }],
+          cues: [{ start: 0, end: 1.8, text: "Sơn Đoòng." }],
+        },
       ],
+      { fps: 30 }
+    );
+
+    assert.equal(merged.durationSec, 4.5);
+    assert.equal(merged.scenes.length, 2);
+    assert.equal(merged.scenes[0].startSec, 0);
+    assert.equal(merged.scenes[0].endSec, 2);
+    assert.equal(merged.scenes[1].startSec, 2);
+    assert.equal(merged.scenes[1].endSec, 4.5);
+    assert.equal(merged.words[0].startMs, 200);
+    assert.equal(merged.words[2].startMs, 2150);
+    assert.equal(merged.words[2].sceneId, "scene-02");
+
+    const srt = buildSrtFromCues(merged.cues);
+    assert.match(srt, /00:00:00,200 --> 00:00:01,700/);
+    assert.match(srt, /00:00:02,150 --> 00:00:03,950/);
+
+    const js = buildTimingJs({
+      ...merged,
+      timingPrecision: "per-scene-cue-interpolated",
     });
     const sandbox = { window: {} };
     vm.runInNewContext(js, sandbox);
-    assert.equal(sandbox.window.__timing.T(0), 0.1);
-    assert.equal(sandbox.window.__timing.E(1), 0.82);
-    assert.equal(sandbox.window.__timing.anchor(1, "chào"), 0.42);
+    assert.equal(sandbox.window.__timing.T(0), 0.2);
+    assert.equal(sandbox.window.__timing.E(1), 0.92);
+    assert.equal(sandbox.window.__timing.S("scene-02").startSec, 2);
+    assert.equal(sandbox.window.__timing.anchor(3, "đoòng"), 2.51);
     assert.throws(() => sandbox.window.__timing.anchor(1, "khac"));
   });
 
-  it("captions generates non-overlapping HyperFrames caption sub-compositions across styles", () => {
-    const tmpProj = makeTempDir("hf-v5-cap-");
+  it("captions generates non-overlapping HyperFrames captions across all 4 styles including borderless karaoke-clean", () => {
+    const tmpProj = makeTempDir("hf-v6-cap-");
     saveProjectConfig(tmpProj, { id: "cap-test", title: "Cap", format: "9:16", width: 1080, height: 1920, fps: 30, profile: "broadcast" });
     fs.mkdirSync(path.join(tmpProj, "assets", "audio"), { recursive: true });
     fs.writeFileSync(path.join(tmpProj, "index.html"), `<div id="root"><script></script></div>`, "utf8");
@@ -118,17 +171,17 @@ describe("HyperFrame Studio V5 — Unit Suite", () => {
         durationSec: 3.0,
         words: [
           { word: "Một", startMs: 0, durationMs: 300 },
-          { word: "hai", startMs: 310, durationMs: 300 },
-          { word: "ba", startMs: 620, durationMs: 300 },
-          { word: "bốn.", startMs: 930, durationMs: 400 },
+          { word: "là", startMs: 310, durationMs: 35 }, // ultra-short word regression test
+          { word: "ba", startMs: 360, durationMs: 300 },
+          { word: "bốn.", startMs: 670, durationMs: 400 },
           { word: "Năm", startMs: 1600, durationMs: 350 },
           { word: "sáu", startMs: 1960, durationMs: 350 },
         ],
       })
     );
 
-    for (const style of ["editorial", "karaoke", "minimal"]) {
-      const res = buildCaptions(tmpProj, { style, inject: style === "editorial" });
+    for (const style of ["editorial", "karaoke", "karaoke-clean", "minimal"]) {
+      const res = buildCaptions(tmpProj, { style, inject: style === "karaoke-clean" });
       const html = fs.readFileSync(res.outPath, "utf8");
       assert.match(html, /^<template>/);
       assert.match(html, /data-composition-id="captions"/);
@@ -137,42 +190,30 @@ describe("HyperFrame Studio V5 — Unit Suite", () => {
       assert.ok(res.groups.length >= 2);
       assert.ok(res.groups[0].start >= 0.12, "First caption must not pre-exist at t=0");
       assert.ok(res.groups[0].end <= res.groups[1].start - 0.04, "Groups must not overlap");
+
+      if (style === "karaoke-clean") {
+        assert.ok(!html.includes("background: rgba("), "karaoke-clean must be borderless (no pill background)");
+        assert.match(html, /#facc15/);
+      }
+
+      // Verify zero overlapping GSAP tweens on the short word (#cw-0-1)
+      if (style === "karaoke" || style === "karaoke-clean") {
+        const fromMatch = html.match(/tl\.fromTo\("#cw-0-1",[\s\S]*?duration:\s*([\d.]+)[\s\S]*?,\s*([\d.]+)\);/);
+        const toMatch = html.match(/tl\.to\("#cw-0-1",[\s\S]*?,\s*([\d.]+)\);/);
+        assert.ok(fromMatch, `Missing highlight tween for #cw-0-1 in ${style}`);
+        if (toMatch) {
+          const inEnd = Number(fromMatch[2]) + Number(fromMatch[1]);
+          const outStart = Number(toMatch[1]);
+          assert.ok(outStart >= inEnd, `Overlapping GSAP tween on #cw-0-1: inEnd=${inEnd} > outStart=${outStart}`);
+        }
+      }
     }
     const updatedIndex = fs.readFileSync(path.join(tmpProj, "index.html"), "utf8");
     assert.match(updatedIndex, /data-track-kind="captions"/);
   });
 
-  it("lint enforces fact-check & brand CTA policy without aesthetic handcuffs", () => {
-    const tmpProj = makeTempDir("hf-v5-lint-");
-    saveProjectConfig(tmpProj, { id: "lint-test", title: "Lint", format: "16:9", width: 1920, height: 1080, fps: 30, profile: "broadcast", brand: "tien-duong" });
-    fs.mkdirSync(path.join(tmpProj, "compositions"), { recursive: true });
-    fs.writeFileSync(path.join(tmpProj, "script.md"), "# Narration\nTheo Điều 91, tỷ lệ chi trả là 80%.", "utf8");
-
-    // Clean HTML with zero <svg>/<canvas> AND data-layout-allow-overlap MUST PASS in V5!
-    fs.writeFileSync(
-      path.join(tmpProj, "index.html"),
-      `<div id="root"><div data-layout-allow-overlap>Điều 91 - 80% - Nhắn KẾ HOẠCH</div></div>`,
-      "utf8"
-    );
-    const clean = lintProject(tmpProj, { quiet: true });
-    assert.equal(clean.passed, true);
-
-    // Violating HTML: fabricated Điều 999, unverified 42%, forbidden CTA
-    fs.writeFileSync(
-      path.join(tmpProj, "compositions", "scene-01.html"),
-      `<template><div>Điều 999 quy định 42%. Nhắn chữ soi ngay!</div></template>`,
-      "utf8"
-    );
-    const bad = lintProject(tmpProj, { quiet: true });
-    assert.equal(bad.passed, false);
-    const codes = bad.errors.map((e) => e.code);
-    assert.ok(codes.includes("FACT_CHECK_LEGAL_DRIFT"));
-    assert.ok(codes.includes("FACT_CHECK_PERCENT_DRIFT"));
-    assert.ok(codes.includes("BRAND_FORBIDDEN_CTA"));
-  });
-
   it("silence detects dead air and builds keepSegments", () => {
-    const tmp = makeTempDir("hf-v5-sil-");
+    const tmp = makeTempDir("hf-v6-sil-");
     const wavPath = path.join(tmp, "speech_sim.wav");
     const gen = runMedia("ffmpeg", [
       "-y",
@@ -192,7 +233,7 @@ describe("HyperFrame Studio V5 — Unit Suite", () => {
   });
 
   it("audio-master & verify adapt cleanly across broadcast, silent, music, and corrupt/black inputs", () => {
-    const tmpProj = makeTempDir("hf-v5-av-");
+    const tmpProj = makeTempDir("hf-v6-av-");
     const outDir = path.join(tmpProj, "output");
     fs.mkdirSync(outDir, { recursive: true });
     saveProjectConfig(tmpProj, { id: "av-test", title: "AV", format: "16:9", width: 640, height: 360, fps: 30, profile: "broadcast" });
@@ -202,7 +243,7 @@ describe("HyperFrame Studio V5 — Unit Suite", () => {
     const res1 = runMedia("ffmpeg", [
       "-y",
       "-f", "lavfi", "-i", "testsrc2=size=640x360:rate=30:duration=6",
-      "-f", "lavfi", "-i", "anoisesrc=d=6:c=pink:r=48000:a=0.08",
+      "-f", "lavfi", "-i", "anoisesrc=d=6:c=pink:r=48000:a=0.08:seed=42",
       "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "ultrafast",
       "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
       rawBroadcast,
@@ -254,29 +295,5 @@ describe("HyperFrame Studio V5 — Unit Suite", () => {
     const failedIds = vBlack.checks.filter((c) => !c.passed).map((c) => c.id);
     assert.ok(failedIds.includes("BLACK_DROPOUT"));
     assert.ok(failedIds.includes("FREEZE_DETECT"));
-  });
-
-  it("render REVIEW.md freshness guard blocks missing/stale reviews and passes fresh ones", () => {
-    const tmpProj = makeTempDir("hf-v5-rev-");
-    fs.mkdirSync(path.join(tmpProj, "compositions"), { recursive: true });
-    const scenePath = path.join(tmpProj, "compositions", "scene-01.html");
-    fs.writeFileSync(scenePath, "<template><div>ok</div></template>", "utf8");
-
-    assert.equal(checkReviewFreshness(tmpProj).code, "MISSING_REVIEW");
-
-    const revPath = path.join(tmpProj, "REVIEW.md");
-    fs.writeFileSync(revPath, "# Review\nDa soi cac frame PNG ro net, khong de chu.\n", "utf8");
-
-    // Force REVIEW.md older than scene-01.html
-    const oldTime = new Date(Date.now() - 60000);
-    const newTime = new Date(Date.now());
-    fs.utimesSync(revPath, oldTime, oldTime);
-    fs.utimesSync(scenePath, newTime, newTime);
-    assert.equal(checkReviewFreshness(tmpProj).code, "STALE_REVIEW");
-
-    // Make REVIEW.md newer than scene-01.html
-    const fresherTime = new Date(Date.now() + 2000);
-    fs.utimesSync(revPath, fresherTime, fresherTime);
-    assert.equal(checkReviewFreshness(tmpProj).ok, true);
   });
 });

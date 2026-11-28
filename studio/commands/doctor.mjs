@@ -70,10 +70,11 @@ function checkSharedAssets() {
     ? fs.readdirSync(sfxDir).filter((f) => /\.(mp3|wav|ogg|m4a)$/i.test(f)).length
     : 0;
   const hasGsap = fs.existsSync(path.join(ASSETS_DIR, "vendor", "gsap.min.js"));
+  const hasThree = fs.existsSync(path.join(ASSETS_DIR, "vendor", "three.module.js"));
 
   return {
     ok: fontCount > 0 && hasGsap,
-    detail: `${fontCount} ho font Viet (${fontNames.join(", ") || "none"}), ${sfxCount} SFX, GSAP ${hasGsap ? "OK" : "MISSING"}`,
+    detail: `${fontCount} ho font Viet (${fontNames.join(", ") || "none"}), ${sfxCount} SFX, GSAP ${hasGsap ? "OK" : "MISSING"}, Three.js ${hasThree ? "OK" : "OPTIONAL"}`,
   };
 }
 
@@ -116,7 +117,7 @@ export async function runDoctor({ json = false } = {}) {
   }
 
   console.log("\n==================================================");
-  console.log("   HYPERFRAME STUDIO V5 — SYSTEM HEALTH CHECK");
+  console.log("   HYPERFRAME STUDIO V6 — SYSTEM HEALTH CHECK");
   console.log("==================================================\n");
   for (const item of report.checks) {
     const icon = item.status === "PASS" || item.status === "READY" ? "✅" : item.status === "STANDBY" ? "🟡" : "❌";
@@ -124,6 +125,6 @@ export async function runDoctor({ json = false } = {}) {
     console.log(`   └─ ${item.detail}\n`);
   }
   console.log("--------------------------------------------------");
-  console.log(report.ok ? "🎉 Core Studio V5 san sang hoat dong!\n" : "⚠️ Mot so thanh phan bat buoc dang thieu.\n");
+  console.log(report.ok ? "🎉 Core Studio V6 san sang hoat dong!\n" : "⚠️ Mot so thanh phan bat buoc dang thieu.\n");
   return report;
 }

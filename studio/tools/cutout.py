@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Cutout AI (Video Matting) Engine for HyperFrame Studio V5.
+Cutout AI (Video Matting) Engine for HyperFrame Studio V6.
 Tách nền người nói từ video quay sẵn, xuất chuỗi ảnh RGBA hoặc video WebM trong suốt (alpha channel)
 để đưa vào composition HyperFrames (<video class="clip">).
 

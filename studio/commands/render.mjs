@@ -1,69 +1,17 @@
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
-import { resolveHyperframesCli, resolveProjectDir } from "../lib/paths.mjs";
+import { ROOT, resolveHyperframesCli, resolveProjectDir } from "../lib/paths.mjs";
 import { VALID_PROFILES, loadProjectConfig } from "../lib/config.mjs";
 import { masterVideoAudio } from "../lib/audio-master.mjs";
-import { lintProject } from "./lint.mjs";
 import { verifyProject } from "./verify.mjs";
 
 const VALID_QUALITIES = ["draft", "looks", "delivery", "standard", "high"];
 
-export function checkReviewFreshness(projectDir) {
-  const reviewPath = path.join(projectDir, "REVIEW.md");
-  if (!fs.existsSync(reviewPath)) {
-    return {
-      ok: false,
-      code: "MISSING_REVIEW",
-      message: "Thieu REVIEW.md. Hay chup & soi anh PNG bang 'npx hyperframes snapshot <dir>' va ghi nhan xet vao REVIEW.md truoc khi render.",
-    };
-  }
-  const reviewStat = fs.statSync(reviewPath);
-  if (reviewStat.size < 40) {
-    return {
-      ok: false,
-      code: "EMPTY_REVIEW",
-      message: "REVIEW.md qua ngan (< 40 bytes). Hay ghi ro ket qua soi snapshot PNG thuc te.",
-    };
-  }
-
-  const sourceFiles = [];
-  const indexPath = path.join(projectDir, "index.html");
-  if (fs.existsSync(indexPath)) sourceFiles.push(indexPath);
-  const compDir = path.join(projectDir, "compositions");
-  if (fs.existsSync(compDir)) {
-    for (const entry of fs.readdirSync(compDir)) {
-      if (/\.html?$/i.test(entry)) {
-        sourceFiles.push(path.join(compDir, entry));
-      }
-    }
-  }
-
-  let latestSourceMtime = 0;
-  let latestSourceFile = "";
-  for (const f of sourceFiles) {
-    const m = fs.statSync(f).mtimeMs;
-    if (m > latestSourceMtime) {
-      latestSourceMtime = m;
-      latestSourceFile = path.relative(projectDir, f);
-    }
-  }
-
-  if (latestSourceMtime > reviewStat.mtimeMs) {
-    return {
-      ok: false,
-      code: "STALE_REVIEW",
-      message: `REVIEW.md da cu hon '${latestSourceFile}'. Hay snapshot lai scene vua sua, soi PNG va cap nhat REVIEW.md truoc khi render.`,
-    };
-  }
-
-  return { ok: true, reviewPath };
-}
-
 export function runHyperframesCheck(projectDir) {
   const cli = resolveHyperframesCli();
   const res = spawnSync(cli.bin, [...cli.prefixArgs, "check", projectDir, "--json"], {
-    cwd: projectDir,
+    cwd: ROOT,
     encoding: "utf8",
     shell: cli.shell,
     maxBuffer: 25 * 1024 * 1024,
@@ -118,23 +66,7 @@ export function renderProject(idOrPath, opts = {}) {
   const rawAudio = Boolean(opts["raw-audio"] || opts.rawAudio);
   const outPath = path.resolve(projectDir, opts.out || path.join("output", "final.mp4"));
 
-  // 1. Fresh REVIEW.md Gate
-  if (!opts.force) {
-    const rev = checkReviewFreshness(projectDir);
-    if (!rev.ok) {
-      throw new Error(`[REVIEW GATE - ${rev.code}] ${rev.message} (Hoac truyen --force de bo qua thu cong)`);
-    }
-  }
-
-  // 2. Content & Brand Safety Lint
-  if (!opts["skip-lint"] && !opts.skipLint) {
-    const lint = lintProject(projectDir);
-    if (!lint.passed) {
-      throw new Error(`studio lint that bai (${lint.errors.length} loi). Sua loi noi dung/CTA truoc khi render.`);
-    }
-  }
-
-  // 3. HyperFrames Native Check
+  // 1. HyperFrames Native Technical Check
   if (!opts["skip-check"] && !opts.skipCheck) {
     console.log(`🔍 Chay 'hyperframes check' cho ${cfg.id}...`);
     const chk = runHyperframesCheck(projectDir);
@@ -148,7 +80,7 @@ export function renderProject(idOrPath, opts = {}) {
     console.log(`✅ hyperframes check PASS (0 lint/runtime/audio errors).`);
   }
 
-  // 4. Render via HyperFrames CLI
+  // 2. Render via HyperFrames CLI
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   const rawTmp = path.join(
     path.dirname(outPath),
@@ -177,7 +109,7 @@ export function renderProject(idOrPath, opts = {}) {
       throw new Error(`hyperframes render that bai (exit code ${renderRes.status})`);
     }
 
-    // 5. Non-Destructive Audio Mastering
+    // 3. Non-Destructive Audio Mastering
     console.log(`\n🎚️ [Audio Master] Profile=${profile}, rawAudio=${rawAudio}...`);
     const masterRes = masterVideoAudio(rawTmp, outPath, { profile, rawAudio });
     console.log(`   -> ${masterRes.mastered ? "Da chuan hoa EBU R128 (2-pass)" : `Giu nguyen audio goc (${masterRes.reason})`}`);
@@ -187,7 +119,7 @@ export function renderProject(idOrPath, opts = {}) {
     }
   }
 
-  // 6. Adaptive Verification
+  // 4. Adaptive Technical Verification
   let verifyReport = null;
   if (!opts["skip-verify"] && !opts.skipVerify) {
     verifyReport = verifyProject(projectDir, { target: outPath, profile: opts.profile || profile });

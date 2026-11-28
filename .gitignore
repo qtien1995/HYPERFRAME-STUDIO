@@ -9,7 +9,5 @@ assets/models/
 *.FAILED.mp4
 projects/**/.hyperframes/
 projects/**/output/
-_archive/**/.hyperframes/
-_archive/**/output/
 __pycache__/
 *.pyc

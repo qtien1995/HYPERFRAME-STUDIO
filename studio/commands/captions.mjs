@@ -4,6 +4,7 @@ import { resolveProjectDir } from "../lib/paths.mjs";
 import { loadProjectConfig } from "../lib/config.mjs";
 
 const SENTENCE_END_RE = /[.!?;:…]$/;
+const VALID_STYLES = ["editorial", "karaoke", "karaoke-clean", "minimal"];
 
 export function groupWordsForCaptions(words, { maxWords = 4, pauseBreakSec = 0.15 } = {}) {
   const normalized = (Array.isArray(words) ? words : [])
@@ -66,16 +67,19 @@ export function renderCaptionsHtml({ groups, width, height, style = "editorial",
   const fontSize = isPortrait ? 44 : 50;
   const bottomPx = isPortrait ? 240 : Math.round(height * 0.085);
   const maxBoxWidth = Math.round(width * 0.84);
+  const isKaraoke = style === "karaoke" || style === "karaoke-clean";
 
-  const styleCss = style === "minimal"
-    ? `.cap-pill {
+  let styleCss;
+  if (style === "minimal" || style === "karaoke-clean") {
+    styleCss = `.cap-pill {
         display: inline-block;
         max-width: ${maxBoxWidth}px;
         padding: 8px 18px;
-        text-shadow: 0 3px 14px rgba(0, 0, 0, 0.92), 0 1px 3px rgba(0, 0, 0, 0.98);
+        text-shadow: 0 3px 16px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.98), 0 0 2px rgba(0, 0, 0, 1);
       }
-      .cap-word { color: #f8fafc; font-weight: 800; }`
-    : `.cap-pill {
+      .cap-word { display: inline-block; color: #f8fafc; font-weight: 800; margin: 0 5px; }`;
+  } else {
+    styleCss = `.cap-pill {
         display: inline-block;
         max-width: ${maxBoxWidth}px;
         padding: 14px 28px;
@@ -85,6 +89,7 @@ export function renderCaptionsHtml({ groups, width, height, style = "editorial",
         box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
       }
       .cap-word { display: inline-block; color: #f1f5f9; font-weight: 800; margin: 0 5px; }`;
+  }
 
   const groupsMarkup = groups
     .map((g, gi) => {
@@ -100,21 +105,31 @@ export function renderCaptionsHtml({ groups, width, height, style = "editorial",
   const animLines = [];
   groups.forEach((g, gi) => {
     const sel = `#cg-${gi}`;
-    const fadeOutAt = Math.max(g.start + 0.04, +(g.end - 0.12).toFixed(3));
+    const groupSpan = Math.max(0.16, +(g.end - g.start).toFixed(3));
+    const inGroupDur = +Math.min(0.14, groupSpan * 0.35).toFixed(3);
+    const outGroupDur = +Math.min(0.12, groupSpan * 0.3).toFixed(3);
+    const fadeOutAt = +Math.max(g.start + inGroupDur + 0.01, g.end - outGroupDur).toFixed(3);
+
     animLines.push(`  tl.set("${sel}", { visibility: "visible" }, ${g.start});`);
-    animLines.push(`  tl.fromTo("${sel}", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, ${g.start});`);
-    if (style === "karaoke") {
+    animLines.push(`  tl.fromTo("${sel}", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: ${inGroupDur}, ease: "power3.out" }, ${g.start});`);
+    if (isKaraoke) {
       g.words.forEach((w, wi) => {
         const wSel = `#cw-${gi}-${wi}`;
         const ws = Math.max(g.start, +w.start.toFixed(3));
         const we = Math.min(fadeOutAt, +w.end.toFixed(3));
-        animLines.push(`  tl.fromTo("${wSel}", { color: "#e2e8f0", scale: 1 }, { color: "#facc15", scale: 1.14, duration: 0.09, ease: "back.out(2.2)" }, ${ws});`);
-        if (we > ws + 0.05) {
-          animLines.push(`  tl.to("${wSel}", { color: "#f8fafc", scale: 1, duration: 0.08, ease: "power2.out" }, ${we});`);
+        if (ws >= fadeOutAt - 0.02) return;
+        const wordSpan = Math.max(0.02, +(we - ws).toFixed(3));
+        const inDur = +Math.min(0.07, Math.max(0.02, wordSpan * 0.45)).toFixed(3);
+        const baseColor = style === "karaoke-clean" ? "#f8fafc" : "#e2e8f0";
+        animLines.push(`  tl.fromTo("${wSel}", { color: "${baseColor}", scale: 1 }, { color: "#facc15", scale: 1.12, duration: ${inDur}, ease: "back.out(2.0)" }, ${ws});`);
+        const outStart = +Math.max(we, ws + inDur + 0.01).toFixed(3);
+        if (fadeOutAt > outStart + 0.02) {
+          const outDur = +Math.min(0.07, Math.max(0.02, fadeOutAt - outStart)).toFixed(3);
+          animLines.push(`  tl.to("${wSel}", { color: "#f8fafc", scale: 1, duration: ${outDur}, ease: "power2.out" }, ${outStart});`);
         }
       });
     }
-    animLines.push(`  tl.to("${sel}", { opacity: 0, duration: 0.12, ease: "power2.in" }, ${fadeOutAt});`);
+    animLines.push(`  tl.to("${sel}", { opacity: 0, duration: ${outGroupDur}, ease: "power2.in" }, ${fadeOutAt});`);
     animLines.push(`  tl.set("${sel}", { opacity: 0, visibility: "hidden" }, ${g.end});`);
   });
 
@@ -182,8 +197,9 @@ function injectCaptionsHost(indexHtml, hostTag) {
 export function buildCaptions(idOrPath, opts = {}) {
   const projectDir = resolveProjectDir(idOrPath);
   const cfg = loadProjectConfig(projectDir);
-  const style = ["editorial", "karaoke", "minimal"].includes(opts.style) ? opts.style : "editorial";
-  const maxWords = Number(opts["max-words"] || opts.maxWords) || (style === "karaoke" ? 3 : 5);
+  const style = VALID_STYLES.includes(opts.style) ? opts.style : "editorial";
+  const isKaraoke = style === "karaoke" || style === "karaoke-clean";
+  const maxWords = Number(opts["max-words"] || opts.maxWords) || (isKaraoke ? 3 : 5);
 
   const timingPath = path.resolve(projectDir, opts.timing || "assets/audio/timing.json");
   if (!fs.existsSync(timingPath)) {
